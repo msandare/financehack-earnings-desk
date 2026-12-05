@@ -217,10 +217,11 @@ def model_comparison(forecasts: pd.DataFrame, outcomes: pd.DataFrame, baseline: 
 def comparison_markdown(rep: dict, title: str = "Move-forecast model comparison (shared manifest)") -> str:
     f = lambda x, d=4: "n/a" if x is None or (isinstance(x, float) and not np.isfinite(x)) else f"{x:.{d}f}"  # noqa: E731
     lines = [f"# {title}", "", "WIS = weighted interval score (K=2, 50/80% intervals + median); lower is better.", "",
-             "| model | n | mean WIS | median AE(Q0.5) | coverage 50% | coverage 80% |", "|---|---|---|---|---|---|"]
+             "| model | n | mean WIS | median AE(Q0.5) | coverage 50% | coverage 80% | Brier p_exceed (n) |",
+             "|---|---|---|---|---|---|---|"]
     for s in rep["summary"]:
         lines.append(f"| {s['source']} | {s['n']} | {f(s['mean_wis'])} | {f(s['median_ae_q50'])} | "
-                     f"{f(s['coverage50'], 2)} | {f(s['coverage80'], 2)} |")
+                     f"{f(s['coverage50'], 2)} | {f(s['coverage80'], 2)} | {f(s.get('brier'), 3)} ({s.get('n_brier', 0)}) |")
     lines += ["", "Paired WIS differences (a - b, negative = a better), event-cluster bootstrap by release date:", "",
               "| a | b | n events | clusters | mean diff | 80% interval |", "|---|---|---|---|---|---|"]
     for p in rep["paired"]:

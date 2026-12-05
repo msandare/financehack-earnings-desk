@@ -57,6 +57,7 @@ def make_youcom_tools(mode: str, seen_ids: set, log: list) -> dict:
             seen_ids.add(wid)
             out.append({"web_id": wid, "title": w.get("title"), "url": w.get("url"), "page_age": w.get("page_age"),
                         "snippets": (w.get("snippets") or [w.get("description")])[:3], "available_at": retrieved})
+        log[-1]["results"] = out          # persisted with the forecast cache so the evidence can be replayed
         return {"retrieved_at": retrieved, "results": out}
 
     return {"search_web": (SCHEMA, search_web)}

@@ -36,7 +36,7 @@ run. LLMs act at runtime only as **move forecasters** (A6). No LLM sets a size o
 
 | Service | Status in this submission | Evidence |
 |---|---|---|
-| **Google Gemini 3.8 Flash** (Interactions API, `POST /v1beta/interactions`) | Move-forecast agent on **16 of 40** shared-manifest events. The free-tier daily quota stopped further calls; a circuit breaker on a "per day" 429 ends all calls for that process | `desk/forecast/gemini.py`; 16 rows with `model_id = gemini-3.8-flash` in `move_forecasts.parquet`, USD 0.24 |
+| **Google Gemini 3.8 Flash** (Interactions API, `POST /v1beta/interactions`) | Move-forecast agent on all 40 shared-manifest events (16 on the free tier, the remaining 24 after billing was enabled; same prompt and evidence as Claude) | `desk/forecast/gemini.py`; 40 rows with `model_id = gemini-3.8-flash` in `move_forecasts.parquet`, USD 0.59 in total. No Gemini prospective seal (see section 5) |
 | **Claude Opus 5.5** | Move-forecast agent on all 40 events (USD 2.27, 40 calls, 0 errors) and on both prospective forecasts. Also the coding, review and QA agents that built the repository (Claude Code) | `forecast_run.json`; `desk/forecast/claude.py` |
 | **You.com** | Live news for the prospective AVGO and COST forecasts. Each sealed record cites `web:` evidence ids and carries `YOUCOM_RESPONSE_SHA256=…@<timestamp>` flags | `desk/forecast/sealed/*AGENT_claude-opus-5-5.json`. The run card shows You.com inactive for the historical run, as designed |
 | **MongoDB Atlas** | Built but **not active in the official run**. The repository contains a document store and journal adapter (`desk/state/mongo_store.py`) behind the same contract tests as SQLite, a point-in-time Vector Search evidence index (`evidence_index.py`; `$vectorSearch` pre-filter on `available_at_ns` plus a post-filter and a Python re-check), a change-stream follower, and a Q37/Q45/Q46 qualification runner (`python -m desk.state.mongo_check`) | `run.json`: `mongodb.enabled = false`, decision store `sqlite`. I did not see a live Atlas qualification result, so claim "adapter and qualification tests in the repository", not "ran on Atlas" |
@@ -44,16 +44,18 @@ run. LLMs act at runtime only as **move forecasters** (A6). No LLM sets a size o
 
 ## 4. Move-forecast results
 
-### 4a. 40-event shared manifest (Oct–Nov 2026, all after the stated model cutoff)
+### 4a. 40-event shared manifest (Oct–Nov 2026, all after the stated model cutoffs)
 
-Source: `desk_lake/forecast/model_comparison.md` (generated 12:56 ET from `move_forecasts.parquet`). WIS is the
-weighted interval score (K = 2, 50% and 80% intervals plus the median); lower is better.
+Source: `desk_lake/forecast/model_comparison.md` (regenerated 13:15 ET from `move_forecasts.parquet`, 120 rows:
+40 HIST_BASELINE, 40 `claude-opus-5-5`, 40 `gemini-3.8-flash`). Both agent models received the same frozen prompt and
+the same pre-assembled, cutoff-filtered evidence (identical `prompt_hash` `sha256:13c9c30c…`), so the model is the only
+difference. WIS is the weighted interval score (K = 2, 50% and 80% intervals plus the median); lower is better.
 
 | Model | n | Mean WIS | Median AE (Q0.5) | 50% coverage | 80% coverage | Brier (p_exceed) |
 |---|---|---|---|---|---|---|
 | HIST_BASELINE | 40 | 0.0320 | 0.0440 | 0.47 | 0.80 | 0.240 (n = 39) |
 | Claude Opus 5.5 | 40 | 0.0299 | 0.0398 | 0.38 | 0.68 | 0.210 (n = 39) |
-| Gemini 3.8 Flash | 16 | 0.0217 | 0.0235 | 0.44 | 0.81 | 0.162 (n = 16) |
+| Gemini 3.8 Flash | 40 | 0.0302 | 0.0405 | 0.40 | 0.72 | 0.219 (n = 39) |
 
 Paired WIS differences (a − b; negative means a is better). Event-cluster bootstrap by release date, 2,000 resamples,
 seed 20261205, 80% interval:
@@ -61,18 +63,22 @@ seed 20261205, 80% interval:
 | a | b | Events | Clusters | Mean difference | 80% interval | H4-style reading |
 |---|---|---|---|---|---|---|
 | Claude Opus 5.5 | HIST_BASELINE | 40 | 25 | −0.00214 | [−0.00394, −0.00032] | evidence (upper bound below 0) |
-| Gemini 3.8 Flash | HIST_BASELINE | 16 | 12 | −0.00265 | [−0.00474, −0.00100] | evidence on 16 events only |
-| Claude Opus 5.5 | Gemini 3.8 Flash | 16 | 12 | −0.00095 | [−0.00170, −0.00019] | Claude better on the shared 16 |
+| Gemini 3.8 Flash | HIST_BASELINE | 40 | 25 | −0.00176 | [−0.00289, −0.00063] | evidence (upper bound below 0) |
+| Claude Opus 5.5 | Gemini 3.8 Flash | 40 | 25 | −0.00038 | [−0.00132, +0.00059] | no difference detected (interval spans 0) |
 
 How to read it:
-- Gemini's lower mean WIS (0.0217) comes from a different, smaller set of 16 events. On those same 16 events Claude
-  scores slightly better. Do not rank the models by the first table.
-- Claude's intervals are too narrow: its 80% interval held the realized move on 68% of events, against the nominal 80%.
-  The baseline held it on exactly 80%.
+- Both agents beat the baseline by about 6% of its WIS (0.0299 and 0.0302 against 0.0320), and the paired intervals
+  are below zero for both. Claude and Gemini are indistinguishable from each other on these 40 events.
+- Both agents are overconfident: their 80% intervals held the realized move on 68% (Claude) and 72% (Gemini) of
+  events, against the nominal 80%; 50% intervals held it on 38% and 40%. The baseline held it on exactly 80% and 47%.
+  The WIS gain comes from better medians (median AE 0.040 against 0.044), not from calibration.
 - For scale, the option-implied move IM_f has a median absolute error of 0.0515 as a point forecast of the move
   (it is a different estimand: an expected absolute move, not a median).
-- 40 events from 25 release dates is a small sample. "Evidence" here means only that the upper bound of the paired
-  interval is below zero (TDD 18.8, H4 rule).
+- 40 events from 25 release dates is a small sample, and the two agent-vs-baseline comparisons share the same
+  events and baseline, so they are not independent confirmations. "Evidence" here means only that the upper bound of
+  the paired interval is below zero (TDD 18.8, H4 rule).
+- Gemini's first 16 forecasts (earliest events, free tier) were replayed from cache unchanged; the other 24 ran
+  after billing was enabled, with the same prompt and evidence. Spend: Claude USD 2.33, Gemini USD 0.59.
 
 ### 4b. Sealed scorecard H4 (official run, test-block events only)
 
@@ -105,6 +111,10 @@ The quantiles are of the absolute reaction move m = |close(N)/close(S) − 1|. A
 (`bbd9e5c5…`) and `COST-2026-12-10__HIST_BASELINE.json` (`1ea0b5c9…`) are the same forecasts under the earlier event
 ids. The relabelled records point to them with `relabel_of`. Each forecast's horizon (99.7 h and 123.7 h for the
 baselines) is recorded. Neither has an IM_f, because no live quotes were captured.
+
+No Gemini prospective seal: the Claude seals' You.com response bodies were not persisted (only query, retrieval time
+and response sha256), so Gemini cannot be given the identical web evidence without re-querying, which would change
+the evidence. `youcom.py` now stores the parsed results with the forecast cache so future seals can be replayed.
 
 ## 6. Official-run numbers Workstream A can vouch for (from the sealed scorecard)
 
