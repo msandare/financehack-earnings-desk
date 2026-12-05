@@ -33,3 +33,8 @@ Status after integration (fix/forecast): A6 now uses `desk.contracts.types.MoveF
    EPS $2.62 Beats" (released 20:01 UTC on 2026-10-21) carries 16:02 "UTC" and passes a naive
    `published < 15:30 ET` filter. `desk/forecast/tools.py` applies available_at = datetime + 4 h for Benzinga,
    + 0 for Yahoo, + 5 h (conservative) for other sources.
+8. **Two AGENT models per event.** `load_move_forecasts(cfg)` now returns AGENT rows from two models
+   (`claude-opus-5-5` on all 40 shared events, `gemini-3.8-flash` on 16), distinguished only by `model_id`
+   (`source` stays `AGENT` per the contract). Consumers that key forecasts by `(event_id, source)` (A9 evaluator,
+   scorecard) must key by `(event_id, source, model_id)` or pick a model explicitly. Suggest documenting the
+   key in 8.3 / `types.py`.
