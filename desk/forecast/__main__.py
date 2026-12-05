@@ -2,7 +2,7 @@
 
     python -m desk.forecast run --cohort shared [--dry-run] [--agent auto|off] [--max-usd 30]
     python -m desk.forecast --cohort shared --dry-run            # acceptance form (A6, 14.4)
-    python -m desk.forecast seal-prospective --events AVGO-2026-12-09,COST-2026-12-10
+    python -m desk.forecast seal-prospective --events AVGO-2026Q4,COST-2027Q1
     python -m desk.forecast score --outcomes PATH                # evaluator-side only (A9)
 """
 from __future__ import annotations
@@ -40,7 +40,7 @@ def main(argv=None) -> int:
     r.add_argument("--limit", type=int, default=None, help="first N manifest events only (debug)")
     r.add_argument("--config", default=None, help="accepted for CLI compatibility (16.2); defaults are built in")
     s = sub.add_parser("seal-prospective", help="seal AVGO / COST prospective forecasts")
-    s.add_argument("--events", default="AVGO-2026-12-09,COST-2026-12-10")
+    s.add_argument("--events", default="AVGO-2026Q4,COST-2027Q1")
     s.add_argument("--agent", default="auto", choices=["auto", "off"])
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("--force", action="store_true", help="re-issue (keeps the superseded file)")
@@ -64,7 +64,7 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "seal-prospective":
         from .prospective import seal_prospective
-        alias = {"AVGO-FY2026Q4": "AVGO-2026-12-09", "COST-FY2027Q1": "COST-2026-12-10"}  # 16.2 ids
+        from .config import PROSPECTIVE_ALIASES as alias  # legacy / 16.2 ids -> current event ids
         seal_prospective(cfg, [alias.get(e.strip(), e.strip()) for e in a.events.split(",") if e.strip()], agent=a.agent,
                          dry_run=a.dry_run, force=a.force)
         return 0

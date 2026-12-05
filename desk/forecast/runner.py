@@ -16,7 +16,7 @@ from .config import UNIVERSE, ForecastConfig
 from .data import MoveStore, load_events, t_f_for
 from .implied import ImpliedMove, implied_move_at
 from .manifest import build_shared_manifest, write_shared_manifest
-from .record import MoveForecast, to_row
+from .record import IssuedForecast, to_row
 from .shadow import selection_counts, selection_inputs, tau_from_train
 from .tools import Toolbox
 
@@ -29,9 +29,9 @@ def git_sha() -> str:
         return "unknown"
 
 
-def baseline_payload(f: MoveForecast, inp: BaselineInputs) -> dict:
+def baseline_payload(f: IssuedForecast, inp: BaselineInputs) -> dict:
     return {"evidence_id": f"baseline:{f.forecast_id}", "status": f.status,
-            "quantiles": {f"{k:.2f}": float(v) for k, v in f.quantiles.items()},
+            "quantiles": {k: float(v) for k, v in sorted(f.quantiles.items())},
             "issuer_mean_prior_moves": inp.hist_mean, "issuer_median_prior_moves": inp.hist_median,
             "k_prior_moves": inp.k_used, "pool_n": inp.pool_n, "reason": inp.reason,
             "method": "issuer mean of prior moves (K<=12, min 4) x pooled quantiles of normalized moves"}
@@ -101,7 +101,7 @@ def run_shared(cfg: ForecastConfig, dry_run: bool = False, agent: str = "auto", 
     n_im = sum(1 for b in bms.values() if b.im_f is not None)
     log(f"[im_f] benchmark available for {n_im}/{len(rows)} events")
 
-    forecasts: list[MoveForecast] = []
+    forecasts: list[IssuedForecast] = []
     binputs: dict[str, BaselineInputs] = {}
     for r in rows.itertuples():
         tf = pd.Timestamp(r.t_f_utc).to_pydatetime()

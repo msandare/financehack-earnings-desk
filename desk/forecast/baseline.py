@@ -18,7 +18,7 @@ import pandas as pd
 
 from .config import HIST_K_MAX, HIST_K_MIN, QUANTILE_LEVELS, QUANTILE_METHOD
 from .data import MoveStore
-from .record import MoveForecast, make_forecast, sha256_hex
+from .record import IssuedForecast, make_forecast, sha256_hex
 
 BASELINE_MODEL_ID = "HIST_BASELINE-v1"
 BASELINE_SPEC = (f"HIST_BASELINE v1: issuer mean K<={HIST_K_MAX} min {HIST_K_MIN}; pool normalized by "
@@ -78,7 +78,7 @@ class HistBaseline:
         return BaselineInputs(float(mv.mean()), float(np.median(mv)), k, moves, len(pool_vals), pq, reason)
 
     def forecast(self, event_id: str, ticker: str, t_f: datetime, issued_at: datetime | None = None,
-                 im_f=None, extra_flags: tuple[str, ...] = ()) -> tuple[MoveForecast, BaselineInputs]:
+                 im_f=None, extra_flags: tuple[str, ...] = ()) -> tuple[IssuedForecast, BaselineInputs]:
         inp = self.inputs(ticker, t_f)
         flags = tuple(extra_flags) + (f"K={inp.k_used}", f"POOL_N={inp.pool_n}", f"MOVES_BASIS={self.store.basis}")
         if im_f is None:
