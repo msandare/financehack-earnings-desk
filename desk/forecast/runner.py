@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from . import agent as agent_mod
+from . import gemini as gemini_mod
 from .baseline import BASELINE_MODEL_ID, BASELINE_PROMPT_HASH, BaselineInputs, HistBaseline
 from .config import UNIVERSE, ForecastConfig
 from .data import MoveStore, load_events, t_f_for
@@ -87,7 +88,7 @@ def compute_tau(cfg: ForecastConfig, hb: HistBaseline) -> tuple[dict, pd.DataFra
 
 
 def run_shared(cfg: ForecastConfig, dry_run: bool = False, agent: str = "auto", moves_source: str = "auto",
-               limit: int | None = None, log=print) -> dict:
+               limit: int | None = None, log=print, provider: str = "auto") -> dict:
     started = datetime.now(timezone.utc)
     manifest = build_shared_manifest(cfg)
     den = write_shared_manifest(cfg, manifest, dry_run=dry_run)
@@ -113,15 +114,20 @@ def run_shared(cfg: ForecastConfig, dry_run: bool = False, agent: str = "auto", 
 
     # ---------------------------------------------------------------- agent
     agent_status = "NOT_REQUESTED"
-    spend = agent_mod.SpendTracker(cfg.max_spend_usd)
+    prov = agent_mod.choose_provider(provider) if agent != "off" else None
+    cap = min(cfg.max_spend_usd, gemini_mod.GEMINI_CAP_USD) if prov == "gemini" else cfg.max_spend_usd
+    spend = agent_mod.SpendTracker(cap)
     agent_results = {}
+    agent_model_id, agent_prompt_hash = cfg.model_id, agent_mod.PROMPT_HASH
+    if prov == "gemini":
+        agent_model_id, agent_prompt_hash = gemini_mod.GEMINI_MODEL_ID, gemini_mod.PROMPT_HASH
     if agent != "off":
         if dry_run:
             agent_status = "NOT_RUN_DRY_RUN"
-        elif not agent_mod.agent_available():
+        elif prov is None:
             agent_status = "NOT_RUN_NO_API_KEY"
         else:
-            agent_status = "RUN"
+            agent_status = f"RUN:{prov}"
             base_by_event = {f.event_id: f for f in forecasts}
 
             def one(r):
@@ -131,10 +137,14 @@ def run_shared(cfg: ForecastConfig, dry_run: bool = False, agent: str = "auto", 
                 ip = im_payload(im)
                 tb = Toolbox(cfg, r.ticker, r.event_id, tf, store, bp, ip)
                 extra = json.dumps({"moves": store.content_hash()[:16], "manifest": den["manifest_sha256"][:16]})
+                if prov == "gemini":
+                    return r.event_id, gemini_mod.run_gemini_agent(cfg, _ev_dict(r, tf, tf), tb, im.im_f, spend,
+                                                                   extra_input_hash=extra)
                 return r.event_id, agent_mod.run_agent(cfg, _ev_dict(r, tf, tf), tb, bp, ip, im.im_f, spend,
                                                        extra_input_hash=extra)
 
-            with ThreadPoolExecutor(max_workers=cfg.max_concurrency) as ex:
+            workers = min(cfg.max_concurrency, gemini_mod.MAX_CONCURRENCY) if prov == "gemini" else cfg.max_concurrency
+            with ThreadPoolExecutor(max_workers=workers) as ex:
                 for eid, res in ex.map(one, list(rows.itertuples())):
                     agent_results[eid] = res
                     if res.forecast is not None:
@@ -172,7 +182,7 @@ def run_shared(cfg: ForecastConfig, dry_run: bool = False, agent: str = "auto", 
             "started_at": started.isoformat(), "finished_at": datetime.now(timezone.utc).isoformat(),
             "git_sha": git_sha(), "manifest": den, "moves_basis": store.basis, "moves_hash": store.content_hash(),
             "baseline": {"model_id": BASELINE_MODEL_ID, "prompt_hash": BASELINE_PROMPT_HASH},
-            "agent": {"status": agent_status, "model_id": cfg.model_id, "prompt_hash": agent_mod.PROMPT_HASH,
+            "agent": {"status": agent_status, "provider": prov, "model_id": agent_model_id, "prompt_hash": agent_prompt_hash,
                       "spent_usd": round(spend.spent_usd, 4), "cap_usd": cfg.max_spend_usd,
                       "spend_cap_hit": spend.stopped, "calls": spend.calls,
                       "errors": {e: r.error for e, r in agent_results.items() if r.error}},

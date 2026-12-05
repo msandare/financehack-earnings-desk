@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from . import agent as agent_mod
+from . import gemini as gemini_mod
 from .baseline import HistBaseline
 from .config import PROSPECTIVE_EVENTS, ForecastConfig
 from .data import MoveStore, load_events, session_s_n, t_f_for
@@ -94,28 +95,45 @@ def relabel_sealed(cfg: ForecastConfig, legacy_event_id: str, event_id: str, sou
     return {"path": str(new), "sha256": h, "status": "RELABELED", "relabel_of": old_sha}
 
 
+def _sealed(cfg: ForecastConfig, event_id: str, source: str) -> dict | None:
+    path = cfg.out_dir / "prospective" / f"{event_id}__{source}.json"
+    if not path.exists():
+        return None
+    return {"path": str(path), "sha256": sha256_hex(path.read_text()), "status": "ALREADY_SEALED"}
+
+
 def seal_prospective(cfg: ForecastConfig, event_ids: list[str] | None = None, agent: str = "auto",
-                     dry_run: bool = False, force: bool = False, now: datetime | None = None, log=print) -> list[dict]:
+                     dry_run: bool = False, force: bool = False, now: datetime | None = None, log=print,
+                     provider: str = "auto") -> list[dict]:
+    """Per (event, source): already sealed under the current id -> keep; sealed under the legacy id -> relabel
+    (new file, original issued_at); otherwise issue now (issued_at = cutoff = now) and seal."""
     issued_at = (now or datetime.now(timezone.utc)).replace(microsecond=0)
     store = MoveStore.load(cfg)
     hb = HistBaseline(store)
     out = []
-    spend = agent_mod.SpendTracker(cfg.max_spend_usd)
+    prov = agent_mod.choose_provider(provider) if agent != "off" else None
+    cap = min(cfg.max_spend_usd, gemini_mod.GEMINI_CAP_USD) if prov == "gemini" else cfg.max_spend_usd
+    spend = agent_mod.SpendTracker(cap)
+    sources = ("HIST_BASELINE",) + (("AGENT",) if agent != "off" else ())
     for r in _prospective_rows(cfg, event_ids):
-        if not dry_run and not force:   # already sealed under the legacy id: relabel, do not re-issue
-            rel = [relabel_sealed(cfg, r["legacy_event_id"], r["event_id"], src, now=now)
-                   for src in ("HIST_BASELINE", "AGENT")]
-            rel = [(src, x) for src, x in zip(("HIST_BASELINE", "AGENT"), rel) if x is not None]
-            if rel:
-                for src, x in rel:
-                    log(f"[prospective] {r['event_id']} {src} sha256={x['sha256'][:16]} {x['status']}")
-                    out.append({"event_id": r["event_id"], "source": src, **x})
-                continue
+        todo = []
+        for src in sources:
+            done = None
+            if not dry_run and not force:
+                done = _sealed(cfg, r["event_id"], src) or relabel_sealed(cfg, r["legacy_event_id"], r["event_id"],
+                                                                          src, now=now)
+            if done is not None:
+                log(f"[prospective] {r['event_id']} {src} sha256={done['sha256'][:16]} {done['status']}")
+                out.append({"event_id": r["event_id"], "source": src, **done})
+            else:
+                todo.append(src)
+        if not todo:
+            continue
         horizon_h = (r["t_f"] - issued_at).total_seconds() / 3600
         flags = ("IM_F_MISSING:PROSPECTIVE_NO_QUOTES", f"HORIZON_HOURS_TO_T_F={horizon_h:.1f}", "PROSPECTIVE")
         f, inp = hb.forecast(r["event_id"], r["ticker"], issued_at, issued_at=issued_at, im_f=None, extra_flags=flags)
-        recs = [f]
-        if agent != "off" and not dry_run and agent_mod.agent_available():
+        recs = [f] if "HIST_BASELINE" in todo else []
+        if "AGENT" in todo and not dry_run and prov is not None:
             bp = baseline_payload(f, inp)
             ip = {"evidence_id": f"im_f:{r['event_id']}", "im_f": None, "status": "IM_F_MISSING:PROSPECTIVE_NO_QUOTES"}
             tb = Toolbox(cfg, r["ticker"], r["event_id"], issued_at, store, bp, ip)
@@ -123,20 +141,28 @@ def seal_prospective(cfg: ForecastConfig, event_ids: list[str] | None = None, ag
             ev = {**r, "cutoff": issued_at.isoformat(), "issued_at": issued_at,
                   "horizon_note": (f"PROSPECTIVE: issued {horizon_h:.0f} hours before the normal t_f (15:30 ET on S={r['S']}); "
                                    "the stock's moves between now and close(S) are not yet known and are not part of m.")}
-            res = agent_mod.run_agent(cfg, ev, tb, bp, ip, None, spend, extra_input_hash=store.content_hash()[:16])
+            if prov == "gemini":
+                queries = (f"{r['ticker']} earnings preview {r['release_date']}",
+                           f"{r['ticker']} quarterly results expectations guidance analysts")
+                res = gemini_mod.run_gemini_agent(cfg, ev, tb, None, spend, prospective_queries=queries,
+                                                  extra_input_hash=store.content_hash()[:16])
+            else:
+                res = agent_mod.run_agent(cfg, ev, tb, bp, ip, None, spend, extra_input_hash=store.content_hash()[:16])
             if res.forecast is not None:
                 recs.append(res.forecast)
-            log(f"[agent] {r['event_id']}: {res.forecast.status if res.forecast else res.error} cost=${res.cost_usd:.3f}")
+            log(f"[agent:{prov}] {r['event_id']}: {res.forecast.status if res.forecast else res.error} "
+                f"cost=${res.cost_usd:.4f} spent=${spend.spent_usd:.4f}")
         for rec in recs:
-            info = {"event_id": rec.event_id, "source": rec.source, "status": rec.status, "issued_at": issued_at.isoformat(),
+            info = {"event_id": rec.event_id, "source": str(rec.source), "status": str(rec.status),
+                    "issued_at": issued_at.isoformat(),
                     "quantiles": {k: str(v) for k, v in sorted(rec.quantiles.items())}, "flags": list(rec.flags)}
             if dry_run:
                 info.update({"sha256": sha256_hex(canonical_json(rec)), "seal": "DRY_RUN"})
             else:
-                s = seal(cfg, rec, force=force)
-                info.update({"sha256": s["sha256"], "seal": s["status"], "path": s["path"]})
+                s_ = seal(cfg, rec, force=force)
+                info.update({"sha256": s_["sha256"], "seal": s_["status"], "path": s_["path"]})
             log(f"[prospective] {info['event_id']} {info['source']} {info['status']} sha256={info['sha256'][:16]} {info['seal']}")
             out.append(info)
-    if not agent_mod.agent_available() and agent != "off":
+    if prov is None and agent != "off":
         log("[agent] NOT_RUN_NO_API_KEY: baseline-only prospective forecasts")
     return out
