@@ -1,0 +1,2501 @@
+{
+ "accounts": {
+  "RUNUP:ALWAYS_BUY": {
+   "account_id": "RUNUP:ALWAYS_BUY",
+   "arm": "ALWAYS_BUY",
+   "buys": 5,
+   "c0_cents": 5000000,
+   "cash_cents": 4882620,
+   "closed": 5,
+   "economic_pnl_cents": -117380,
+   "economic_roi_pct": null,
+   "ending_nav_cents": 4882620,
+   "external_cost_usd": "0",
+   "filled": 5,
+   "incomplete_reasons": [
+    "nav.csv has an incomplete mark"
+   ],
+   "largest_event": {
+    "event_id": "TGT-2026Q3",
+    "pnl_cents": -41560,
+    "share_of_total_pct": "35.4063724655"
+   },
+   "nav_complete": false,
+   "open": 0,
+   "open_cost_basis_cents": 0,
+   "open_positions": 0,
+   "packages_traded": 16,
+   "pass_quality": {
+    "basis": "counterfactual r_pkg at A0 with the label B_exit (7.2)",
+    "buys_mean_cf_r_pkg": "-0.074775048",
+    "buys_n": 5,
+    "passes_mean_cf_r_pkg": "-0.1864573264",
+    "passes_n": 4
+   },
+   "passes": 6,
+   "per_package": {
+    "hit_rate": "0",
+    "mean": "-0.0723209405",
+    "median": "-0.0628171189",
+    "n": 5,
+    "trimmed_mean": "-0.0723209405"
+   },
+   "pnl_by_issuer_cents": {
+    "ADI": 0,
+    "COST": -22780,
+    "NXPI": 0,
+    "TGT": -60400,
+    "TXN": 0,
+    "WMT": -34200
+   },
+   "policy": "RUNUP",
+   "realized_pnl_cents": -117380,
+   "reasons": {
+    "EXCESS_SPREAD": 4,
+    "FILLED_CLOSED": 5,
+    "NO_EXPIRY": 2
+   },
+   "return_on_committed_pct": "-7.0201669817",
+   "risk": {
+    "capital_days_usd": "76351.2436111111",
+    "drawdown_grid": "observed valuation grid: decision and exit frames only",
+    "gross_premium_deployed_cents": 1672040,
+    "max_concurrent_positions": 2,
+    "max_drawdown_cents": 422820,
+    "max_drawdown_pct_of_c0": "8.4564",
+    "worst_event_loss_cents": -41560
+   },
+   "rows": 11,
+   "trading_pnl_cents": -117380,
+   "trading_roi_pct": null,
+   "trading_roi_pct_if_incomplete": "-2.3476"
+  },
+  "RUNUP:CASH": {
+   "account_id": "RUNUP:CASH",
+   "arm": "CASH",
+   "buys": 0,
+   "c0_cents": 5000000,
+   "cash_cents": 5000000,
+   "closed": 0,
+   "economic_pnl_cents": 0,
+   "economic_roi_pct": "0",
+   "ending_nav_cents": 5000000,
+   "external_cost_usd": "0",
+   "filled": 0,
+   "incomplete_reasons": [],
+   "largest_event": {
+    "event_id": "WMT-2027Q3",
+    "pnl_cents": 0,
+    "share_of_total_pct": null
+   },
+   "nav_complete": true,
+   "open": 0,
+   "open_cost_basis_cents": 0,
+   "open_positions": 0,
+   "packages_traded": 0,
+   "pass_quality": {
+    "basis": "counterfactual r_pkg at A0 with the label B_exit (7.2)",
+    "buys_mean_cf_r_pkg": null,
+    "buys_n": 0,
+    "passes_mean_cf_r_pkg": null,
+    "passes_n": 0
+   },
+   "passes": 11,
+   "per_package": {
+    "hit_rate": null,
+    "mean": null,
+    "median": null,
+    "n": 0,
+    "trimmed_mean": null
+   },
+   "pnl_by_issuer_cents": {
+    "ADI": 0,
+    "COST": 0,
+    "NXPI": 0,
+    "TGT": 0,
+    "TXN": 0,
+    "WMT": 0
+   },
+   "policy": "RUNUP",
+   "realized_pnl_cents": 0,
+   "reasons": {
+    "CASH_ACCOUNT": 11
+   },
+   "return_on_committed_pct": null,
+   "risk": {
+    "capital_days_usd": "0",
+    "drawdown_grid": "observed valuation grid: decision and exit frames only",
+    "gross_premium_deployed_cents": 0,
+    "max_concurrent_positions": 0,
+    "max_drawdown_cents": 0,
+    "max_drawdown_pct_of_c0": "0",
+    "worst_event_loss_cents": null
+   },
+   "rows": 11,
+   "trading_pnl_cents": 0,
+   "trading_roi_pct": "0",
+   "trading_roi_pct_if_incomplete": null
+  },
+  "RUNUP:CHALLENGER": {
+   "account_id": "RUNUP:CHALLENGER",
+   "arm": "CHALLENGER",
+   "buys": 5,
+   "c0_cents": 5000000,
+   "cash_cents": 5000000,
+   "closed": 0,
+   "economic_pnl_cents": 0,
+   "economic_roi_pct": "0",
+   "ending_nav_cents": 5000000,
+   "external_cost_usd": "0",
+   "filled": 0,
+   "incomplete_reasons": [],
+   "largest_event": {
+    "event_id": "WMT-2027Q3",
+    "pnl_cents": 0,
+    "share_of_total_pct": null
+   },
+   "nav_complete": true,
+   "open": 0,
+   "open_cost_basis_cents": 0,
+   "open_positions": 0,
+   "packages_traded": 0,
+   "pass_quality": {
+    "basis": "counterfactual r_pkg at A0 with the label B_exit (7.2)",
+    "buys_mean_cf_r_pkg": "-0.074775048",
+    "buys_n": 5,
+    "passes_mean_cf_r_pkg": "-0.1864573264",
+    "passes_n": 4
+   },
+   "passes": 6,
+   "per_package": {
+    "hit_rate": null,
+    "mean": null,
+    "median": null,
+    "n": 0,
+    "trimmed_mean": null
+   },
+   "pnl_by_issuer_cents": {
+    "ADI": 0,
+    "COST": 0,
+    "NXPI": 0,
+    "TGT": 0,
+    "TXN": 0,
+    "WMT": 0
+   },
+   "policy": "RUNUP",
+   "realized_pnl_cents": 0,
+   "reasons": {
+    "EXCESS_SPREAD": 4,
+    "LIMIT_EXPIRED": 5,
+    "NO_EXPIRY": 2
+   },
+   "return_on_committed_pct": null,
+   "risk": {
+    "capital_days_usd": "0",
+    "drawdown_grid": "observed valuation grid: decision and exit frames only",
+    "gross_premium_deployed_cents": 0,
+    "max_concurrent_positions": 0,
+    "max_drawdown_cents": 0,
+    "max_drawdown_pct_of_c0": "0",
+    "worst_event_loss_cents": null
+   },
+   "rows": 11,
+   "trading_pnl_cents": 0,
+   "trading_roi_pct": "0",
+   "trading_roi_pct_if_incomplete": null
+  },
+  "RUNUP:PRICE_ONLY": {
+   "account_id": "RUNUP:PRICE_ONLY",
+   "arm": "PRICE_ONLY",
+   "buys": 5,
+   "c0_cents": 5000000,
+   "cash_cents": 5000000,
+   "closed": 0,
+   "economic_pnl_cents": 0,
+   "economic_roi_pct": "0",
+   "ending_nav_cents": 5000000,
+   "external_cost_usd": "0",
+   "filled": 0,
+   "incomplete_reasons": [],
+   "largest_event": {
+    "event_id": "WMT-2027Q3",
+    "pnl_cents": 0,
+    "share_of_total_pct": null
+   },
+   "nav_complete": true,
+   "open": 0,
+   "open_cost_basis_cents": 0,
+   "open_positions": 0,
+   "packages_traded": 0,
+   "pass_quality": {
+    "basis": "counterfactual r_pkg at A0 with the label B_exit (7.2)",
+    "buys_mean_cf_r_pkg": "-0.074775048",
+    "buys_n": 5,
+    "passes_mean_cf_r_pkg": "-0.1864573264",
+    "passes_n": 4
+   },
+   "passes": 6,
+   "per_package": {
+    "hit_rate": null,
+    "mean": null,
+    "median": null,
+    "n": 0,
+    "trimmed_mean": null
+   },
+   "pnl_by_issuer_cents": {
+    "ADI": 0,
+    "COST": 0,
+    "NXPI": 0,
+    "TGT": 0,
+    "TXN": 0,
+    "WMT": 0
+   },
+   "policy": "RUNUP",
+   "realized_pnl_cents": 0,
+   "reasons": {
+    "EXCESS_SPREAD": 4,
+    "LIMIT_EXPIRED": 5,
+    "NO_EXPIRY": 2
+   },
+   "return_on_committed_pct": null,
+   "risk": {
+    "capital_days_usd": "0",
+    "drawdown_grid": "observed valuation grid: decision and exit frames only",
+    "gross_premium_deployed_cents": 0,
+    "max_concurrent_positions": 0,
+    "max_drawdown_cents": 0,
+    "max_drawdown_pct_of_c0": "0",
+    "worst_event_loss_cents": null
+   },
+   "rows": 11,
+   "trading_pnl_cents": 0,
+   "trading_roi_pct": "0",
+   "trading_roi_pct_if_incomplete": null
+  },
+  "RUNUP:RESEARCH": {
+   "account_id": "RUNUP:RESEARCH",
+   "arm": "RESEARCH",
+   "buys": 5,
+   "c0_cents": 5000000,
+   "cash_cents": 5000000,
+   "closed": 0,
+   "economic_pnl_cents": 0,
+   "economic_roi_pct": "0",
+   "ending_nav_cents": 5000000,
+   "external_cost_usd": "0",
+   "filled": 0,
+   "incomplete_reasons": [],
+   "largest_event": {
+    "event_id": "WMT-2027Q3",
+    "pnl_cents": 0,
+    "share_of_total_pct": null
+   },
+   "nav_complete": true,
+   "open": 0,
+   "open_cost_basis_cents": 0,
+   "open_positions": 0,
+   "packages_traded": 0,
+   "pass_quality": {
+    "basis": "counterfactual r_pkg at A0 with the label B_exit (7.2)",
+    "buys_mean_cf_r_pkg": "-0.074775048",
+    "buys_n": 5,
+    "passes_mean_cf_r_pkg": "-0.1864573264",
+    "passes_n": 4
+   },
+   "passes": 6,
+   "per_package": {
+    "hit_rate": null,
+    "mean": null,
+    "median": null,
+    "n": 0,
+    "trimmed_mean": null
+   },
+   "pnl_by_issuer_cents": {
+    "ADI": 0,
+    "COST": 0,
+    "NXPI": 0,
+    "TGT": 0,
+    "TXN": 0,
+    "WMT": 0
+   },
+   "policy": "RUNUP",
+   "realized_pnl_cents": 0,
+   "reasons": {
+    "EXCESS_SPREAD": 4,
+    "LIMIT_EXPIRED": 5,
+    "NO_EXPIRY": 2
+   },
+   "return_on_committed_pct": null,
+   "risk": {
+    "capital_days_usd": "0",
+    "drawdown_grid": "observed valuation grid: decision and exit frames only",
+    "gross_premium_deployed_cents": 0,
+    "max_concurrent_positions": 0,
+    "max_drawdown_cents": 0,
+    "max_drawdown_pct_of_c0": "0",
+    "worst_event_loss_cents": null
+   },
+   "rows": 11,
+   "trading_pnl_cents": 0,
+   "trading_roi_pct": "0",
+   "trading_roi_pct_if_incomplete": null
+  },
+  "THROUGH:ALWAYS_BUY": {
+   "account_id": "THROUGH:ALWAYS_BUY",
+   "arm": "ALWAYS_BUY",
+   "buys": 9,
+   "c0_cents": 5000000,
+   "cash_cents": 4153100,
+   "closed": 7,
+   "economic_pnl_cents": -846900,
+   "economic_roi_pct": null,
+   "ending_nav_cents": 4153100,
+   "external_cost_usd": "0",
+   "filled": 8,
+   "incomplete_reasons": [
+    "nav.csv has an incomplete mark",
+    "a decision row has nav_complete=false"
+   ],
+   "largest_event": {
+    "event_id": "WMT-2027Q2",
+    "pnl_cents": 257520,
+    "share_of_total_pct": "-45.5175339367"
+   },
+   "nav_complete": false,
+   "open": 1,
+   "open_cost_basis_cents": 281140,
+   "open_positions": 1,
+   "packages_traded": 18,
+   "pass_quality": {
+    "basis": "counterfactual r_pkg at A0 with the label B_exit (7.2)",
+    "buys_mean_cf_r_pkg": "-0.1604911848",
+    "buys_n": 9,
+    "passes_mean_cf_r_pkg": null,
+    "passes_n": 0
+   },
+   "passes": 2,
+   "per_package": {
+    "hit_rate": "0.1428571429",
+    "mean": "-0.3087244522",
+    "median": "-0.4630889393",
+    "n": 7,
+    "trimmed_mean": "-0.3087244522"
+   },
+   "pnl_by_issuer_cents": {
+    "ADI": -110280,
+    "COST": -133280,
+    "NXPI": 0,
+    "TGT": -75840,
+    "TXN": -298760,
+    "WMT": 52400
+   },
+   "policy": "THROUGH",
+   "realized_pnl_cents": -565760,
+   "reasons": {
+    "FILLED_CLOSED": 7,
+    "FILLED_OPEN": 1,
+    "LIMIT_EXPIRED": 1,
+    "NO_EXPIRY": 2
+   },
+   "return_on_committed_pct": "-23.8022314592",
+   "risk": {
+    "capital_days_usd": "18082.3052777778",
+    "drawdown_grid": "observed valuation grid: decision and exit frames only",
+    "gross_premium_deployed_cents": 2376920,
+    "max_concurrent_positions": 2,
+    "max_drawdown_cents": 846900,
+    "max_drawdown_pct_of_c0": "16.938",
+    "worst_event_loss_cents": -205120
+   },
+   "rows": 11,
+   "trading_pnl_cents": -846900,
+   "trading_roi_pct": null,
+   "trading_roi_pct_if_incomplete": "-16.938"
+  },
+  "THROUGH:CASH": {
+   "account_id": "THROUGH:CASH",
+   "arm": "CASH",
+   "buys": 0,
+   "c0_cents": 5000000,
+   "cash_cents": 5000000,
+   "closed": 0,
+   "economic_pnl_cents": 0,
+   "economic_roi_pct": "0",
+   "ending_nav_cents": 5000000,
+   "external_cost_usd": "0",
+   "filled": 0,
+   "incomplete_reasons": [],
+   "largest_event": {
+    "event_id": "WMT-2027Q3",
+    "pnl_cents": 0,
+    "share_of_total_pct": null
+   },
+   "nav_complete": true,
+   "open": 0,
+   "open_cost_basis_cents": 0,
+   "open_positions": 0,
+   "packages_traded": 0,
+   "pass_quality": {
+    "basis": "counterfactual r_pkg at A0 with the label B_exit (7.2)",
+    "buys_mean_cf_r_pkg": null,
+    "buys_n": 0,
+    "passes_mean_cf_r_pkg": null,
+    "passes_n": 0
+   },
+   "passes": 11,
+   "per_package": {
+    "hit_rate": null,
+    "mean": null,
+    "median": null,
+    "n": 0,
+    "trimmed_mean": null
+   },
+   "pnl_by_issuer_cents": {
+    "ADI": 0,
+    "COST": 0,
+    "NXPI": 0,
+    "TGT": 0,
+    "TXN": 0,
+    "WMT": 0
+   },
+   "policy": "THROUGH",
+   "realized_pnl_cents": 0,
+   "reasons": {
+    "CASH_ACCOUNT": 11
+   },
+   "return_on_committed_pct": null,
+   "risk": {
+    "capital_days_usd": "0",
+    "drawdown_grid": "observed valuation grid: decision and exit frames only",
+    "gross_premium_deployed_cents": 0,
+    "max_concurrent_positions": 0,
+    "max_drawdown_cents": 0,
+    "max_drawdown_pct_of_c0": "0",
+    "worst_event_loss_cents": null
+   },
+   "rows": 11,
+   "trading_pnl_cents": 0,
+   "trading_roi_pct": "0",
+   "trading_roi_pct_if_incomplete": null
+  },
+  "THROUGH:CHALLENGER": {
+   "account_id": "THROUGH:CHALLENGER",
+   "arm": "CHALLENGER",
+   "buys": 9,
+   "c0_cents": 5000000,
+   "cash_cents": 5000000,
+   "closed": 0,
+   "economic_pnl_cents": 0,
+   "economic_roi_pct": "0",
+   "ending_nav_cents": 5000000,
+   "external_cost_usd": "0",
+   "filled": 0,
+   "incomplete_reasons": [],
+   "largest_event": {
+    "event_id": "WMT-2027Q3",
+    "pnl_cents": 0,
+    "share_of_total_pct": null
+   },
+   "nav_complete": true,
+   "open": 0,
+   "open_cost_basis_cents": 0,
+   "open_positions": 0,
+   "packages_traded": 0,
+   "pass_quality": {
+    "basis": "counterfactual r_pkg at A0 with the label B_exit (7.2)",
+    "buys_mean_cf_r_pkg": "-0.1604911848",
+    "buys_n": 9,
+    "passes_mean_cf_r_pkg": null,
+    "passes_n": 0
+   },
+   "passes": 2,
+   "per_package": {
+    "hit_rate": null,
+    "mean": null,
+    "median": null,
+    "n": 0,
+    "trimmed_mean": null
+   },
+   "pnl_by_issuer_cents": {
+    "ADI": 0,
+    "COST": 0,
+    "NXPI": 0,
+    "TGT": 0,
+    "TXN": 0,
+    "WMT": 0
+   },
+   "policy": "THROUGH",
+   "realized_pnl_cents": 0,
+   "reasons": {
+    "LIMIT_EXPIRED": 9,
+    "NO_EXPIRY": 2
+   },
+   "return_on_committed_pct": null,
+   "risk": {
+    "capital_days_usd": "0",
+    "drawdown_grid": "observed valuation grid: decision and exit frames only",
+    "gross_premium_deployed_cents": 0,
+    "max_concurrent_positions": 0,
+    "max_drawdown_cents": 0,
+    "max_drawdown_pct_of_c0": "0",
+    "worst_event_loss_cents": null
+   },
+   "rows": 11,
+   "trading_pnl_cents": 0,
+   "trading_roi_pct": "0",
+   "trading_roi_pct_if_incomplete": null
+  },
+  "THROUGH:PRICE_ONLY": {
+   "account_id": "THROUGH:PRICE_ONLY",
+   "arm": "PRICE_ONLY",
+   "buys": 9,
+   "c0_cents": 5000000,
+   "cash_cents": 5000000,
+   "closed": 0,
+   "economic_pnl_cents": 0,
+   "economic_roi_pct": "0",
+   "ending_nav_cents": 5000000,
+   "external_cost_usd": "0",
+   "filled": 0,
+   "incomplete_reasons": [],
+   "largest_event": {
+    "event_id": "WMT-2027Q3",
+    "pnl_cents": 0,
+    "share_of_total_pct": null
+   },
+   "nav_complete": true,
+   "open": 0,
+   "open_cost_basis_cents": 0,
+   "open_positions": 0,
+   "packages_traded": 0,
+   "pass_quality": {
+    "basis": "counterfactual r_pkg at A0 with the label B_exit (7.2)",
+    "buys_mean_cf_r_pkg": "-0.1604911848",
+    "buys_n": 9,
+    "passes_mean_cf_r_pkg": null,
+    "passes_n": 0
+   },
+   "passes": 2,
+   "per_package": {
+    "hit_rate": null,
+    "mean": null,
+    "median": null,
+    "n": 0,
+    "trimmed_mean": null
+   },
+   "pnl_by_issuer_cents": {
+    "ADI": 0,
+    "COST": 0,
+    "NXPI": 0,
+    "TGT": 0,
+    "TXN": 0,
+    "WMT": 0
+   },
+   "policy": "THROUGH",
+   "realized_pnl_cents": 0,
+   "reasons": {
+    "LIMIT_EXPIRED": 9,
+    "NO_EXPIRY": 2
+   },
+   "return_on_committed_pct": null,
+   "risk": {
+    "capital_days_usd": "0",
+    "drawdown_grid": "observed valuation grid: decision and exit frames only",
+    "gross_premium_deployed_cents": 0,
+    "max_concurrent_positions": 0,
+    "max_drawdown_cents": 0,
+    "max_drawdown_pct_of_c0": "0",
+    "worst_event_loss_cents": null
+   },
+   "rows": 11,
+   "trading_pnl_cents": 0,
+   "trading_roi_pct": "0",
+   "trading_roi_pct_if_incomplete": null
+  },
+  "THROUGH:RESEARCH": {
+   "account_id": "THROUGH:RESEARCH",
+   "arm": "RESEARCH",
+   "buys": 9,
+   "c0_cents": 5000000,
+   "cash_cents": 5257520,
+   "closed": 1,
+   "economic_pnl_cents": 257520,
+   "economic_roi_pct": "5.1504",
+   "ending_nav_cents": 5257520,
+   "external_cost_usd": "0",
+   "filled": 1,
+   "incomplete_reasons": [],
+   "largest_event": {
+    "event_id": "WMT-2027Q2",
+    "pnl_cents": 257520,
+    "share_of_total_pct": "100"
+   },
+   "nav_complete": true,
+   "open": 0,
+   "open_cost_basis_cents": 0,
+   "open_positions": 0,
+   "packages_traded": 6,
+   "pass_quality": {
+    "basis": "counterfactual r_pkg at A0 with the label B_exit (7.2)",
+    "buys_mean_cf_r_pkg": "-0.1604911848",
+    "buys_n": 9,
+    "passes_mean_cf_r_pkg": null,
+    "passes_n": 0
+   },
+   "passes": 2,
+   "per_package": {
+    "hit_rate": "1",
+    "mean": "0.752454418",
+    "median": "0.752454418",
+    "n": 1,
+    "trimmed_mean": "0.752454418"
+   },
+   "pnl_by_issuer_cents": {
+    "ADI": 0,
+    "COST": 0,
+    "NXPI": 0,
+    "TGT": 0,
+    "TXN": 0,
+    "WMT": 257520
+   },
+   "policy": "THROUGH",
+   "realized_pnl_cents": 257520,
+   "reasons": {
+    "FILLED_CLOSED": 1,
+    "LIMIT_EXPIRED": 8,
+    "NO_EXPIRY": 2
+   },
+   "return_on_committed_pct": "75.2454417952",
+   "risk": {
+    "capital_days_usd": "2602.45",
+    "drawdown_grid": "observed valuation grid: decision and exit frames only",
+    "gross_premium_deployed_cents": 342240,
+    "max_concurrent_positions": 1,
+    "max_drawdown_cents": 8640,
+    "max_drawdown_pct_of_c0": "0.1728",
+    "worst_event_loss_cents": 257520
+   },
+   "rows": 11,
+   "trading_pnl_cents": 257520,
+   "trading_roi_pct": "5.1504",
+   "trading_roi_pct_if_incomplete": null
+  }
+ },
+ "attribution": [
+  {
+   "comparison": "CHALLENGER minus PRICE_ONLY ROI; MAE vs PREMIUM_ONLY",
+   "component": "Deterministic ratio challenger",
+   "history_signal_credited": false,
+   "result": "0",
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "comparison": "RESEARCH decisions that differ from CHALLENGER",
+   "component": "Research agent: evidence and vetoes",
+   "result": {
+    "RUNUP": [
+     {
+      "challenger_action": "BUY",
+      "event_id": "WMT-2027Q2",
+      "flags": [
+       "ASK_ABOVE_LIMIT_AT_T0"
+      ],
+      "pnl_difference_cents": 0,
+      "research_action": "BUY",
+      "research_reason": "LIMIT_EXPIRED"
+     },
+     {
+      "challenger_action": "BUY",
+      "event_id": "WMT-2027Q3",
+      "flags": [
+       "ASK_ABOVE_LIMIT_AT_T0"
+      ],
+      "pnl_difference_cents": 0,
+      "research_action": "BUY",
+      "research_reason": "LIMIT_EXPIRED"
+     }
+    ],
+    "THROUGH": [
+     {
+      "challenger_action": "BUY",
+      "event_id": "TXN-2026Q2",
+      "flags": [
+       "ASK_ABOVE_LIMIT_AT_T0"
+      ],
+      "pnl_difference_cents": 0,
+      "research_action": "BUY",
+      "research_reason": "LIMIT_EXPIRED"
+     },
+     {
+      "challenger_action": "BUY",
+      "event_id": "ADI-2026Q3",
+      "flags": [
+       "ASK_ABOVE_LIMIT_AT_T0"
+      ],
+      "pnl_difference_cents": 0,
+      "research_action": "BUY",
+      "research_reason": "LIMIT_EXPIRED"
+     },
+     {
+      "challenger_action": "BUY",
+      "event_id": "WMT-2027Q2",
+      "flags": [],
+      "pnl_difference_cents": 257520,
+      "research_action": "BUY",
+      "research_reason": "FILLED_CLOSED"
+     },
+     {
+      "challenger_action": "BUY",
+      "event_id": "TXN-2026Q3",
+      "flags": [
+       "ASK_ABOVE_LIMIT_AT_T0"
+      ],
+      "pnl_difference_cents": 0,
+      "research_action": "BUY",
+      "research_reason": "LIMIT_EXPIRED"
+     },
+     {
+      "challenger_action": "BUY",
+      "event_id": "WMT-2027Q3",
+      "flags": [
+       "ASK_ABOVE_LIMIT_AT_T0"
+      ],
+      "pnl_difference_cents": 0,
+      "research_action": "BUY",
+      "research_reason": "LIMIT_EXPIRED"
+     },
+     {
+      "challenger_action": "BUY",
+      "event_id": "ADI-2026Q4",
+      "flags": [
+       "ASK_ABOVE_LIMIT_AT_T0"
+      ],
+      "pnl_difference_cents": 0,
+      "research_action": "BUY",
+      "research_reason": "LIMIT_EXPIRED"
+     }
+    ]
+   }
+  },
+  {
+   "comparison": "paired WIS vs HIST_BASELINE (H4)",
+   "component": "Move-forecasting agent",
+   "result": "-0.004069036",
+   "verdict": "EVIDENCE"
+  },
+  {
+   "comparison": "RESEARCH minus CHALLENGER economic ROI",
+   "component": "Research arm overall",
+   "result": {
+    "RUNUP": "0",
+    "THROUGH": "5.1504"
+   }
+  },
+  {
+   "comparison": "AGENT_GATED minus HIST_GATED shadow ROI",
+   "component": "Agent selection",
+   "result": null
+  },
+  {
+   "comparison": "direct held-out exit-bid MAE (8.5 #2)",
+   "component": "Agent forecast as a pricing input",
+   "note": "not satisfied by the shadow accounts; not run on Saturday",
+   "result": null
+  }
+ ],
+ "comparisons": {
+  "RUNUP:ALWAYS_BUY-CASH": {
+   "arm": "ALWAYS_BUY",
+   "arm_economic_roi_pct": null,
+   "closed_arm": 5,
+   "closed_comparator": 0,
+   "comparator": "CASH",
+   "comparator_economic_roi_pct": "0",
+   "complete": false,
+   "diagnostic": {
+    "basis": "event_rows.csv",
+    "clusters": 10,
+    "events": 11,
+    "hi": "-1.2536",
+    "interval": "0.8",
+    "lo": "-3.52252",
+    "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+    "resamples": 2000,
+    "seed": 20261205,
+    "sum_pp": "-2.3476"
+   },
+   "hypothesis": "H2",
+   "point_pp": null,
+   "policy": "RUNUP",
+   "rule": 1,
+   "rule_reason": "a required mark is missing in a compared arm",
+   "stress": {
+    "note": null,
+    "sign_stable": false,
+    "variants_run": 13
+   },
+   "verdict": "INCOMPLETE"
+  },
+  "RUNUP:CHALLENGER-PRICE_ONLY": {
+   "arm": "CHALLENGER",
+   "arm_economic_roi_pct": "0",
+   "closed_arm": 0,
+   "closed_comparator": 0,
+   "comparator": "PRICE_ONLY",
+   "comparator_economic_roi_pct": "0",
+   "complete": true,
+   "diagnostic": {
+    "basis": "event_rows.csv",
+    "clusters": 10,
+    "events": 11,
+    "hi": "0",
+    "interval": "0.8",
+    "lo": "0",
+    "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+    "resamples": 2000,
+    "seed": 20261205,
+    "sum_pp": "0"
+   },
+   "hypothesis": "H3 (run-up, secondary)",
+   "point_pp": "0",
+   "policy": "RUNUP",
+   "rule": 2,
+   "rule_reason": "fewer than 5 closed positions (0, 0)",
+   "stress": {
+    "note": null,
+    "sign_stable": false,
+    "variants_run": 13
+   },
+   "verdict": "INCONCLUSIVE"
+  },
+  "RUNUP:PRICE_ONLY-CASH": {
+   "arm": "PRICE_ONLY",
+   "arm_economic_roi_pct": "0",
+   "closed_arm": 0,
+   "closed_comparator": 0,
+   "comparator": "CASH",
+   "comparator_economic_roi_pct": "0",
+   "complete": true,
+   "diagnostic": {
+    "basis": "event_rows.csv",
+    "clusters": 10,
+    "events": 11,
+    "hi": "0",
+    "interval": "0.8",
+    "lo": "0",
+    "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+    "resamples": 2000,
+    "seed": 20261205,
+    "sum_pp": "0"
+   },
+   "hypothesis": "H2 secondary",
+   "point_pp": "0",
+   "policy": "RUNUP",
+   "rule": 2,
+   "rule_reason": "fewer than 5 closed positions (0)",
+   "stress": {
+    "note": null,
+    "sign_stable": false,
+    "variants_run": 13
+   },
+   "verdict": "INCONCLUSIVE"
+  },
+  "RUNUP:RESEARCH-CHALLENGER": {
+   "arm": "RESEARCH",
+   "arm_economic_roi_pct": "0",
+   "closed_arm": 0,
+   "closed_comparator": 0,
+   "comparator": "CHALLENGER",
+   "comparator_economic_roi_pct": "0",
+   "complete": true,
+   "diagnostic": {
+    "basis": "event_rows.csv",
+    "clusters": 10,
+    "events": 11,
+    "hi": "0",
+    "interval": "0.8",
+    "lo": "0",
+    "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+    "resamples": 2000,
+    "seed": 20261205,
+    "sum_pp": "0"
+   },
+   "hypothesis": "Research diagnostic",
+   "point_pp": "0",
+   "policy": "RUNUP",
+   "rule": 2,
+   "rule_reason": "fewer than 5 closed positions (0, 0)",
+   "stress": {
+    "note": null,
+    "sign_stable": false,
+    "variants_run": 13
+   },
+   "verdict": "INCONCLUSIVE"
+  },
+  "THROUGH:ALWAYS_BUY-CASH": {
+   "arm": "ALWAYS_BUY",
+   "arm_economic_roi_pct": null,
+   "closed_arm": 7,
+   "closed_comparator": 0,
+   "comparator": "CASH",
+   "comparator_economic_roi_pct": "0",
+   "complete": false,
+   "diagnostic": {
+    "basis": "event_rows.csv",
+    "clusters": 10,
+    "events": 11,
+    "hi": "-0.0196",
+    "interval": "0.8",
+    "lo": "-21.37932",
+    "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+    "resamples": 2000,
+    "seed": 20261205,
+    "sum_pp": "-11.3152"
+   },
+   "hypothesis": "Always-buy (through-release)",
+   "point_pp": null,
+   "policy": "THROUGH",
+   "rule": 1,
+   "rule_reason": "a required mark is missing in a compared arm",
+   "stress": {
+    "note": null,
+    "sign_stable": false,
+    "variants_run": 13
+   },
+   "verdict": "INCOMPLETE"
+  },
+  "THROUGH:CHALLENGER-PRICE_ONLY": {
+   "arm": "CHALLENGER",
+   "arm_economic_roi_pct": "0",
+   "closed_arm": 0,
+   "closed_comparator": 0,
+   "comparator": "PRICE_ONLY",
+   "comparator_economic_roi_pct": "0",
+   "complete": true,
+   "diagnostic": {
+    "basis": "event_rows.csv",
+    "clusters": 10,
+    "events": 11,
+    "hi": "0",
+    "interval": "0.8",
+    "lo": "0",
+    "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+    "resamples": 2000,
+    "seed": 20261205,
+    "sum_pp": "0"
+   },
+   "hypothesis": "H3",
+   "point_pp": "0",
+   "policy": "THROUGH",
+   "rule": 2,
+   "rule_reason": "fewer than 5 closed positions (0, 0)",
+   "stress": {
+    "note": null,
+    "sign_stable": false,
+    "variants_run": 13
+   },
+   "verdict": "INCONCLUSIVE"
+  },
+  "THROUGH:PRICE_ONLY-CASH": {
+   "arm": "PRICE_ONLY",
+   "arm_economic_roi_pct": "0",
+   "closed_arm": 0,
+   "closed_comparator": 0,
+   "comparator": "CASH",
+   "comparator_economic_roi_pct": "0",
+   "complete": true,
+   "diagnostic": {
+    "basis": "event_rows.csv",
+    "clusters": 10,
+    "events": 11,
+    "hi": "0",
+    "interval": "0.8",
+    "lo": "0",
+    "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+    "resamples": 2000,
+    "seed": 20261205,
+    "sum_pp": "0"
+   },
+   "hypothesis": "Price-only (through-release)",
+   "point_pp": "0",
+   "policy": "THROUGH",
+   "rule": 2,
+   "rule_reason": "fewer than 5 closed positions (0)",
+   "stress": {
+    "note": null,
+    "sign_stable": false,
+    "variants_run": 13
+   },
+   "verdict": "INCONCLUSIVE"
+  },
+  "THROUGH:RESEARCH-CHALLENGER": {
+   "arm": "RESEARCH",
+   "arm_economic_roi_pct": "5.1504",
+   "closed_arm": 1,
+   "closed_comparator": 0,
+   "comparator": "CHALLENGER",
+   "comparator_economic_roi_pct": "0",
+   "complete": true,
+   "diagnostic": {
+    "basis": "event_rows.csv",
+    "clusters": 10,
+    "events": 11,
+    "hi": "10.3008",
+    "interval": "0.8",
+    "lo": "0",
+    "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+    "resamples": 2000,
+    "seed": 20261205,
+    "sum_pp": "5.1504"
+   },
+   "hypothesis": "Research diagnostic",
+   "point_pp": "5.1504",
+   "policy": "THROUGH",
+   "rule": 2,
+   "rule_reason": "fewer than 5 closed positions (1, 0)",
+   "stress": {
+    "note": null,
+    "sign_stable": false,
+    "variants_run": 13
+   },
+   "verdict": "INCONCLUSIVE"
+  }
+ },
+ "conclusion": "Across 106 expected releases (11 run-up and 11 through-release opportunities), 0 had confirmed timing (inferred rows reported separately) and 68 had priced exits. The price-only account traded 0 packages (run-up) and 0 (through-release); the challenger traded 0 and 0. Economic ROI was 0% (run-up, price-only) and 0% (through-release, challenger), versus [unavailable: RUNUP:ALWAYS_BUY marks incomplete]% (run-up) and [unavailable: THROUGH:ALWAYS_BUY marks incomplete]% (through-release) for always-buy. The challenger's incremental ROI over price-only was 0 percentage points (80% interval 0 to 0): verdict INCONCLUSIVE. Agent move forecasts scored a mean WIS of 0.041231508485 versus 0.045300544535 for the historical baseline on 4 events: verdict EVIDENCE. The largest single event contributed [unavailable: no realized P&L in THROUGH:CHALLENGER]% of P&L. Results use OPRA consolidated minute quotes, full-spread fills, USD 0.70 per contract per side, and 10 release dates as independent clusters.",
+ "config_hash": "fe3c68f2be915df7e07249c441e0456d8fdfd4d41970dedf28f111bb855bdefa",
+ "evidence_level": "Forecast and trading evaluation (historical simulation)",
+ "forecast": {
+  "AGENT_deployable": {
+   "coverage_50": "0.25",
+   "coverage_80": "0.5",
+   "mean_width_50": "0.0565",
+   "mean_width_80": "0.1115",
+   "mean_wis": "0.041231508485",
+   "median_abs_error_q50": "0.0382716525",
+   "n": 4
+  },
+  "AGENT_when_answered": {
+   "coverage_50": "0.25",
+   "coverage_80": "0.5",
+   "mean_width_50": "0.0565",
+   "mean_width_80": "0.1115",
+   "mean_wis": "0.041231508485",
+   "median_abs_error_q50": "0.0382716525",
+   "n": 4
+  },
+  "HIST_BASELINE": {
+   "coverage_50": "0.25",
+   "coverage_80": "0.75",
+   "mean_width_50": "0.07370789",
+   "mean_width_80": "0.1391903725",
+   "mean_wis": "0.045300544535",
+   "median_abs_error_q50": "0.0407067725",
+   "n": 4
+  },
+  "brier_p_exceed": {
+   "mean": "0.2087",
+   "n": 4
+  },
+  "counts": {
+   "AGENT": {
+    "abstained": 0,
+    "contamination_possible": 0,
+    "cost_usd": "2.503152",
+    "invalid": 0,
+    "issued": 56,
+    "ok": 56
+   },
+   "HIST_BASELINE": {
+    "abstained": 0,
+    "contamination_possible": 0,
+    "cost_usd": "0",
+    "invalid": 0,
+    "issued": 40,
+    "ok": 40
+   }
+  },
+  "coverage_table": [
+   {
+    "agent": {
+     "i50": [
+      "0.026",
+      "0.072"
+     ],
+     "i80": [
+      "0.012",
+      "0.1"
+     ],
+     "in50": false,
+     "in80": false,
+     "q50": "0.046",
+     "wis": "0.1038493413"
+    },
+    "event_id": "ADI-2026Q4",
+    "exceeds_im_f": true,
+    "flags": [],
+    "hist": {
+     "i50": [
+      "0.01793487",
+      "0.06894805"
+     ],
+     "i80": [
+      "0.0070225",
+      "0.10338935"
+     ],
+     "in50": false,
+     "in80": false,
+     "q50": "0.03909712",
+     "wis": "0.1059309493"
+    },
+    "im_f": "0.07149502",
+    "m": "0.1737293413"
+   },
+   {
+    "agent": {
+     "i50": [
+      "0.03",
+      "0.09"
+     ],
+     "i80": [
+      "0.014",
+      "0.135"
+     ],
+     "in50": true,
+     "in80": true,
+     "q50": "0.055",
+     "wis": "0.01381643824"
+    },
+    "event_id": "TGT-2026Q3",
+    "exceeds_im_f": false,
+    "flags": [],
+    "hist": {
+     "i50": [
+      "0.03548723",
+      "0.13642559"
+     ],
+     "i80": [
+      "0.01376212",
+      "0.20382953"
+     ],
+     "in50": true,
+     "in80": true,
+     "q50": "0.07752182",
+     "wis": "0.02517733464"
+    },
+    "im_f": "0.08351648",
+    "m": "0.0401178088"
+   },
+   {
+    "agent": {
+     "i50": [
+      "0.029",
+      "0.099"
+     ],
+     "i80": [
+      "0.012",
+      "0.155"
+     ],
+     "in50": false,
+     "in80": true,
+     "q50": "0.058",
+     "wis": "0.0250645759"
+    },
+    "event_id": "TXN-2026Q3",
+    "exceeds_im_f": false,
+    "flags": [],
+    "hist": {
+     "i50": [
+      "0.02814511",
+      "0.10820231"
+     ],
+     "i80": [
+      "0.01101805",
+      "0.16304962"
+     ],
+     "in50": false,
+     "in80": true,
+     "q50": "0.0616216",
+     "wis": "0.0268139227"
+    },
+    "im_f": "0.07098577",
+    "m": "0.0180923735"
+   },
+   {
+    "agent": {
+     "i50": [
+      "0.025",
+      "0.075"
+     ],
+     "i80": [
+      "0.011",
+      "0.105"
+     ],
+     "in50": false,
+     "in80": false,
+     "q50": "0.047",
+     "wis": "0.0221956785"
+    },
+    "event_id": "WMT-2027Q3",
+    "exceeds_im_f": false,
+    "flags": [],
+    "hist": {
+     "i50": [
+      "0.02208682",
+      "0.08490964"
+     ],
+     "i80": [
+      "0.00856538",
+      "0.12686104"
+     ],
+     "in50": false,
+     "in80": true,
+     "q50": "0.04824864",
+     "wis": "0.0232799715"
+    },
+    "im_f": "0.06183537",
+    "m": "0.0103643215"
+   }
+  ],
+  "excluded": [
+   {
+    "event_id": "AA-2026Q3",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "ACHR-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "AMAT-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "AMD-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "AMZN-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "APLD-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "ASTS-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "AXP-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "BA-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "BLK-2026Q3",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "COF-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "COHR-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "COIN-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "CRWV-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "CSCO-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "DAL-2026Q3",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "DOW-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "GM-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "GOOGL-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "HAL-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "HIMS-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "LITE-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "MSFT-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "NEM-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "NKE-2026Q3",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "NVDA-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "NXPI-2026Q3",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "PYPL-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "RDDT-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "RKLB-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "SOFI-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "STZ-2026Q3",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "TJX-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "TLRY-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "TPR-2026Q4",
+    "reason": "no realized move label"
+   },
+   {
+    "event_id": "VLO-2026Q4",
+    "reason": "no realized move label"
+   }
+  ],
+  "h4_verdict": "EVIDENCE",
+  "im_f_point_error_median": "0.0521822225",
+  "paired_deployable": {
+   "clusters": 4,
+   "hi": "-0.0015829505",
+   "interval": "0.8",
+   "lo": "-0.0066381869",
+   "mean_diff": "-0.004069036",
+   "n": 4,
+   "note": null,
+   "verdict": "EVIDENCE"
+  },
+  "paired_when_answered": {
+   "clusters": 4,
+   "hi": "-0.0015829505",
+   "interval": "0.8",
+   "lo": "-0.0066381869",
+   "mean_diff": "-0.004069036",
+   "n": 4,
+   "note": null,
+   "verdict": "EVIDENCE"
+  },
+  "scored_events": 4
+ },
+ "funnel": {
+  "RUNUP": {
+   "confirmed_only": {
+    "accounts": {},
+    "counts": {
+     "affordable": 0,
+     "definitions_standard": 0,
+     "expected_releases": 106,
+     "matched_t0_frame": 0,
+     "model_supported": 0,
+     "schedule_recovered": 11,
+     "session_supported": 0,
+     "spread_ok": 0,
+     "timing_confirmed_or_inferred": 0
+    },
+    "stages": [
+     {
+      "count": 106,
+      "denominator": null,
+      "stage": "expected_releases"
+     },
+     {
+      "count": 11,
+      "denominator": 106,
+      "stage": "schedule_recovered"
+     },
+     {
+      "count": 0,
+      "denominator": 11,
+      "stage": "timing_confirmed_or_inferred"
+     },
+     {
+      "count": 0,
+      "denominator": 0,
+      "stage": "session_supported"
+     },
+     {
+      "count": 0,
+      "denominator": 0,
+      "stage": "definitions_standard"
+     },
+     {
+      "count": 0,
+      "denominator": 0,
+      "stage": "matched_t0_frame"
+     },
+     {
+      "count": 0,
+      "denominator": 0,
+      "stage": "spread_ok"
+     },
+     {
+      "count": 0,
+      "denominator": 0,
+      "stage": "affordable"
+     },
+     {
+      "count": 0,
+      "denominator": 0,
+      "stage": "model_supported"
+     }
+    ]
+   },
+   "eligibility_reasons": {
+    "EXCESS_SPREAD": 4,
+    "NO_EXPIRY": 2
+   },
+   "primary": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "affordable": 5,
+      "buy": 5,
+      "closed": 5,
+      "eligible": 5,
+      "filled": 5,
+      "model_supported": 5,
+      "open": 0,
+      "pass": 0
+     },
+     "RUNUP:CASH": {
+      "affordable": 5,
+      "buy": 0,
+      "closed": 0,
+      "eligible": 5,
+      "filled": 0,
+      "model_supported": 5,
+      "open": 0,
+      "pass": 5
+     },
+     "RUNUP:CHALLENGER": {
+      "affordable": 5,
+      "buy": 5,
+      "closed": 0,
+      "eligible": 5,
+      "filled": 0,
+      "model_supported": 5,
+      "open": 0,
+      "pass": 0
+     },
+     "RUNUP:PRICE_ONLY": {
+      "affordable": 5,
+      "buy": 5,
+      "closed": 0,
+      "eligible": 5,
+      "filled": 0,
+      "model_supported": 5,
+      "open": 0,
+      "pass": 0
+     },
+     "RUNUP:RESEARCH": {
+      "affordable": 5,
+      "buy": 5,
+      "closed": 0,
+      "eligible": 5,
+      "filled": 0,
+      "model_supported": 5,
+      "open": 0,
+      "pass": 0
+     }
+    },
+    "counts": {
+     "affordable": 5,
+     "definitions_standard": 9,
+     "expected_releases": 106,
+     "matched_t0_frame": 9,
+     "model_supported": 5,
+     "schedule_recovered": 11,
+     "session_supported": 11,
+     "spread_ok": 5,
+     "timing_confirmed": 11
+    },
+    "stages": [
+     {
+      "count": 106,
+      "denominator": null,
+      "stage": "expected_releases"
+     },
+     {
+      "count": 11,
+      "denominator": 106,
+      "stage": "schedule_recovered"
+     },
+     {
+      "count": 11,
+      "denominator": 11,
+      "stage": "timing_confirmed"
+     },
+     {
+      "count": 11,
+      "denominator": 11,
+      "stage": "session_supported"
+     },
+     {
+      "count": 9,
+      "denominator": 11,
+      "stage": "definitions_standard"
+     },
+     {
+      "count": 9,
+      "denominator": 9,
+      "stage": "matched_t0_frame"
+     },
+     {
+      "count": 5,
+      "denominator": 9,
+      "stage": "spread_ok"
+     },
+     {
+      "count": 5,
+      "denominator": 5,
+      "stage": "affordable"
+     },
+     {
+      "count": 5,
+      "denominator": 5,
+      "stage": "model_supported"
+     }
+    ]
+   },
+   "sensitivity": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "affordable": 5,
+      "buy": 5,
+      "closed": 5,
+      "eligible": 5,
+      "filled": 5,
+      "model_supported": 5,
+      "open": 0,
+      "pass": 0
+     },
+     "RUNUP:CASH": {
+      "affordable": 5,
+      "buy": 0,
+      "closed": 0,
+      "eligible": 5,
+      "filled": 0,
+      "model_supported": 5,
+      "open": 0,
+      "pass": 5
+     },
+     "RUNUP:CHALLENGER": {
+      "affordable": 5,
+      "buy": 5,
+      "closed": 0,
+      "eligible": 5,
+      "filled": 0,
+      "model_supported": 5,
+      "open": 0,
+      "pass": 0
+     },
+     "RUNUP:PRICE_ONLY": {
+      "affordable": 5,
+      "buy": 5,
+      "closed": 0,
+      "eligible": 5,
+      "filled": 0,
+      "model_supported": 5,
+      "open": 0,
+      "pass": 0
+     },
+     "RUNUP:RESEARCH": {
+      "affordable": 5,
+      "buy": 5,
+      "closed": 0,
+      "eligible": 5,
+      "filled": 0,
+      "model_supported": 5,
+      "open": 0,
+      "pass": 0
+     }
+    },
+    "counts": {
+     "affordable": 5,
+     "definitions_standard": 9,
+     "expected_releases": 106,
+     "matched_t0_frame": 9,
+     "model_supported": 5,
+     "schedule_recovered": 11,
+     "session_supported": 11,
+     "spread_ok": 5,
+     "timing_confirmed_or_inferred": 11
+    },
+    "stages": [
+     {
+      "count": 106,
+      "denominator": null,
+      "stage": "expected_releases"
+     },
+     {
+      "count": 11,
+      "denominator": 106,
+      "stage": "schedule_recovered"
+     },
+     {
+      "count": 11,
+      "denominator": 11,
+      "stage": "timing_confirmed_or_inferred"
+     },
+     {
+      "count": 11,
+      "denominator": 11,
+      "stage": "session_supported"
+     },
+     {
+      "count": 9,
+      "denominator": 11,
+      "stage": "definitions_standard"
+     },
+     {
+      "count": 9,
+      "denominator": 9,
+      "stage": "matched_t0_frame"
+     },
+     {
+      "count": 5,
+      "denominator": 9,
+      "stage": "spread_ok"
+     },
+     {
+      "count": 5,
+      "denominator": 5,
+      "stage": "affordable"
+     },
+     {
+      "count": 5,
+      "denominator": 5,
+      "stage": "model_supported"
+     }
+    ]
+   }
+  },
+  "THROUGH": {
+   "confirmed_only": {
+    "accounts": {},
+    "counts": {
+     "affordable": 0,
+     "definitions_standard": 0,
+     "expected_releases": 106,
+     "matched_t0_frame": 0,
+     "model_supported": 0,
+     "schedule_recovered": 11,
+     "session_supported": 0,
+     "spread_ok": 0,
+     "timing_confirmed_or_inferred": 0
+    },
+    "stages": [
+     {
+      "count": 106,
+      "denominator": null,
+      "stage": "expected_releases"
+     },
+     {
+      "count": 11,
+      "denominator": 106,
+      "stage": "schedule_recovered"
+     },
+     {
+      "count": 0,
+      "denominator": 11,
+      "stage": "timing_confirmed_or_inferred"
+     },
+     {
+      "count": 0,
+      "denominator": 0,
+      "stage": "session_supported"
+     },
+     {
+      "count": 0,
+      "denominator": 0,
+      "stage": "definitions_standard"
+     },
+     {
+      "count": 0,
+      "denominator": 0,
+      "stage": "matched_t0_frame"
+     },
+     {
+      "count": 0,
+      "denominator": 0,
+      "stage": "spread_ok"
+     },
+     {
+      "count": 0,
+      "denominator": 0,
+      "stage": "affordable"
+     },
+     {
+      "count": 0,
+      "denominator": 0,
+      "stage": "model_supported"
+     }
+    ]
+   },
+   "eligibility_reasons": {
+    "NO_EXPIRY": 2
+   },
+   "primary": {
+    "accounts": {
+     "THROUGH:ALWAYS_BUY": {
+      "affordable": 9,
+      "buy": 9,
+      "closed": 7,
+      "eligible": 9,
+      "filled": 8,
+      "model_supported": 9,
+      "open": 1,
+      "pass": 0
+     },
+     "THROUGH:CASH": {
+      "affordable": 9,
+      "buy": 0,
+      "closed": 0,
+      "eligible": 9,
+      "filled": 0,
+      "model_supported": 9,
+      "open": 0,
+      "pass": 9
+     },
+     "THROUGH:CHALLENGER": {
+      "affordable": 9,
+      "buy": 9,
+      "closed": 0,
+      "eligible": 9,
+      "filled": 0,
+      "model_supported": 9,
+      "open": 0,
+      "pass": 0
+     },
+     "THROUGH:PRICE_ONLY": {
+      "affordable": 9,
+      "buy": 9,
+      "closed": 0,
+      "eligible": 9,
+      "filled": 0,
+      "model_supported": 9,
+      "open": 0,
+      "pass": 0
+     },
+     "THROUGH:RESEARCH": {
+      "affordable": 9,
+      "buy": 9,
+      "closed": 1,
+      "eligible": 9,
+      "filled": 1,
+      "model_supported": 9,
+      "open": 0,
+      "pass": 0
+     }
+    },
+    "counts": {
+     "affordable": 9,
+     "definitions_standard": 9,
+     "expected_releases": 106,
+     "matched_t0_frame": 9,
+     "model_supported": 9,
+     "schedule_recovered": 11,
+     "session_supported": 11,
+     "spread_ok": 9,
+     "timing_confirmed": 11
+    },
+    "stages": [
+     {
+      "count": 106,
+      "denominator": null,
+      "stage": "expected_releases"
+     },
+     {
+      "count": 11,
+      "denominator": 106,
+      "stage": "schedule_recovered"
+     },
+     {
+      "count": 11,
+      "denominator": 11,
+      "stage": "timing_confirmed"
+     },
+     {
+      "count": 11,
+      "denominator": 11,
+      "stage": "session_supported"
+     },
+     {
+      "count": 9,
+      "denominator": 11,
+      "stage": "definitions_standard"
+     },
+     {
+      "count": 9,
+      "denominator": 9,
+      "stage": "matched_t0_frame"
+     },
+     {
+      "count": 9,
+      "denominator": 9,
+      "stage": "spread_ok"
+     },
+     {
+      "count": 9,
+      "denominator": 9,
+      "stage": "affordable"
+     },
+     {
+      "count": 9,
+      "denominator": 9,
+      "stage": "model_supported"
+     }
+    ]
+   },
+   "sensitivity": {
+    "accounts": {
+     "THROUGH:ALWAYS_BUY": {
+      "affordable": 9,
+      "buy": 9,
+      "closed": 7,
+      "eligible": 9,
+      "filled": 8,
+      "model_supported": 9,
+      "open": 1,
+      "pass": 0
+     },
+     "THROUGH:CASH": {
+      "affordable": 9,
+      "buy": 0,
+      "closed": 0,
+      "eligible": 9,
+      "filled": 0,
+      "model_supported": 9,
+      "open": 0,
+      "pass": 9
+     },
+     "THROUGH:CHALLENGER": {
+      "affordable": 9,
+      "buy": 9,
+      "closed": 0,
+      "eligible": 9,
+      "filled": 0,
+      "model_supported": 9,
+      "open": 0,
+      "pass": 0
+     },
+     "THROUGH:PRICE_ONLY": {
+      "affordable": 9,
+      "buy": 9,
+      "closed": 0,
+      "eligible": 9,
+      "filled": 0,
+      "model_supported": 9,
+      "open": 0,
+      "pass": 0
+     },
+     "THROUGH:RESEARCH": {
+      "affordable": 9,
+      "buy": 9,
+      "closed": 1,
+      "eligible": 9,
+      "filled": 1,
+      "model_supported": 9,
+      "open": 0,
+      "pass": 0
+     }
+    },
+    "counts": {
+     "affordable": 9,
+     "definitions_standard": 9,
+     "expected_releases": 106,
+     "matched_t0_frame": 9,
+     "model_supported": 9,
+     "schedule_recovered": 11,
+     "session_supported": 11,
+     "spread_ok": 9,
+     "timing_confirmed_or_inferred": 11
+    },
+    "stages": [
+     {
+      "count": 106,
+      "denominator": null,
+      "stage": "expected_releases"
+     },
+     {
+      "count": 11,
+      "denominator": 106,
+      "stage": "schedule_recovered"
+     },
+     {
+      "count": 11,
+      "denominator": 11,
+      "stage": "timing_confirmed_or_inferred"
+     },
+     {
+      "count": 11,
+      "denominator": 11,
+      "stage": "session_supported"
+     },
+     {
+      "count": 9,
+      "denominator": 11,
+      "stage": "definitions_standard"
+     },
+     {
+      "count": 9,
+      "denominator": 9,
+      "stage": "matched_t0_frame"
+     },
+     {
+      "count": 9,
+      "denominator": 9,
+      "stage": "spread_ok"
+     },
+     {
+      "count": 9,
+      "denominator": 9,
+      "stage": "affordable"
+     },
+     {
+      "count": 9,
+      "denominator": 9,
+      "stage": "model_supported"
+     }
+    ]
+   }
+  }
+ },
+ "hypotheses": [
+  {
+   "closed": "5/0",
+   "comparison": "RUNUP:ALWAYS_BUY-CASH",
+   "diagnostic": {
+    "basis": "event_rows.csv",
+    "clusters": 10,
+    "events": 11,
+    "hi": "-1.2536",
+    "interval": "0.8",
+    "lo": "-3.52252",
+    "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+    "resamples": 2000,
+    "seed": 20261205,
+    "sum_pp": "-2.3476"
+   },
+   "id": "H2",
+   "mean_per_package_return": "-0.0723209405",
+   "point": null,
+   "rule": 1,
+   "rule_reason": "a required mark is missing in a compared arm",
+   "secondary": "0",
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "closed": "0/0",
+   "comparison": "THROUGH:CHALLENGER-PRICE_ONLY",
+   "diagnostic": {
+    "basis": "event_rows.csv",
+    "clusters": 10,
+    "events": 11,
+    "hi": "0",
+    "interval": "0.8",
+    "lo": "0",
+    "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+    "resamples": 2000,
+    "seed": 20261205,
+    "sum_pp": "0"
+   },
+   "id": "H3",
+   "point": "0",
+   "rule": 2,
+   "rule_reason": "fewer than 5 closed positions (0, 0)",
+   "secondary_exit_mae": {
+    "CHALLENGER": {
+     "mae_usd_per_share": "5.9214046111",
+     "n": 18
+    },
+    "PREMIUM_ONLY": {
+     "mae_usd_per_share": null,
+     "n": 0
+    },
+    "PRICE_ONLY": {
+     "mae_usd_per_share": "5.6295143889",
+     "n": 18
+    },
+    "history_signal_credited": false,
+    "note": "PREMIUM_ONLY comparator unavailable: not credited"
+   },
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "closed": null,
+   "comparison": "AGENT - HIST_BASELINE mean paired WIS (deployable)",
+   "diagnostic": {
+    "hi": "-0.0015829505",
+    "lo": "-0.0066381869"
+   },
+   "id": "H4",
+   "n": 4,
+   "point": "-0.004069036",
+   "verdict": "EVIDENCE"
+  },
+  {
+   "comparison": "promotion criteria 1-3 (8.5)",
+   "criteria": {
+    "1_paired_wis_upper_below_zero_30_answered": false,
+    "2_direct_exit_bid_test": "not run: requires agent Q0.50/IM_f exit-bid model (not in run dir)",
+    "3_agent_gated_roi_ge_hist_gated": null,
+    "4_prospective_10_events": "cannot be met on Saturday"
+   },
+   "id": "H5",
+   "note": "NOT PROMOTED by construction on Saturday (8.5)",
+   "point": null,
+   "verdict": "NOT PROMOTED"
+  },
+  {
+   "closed": "0/0",
+   "comparison": "RUNUP:RESEARCH-CHALLENGER",
+   "decisions_changed": 2,
+   "diagnostic": {
+    "basis": "event_rows.csv",
+    "clusters": 10,
+    "events": 11,
+    "hi": "0",
+    "interval": "0.8",
+    "lo": "0",
+    "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+    "resamples": 2000,
+    "seed": 20261205,
+    "sum_pp": "0"
+   },
+   "id": "Research diagnostic (RUNUP)",
+   "point": "0",
+   "rule": 2,
+   "rule_reason": "fewer than 5 closed positions (0, 0)",
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "closed": "1/0",
+   "comparison": "THROUGH:RESEARCH-CHALLENGER",
+   "decisions_changed": 6,
+   "diagnostic": {
+    "basis": "event_rows.csv",
+    "clusters": 10,
+    "events": 11,
+    "hi": "10.3008",
+    "interval": "0.8",
+    "lo": "0",
+    "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+    "resamples": 2000,
+    "seed": 20261205,
+    "sum_pp": "5.1504"
+   },
+   "id": "Research diagnostic (THROUGH)",
+   "point": "5.1504",
+   "rule": 2,
+   "rule_reason": "fewer than 5 closed positions (1, 0)",
+   "verdict": "INCONCLUSIVE"
+  }
+ ],
+ "labels": {
+  "missing_exit": 0,
+  "n": 134,
+  "priced_exits": 134,
+  "zero_leg": 5
+ },
+ "mode": "HISTORICAL",
+ "primary_timing_classes": [
+  "CONFIRMED",
+  "INFERRED"
+ ],
+ "reliability": {
+  "balance_difference_cents": 0,
+  "balance_difference_rows": 0,
+  "clock_leaks": 0,
+  "duplicate_fills": 0,
+  "failed_jobs": null,
+  "invariant_failures": 0,
+  "note": "failed jobs/retries/recovery are recorded by the coordinator, not in the run directory",
+  "p0_acceptance": true,
+  "recovery_time_s": null,
+  "retries": null
+ },
+ "research": {
+  "RUNUP": {
+   "break_even_research_cost_usd": null,
+   "changed": [
+    {
+     "challenger_action": "BUY",
+     "event_id": "WMT-2027Q2",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "pnl_difference_cents": 0,
+     "research_action": "BUY",
+     "research_reason": "LIMIT_EXPIRED"
+    },
+    {
+     "challenger_action": "BUY",
+     "event_id": "WMT-2027Q3",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "pnl_difference_cents": 0,
+     "research_action": "BUY",
+     "research_reason": "LIMIT_EXPIRED"
+    }
+   ],
+   "decisions_changed": 2,
+   "note": null,
+   "pnl_of_changed_cents": 0,
+   "research_cost_per_event_usd": "0",
+   "research_cost_usd": "0",
+   "researched_events": 0
+  },
+  "THROUGH": {
+   "break_even_research_cost_usd": null,
+   "changed": [
+    {
+     "challenger_action": "BUY",
+     "event_id": "TXN-2026Q2",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "pnl_difference_cents": 0,
+     "research_action": "BUY",
+     "research_reason": "LIMIT_EXPIRED"
+    },
+    {
+     "challenger_action": "BUY",
+     "event_id": "ADI-2026Q3",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "pnl_difference_cents": 0,
+     "research_action": "BUY",
+     "research_reason": "LIMIT_EXPIRED"
+    },
+    {
+     "challenger_action": "BUY",
+     "event_id": "WMT-2027Q2",
+     "flags": [],
+     "pnl_difference_cents": 257520,
+     "research_action": "BUY",
+     "research_reason": "FILLED_CLOSED"
+    },
+    {
+     "challenger_action": "BUY",
+     "event_id": "TXN-2026Q3",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "pnl_difference_cents": 0,
+     "research_action": "BUY",
+     "research_reason": "LIMIT_EXPIRED"
+    },
+    {
+     "challenger_action": "BUY",
+     "event_id": "WMT-2027Q3",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "pnl_difference_cents": 0,
+     "research_action": "BUY",
+     "research_reason": "LIMIT_EXPIRED"
+    },
+    {
+     "challenger_action": "BUY",
+     "event_id": "ADI-2026Q4",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "pnl_difference_cents": 0,
+     "research_action": "BUY",
+     "research_reason": "LIMIT_EXPIRED"
+    }
+   ],
+   "decisions_changed": 6,
+   "note": null,
+   "pnl_of_changed_cents": 257520,
+   "research_cost_per_event_usd": "0",
+   "research_cost_usd": "0",
+   "researched_events": 0
+  },
+  "claims": {
+   "note": "extraction_eval.csv absent: claim accuracy unavailable"
+  }
+ },
+ "run_id": "historical-test-20261205T175452Z",
+ "seal": {
+  "problems": [],
+  "status": "SEALED_OK"
+ },
+ "shadow": {
+  "note": "no shadow selection accounts in this run"
+ },
+ "stress": {
+  "base": {
+   "RUNUP:ALWAYS_BUY-CASH": null,
+   "RUNUP:CHALLENGER-PRICE_ONLY": "0",
+   "RUNUP:PRICE_ONLY-CASH": "0",
+   "RUNUP:RESEARCH-CHALLENGER": "0",
+   "THROUGH:ALWAYS_BUY-CASH": null,
+   "THROUGH:CHALLENGER-PRICE_ONLY": "0",
+   "THROUGH:PRICE_ONLY-CASH": "0",
+   "THROUGH:RESEARCH-CHALLENGER": "5.1504"
+  },
+  "present": true,
+  "variants": [
+   {
+    "error": null,
+    "name": "fill_delay_1",
+    "points_pp": {
+     "RUNUP:ALWAYS_BUY-CASH": null,
+     "RUNUP:CHALLENGER-PRICE_ONLY": "0",
+     "RUNUP:PRICE_ONLY-CASH": "0",
+     "RUNUP:RESEARCH-CHALLENGER": "0",
+     "THROUGH:ALWAYS_BUY-CASH": null,
+     "THROUGH:CHALLENGER-PRICE_ONLY": "0",
+     "THROUGH:PRICE_ONLY-CASH": "0",
+     "THROUGH:RESEARCH-CHALLENGER": "5.1504"
+    },
+    "status": "RUN"
+   },
+   {
+    "error": null,
+    "name": "fill_delay_2",
+    "points_pp": {
+     "RUNUP:ALWAYS_BUY-CASH": null,
+     "RUNUP:CHALLENGER-PRICE_ONLY": "0",
+     "RUNUP:PRICE_ONLY-CASH": "0",
+     "RUNUP:RESEARCH-CHALLENGER": "0",
+     "THROUGH:ALWAYS_BUY-CASH": null,
+     "THROUGH:CHALLENGER-PRICE_ONLY": "0",
+     "THROUGH:PRICE_ONLY-CASH": "0",
+     "THROUGH:RESEARCH-CHALLENGER": "5.1504"
+    },
+    "status": "RUN"
+   },
+   {
+    "error": null,
+    "name": "spread_widen_25",
+    "points_pp": {
+     "RUNUP:ALWAYS_BUY-CASH": null,
+     "RUNUP:CHALLENGER-PRICE_ONLY": "0",
+     "RUNUP:PRICE_ONLY-CASH": "0",
+     "RUNUP:RESEARCH-CHALLENGER": "0",
+     "THROUGH:ALWAYS_BUY-CASH": null,
+     "THROUGH:CHALLENGER-PRICE_ONLY": "0",
+     "THROUGH:PRICE_ONLY-CASH": "0",
+     "THROUGH:RESEARCH-CHALLENGER": null
+    },
+    "status": "RUN"
+   },
+   {
+    "error": null,
+    "name": "spread_widen_50",
+    "points_pp": {
+     "RUNUP:ALWAYS_BUY-CASH": null,
+     "RUNUP:CHALLENGER-PRICE_ONLY": "0",
+     "RUNUP:PRICE_ONLY-CASH": "0",
+     "RUNUP:RESEARCH-CHALLENGER": "0",
+     "THROUGH:ALWAYS_BUY-CASH": null,
+     "THROUGH:CHALLENGER-PRICE_ONLY": "0",
+     "THROUGH:PRICE_ONLY-CASH": "0",
+     "THROUGH:RESEARCH-CHALLENGER": null
+    },
+    "status": "RUN"
+   },
+   {
+    "error": null,
+    "name": "fees_x2",
+    "points_pp": {
+     "RUNUP:ALWAYS_BUY-CASH": null,
+     "RUNUP:CHALLENGER-PRICE_ONLY": "0",
+     "RUNUP:PRICE_ONLY-CASH": "0",
+     "RUNUP:RESEARCH-CHALLENGER": "0",
+     "THROUGH:ALWAYS_BUY-CASH": null,
+     "THROUGH:CHALLENGER-PRICE_ONLY": "0",
+     "THROUGH:PRICE_ONLY-CASH": "0",
+     "THROUGH:RESEARCH-CHALLENGER": "5.1168"
+    },
+    "status": "RUN"
+   },
+   {
+    "error": null,
+    "name": "largest_winner_removed:WMT-2027Q2",
+    "points_pp": {
+     "RUNUP:ALWAYS_BUY-CASH": null,
+     "RUNUP:CHALLENGER-PRICE_ONLY": "0",
+     "RUNUP:PRICE_ONLY-CASH": "0",
+     "RUNUP:RESEARCH-CHALLENGER": "0",
+     "THROUGH:ALWAYS_BUY-CASH": null,
+     "THROUGH:CHALLENGER-PRICE_ONLY": "0",
+     "THROUGH:PRICE_ONLY-CASH": "0",
+     "THROUGH:RESEARCH-CHALLENGER": "0"
+    },
+    "status": "RUN"
+   },
+   {
+    "error": null,
+    "name": "leave_out_issuer:ADI",
+    "points_pp": {
+     "RUNUP:ALWAYS_BUY-CASH": null,
+     "RUNUP:CHALLENGER-PRICE_ONLY": "0",
+     "RUNUP:PRICE_ONLY-CASH": "0",
+     "RUNUP:RESEARCH-CHALLENGER": "0",
+     "THROUGH:ALWAYS_BUY-CASH": "-9.1096",
+     "THROUGH:CHALLENGER-PRICE_ONLY": "0",
+     "THROUGH:PRICE_ONLY-CASH": "0",
+     "THROUGH:RESEARCH-CHALLENGER": "5.1504"
+    },
+    "status": "RUN"
+   },
+   {
+    "error": null,
+    "name": "leave_out_issuer:COST",
+    "points_pp": {
+     "RUNUP:ALWAYS_BUY-CASH": null,
+     "RUNUP:CHALLENGER-PRICE_ONLY": "0",
+     "RUNUP:PRICE_ONLY-CASH": "0",
+     "RUNUP:RESEARCH-CHALLENGER": "0",
+     "THROUGH:ALWAYS_BUY-CASH": null,
+     "THROUGH:CHALLENGER-PRICE_ONLY": "0",
+     "THROUGH:PRICE_ONLY-CASH": "0",
+     "THROUGH:RESEARCH-CHALLENGER": "5.1504"
+    },
+    "status": "RUN"
+   },
+   {
+    "error": null,
+    "name": "leave_out_issuer:NXPI",
+    "points_pp": {
+     "RUNUP:ALWAYS_BUY-CASH": null,
+     "RUNUP:CHALLENGER-PRICE_ONLY": "0",
+     "RUNUP:PRICE_ONLY-CASH": "0",
+     "RUNUP:RESEARCH-CHALLENGER": "0",
+     "THROUGH:ALWAYS_BUY-CASH": null,
+     "THROUGH:CHALLENGER-PRICE_ONLY": "0",
+     "THROUGH:PRICE_ONLY-CASH": "0",
+     "THROUGH:RESEARCH-CHALLENGER": "5.1504"
+    },
+    "status": "RUN"
+   },
+   {
+    "error": null,
+    "name": "leave_out_issuer:TGT",
+    "points_pp": {
+     "RUNUP:ALWAYS_BUY-CASH": null,
+     "RUNUP:CHALLENGER-PRICE_ONLY": "0",
+     "RUNUP:PRICE_ONLY-CASH": "0",
+     "RUNUP:RESEARCH-CHALLENGER": "0",
+     "THROUGH:ALWAYS_BUY-CASH": null,
+     "THROUGH:CHALLENGER-PRICE_ONLY": "0",
+     "THROUGH:PRICE_ONLY-CASH": "0",
+     "THROUGH:RESEARCH-CHALLENGER": "5.1504"
+    },
+    "status": "RUN"
+   },
+   {
+    "error": null,
+    "name": "leave_out_issuer:TXN",
+    "points_pp": {
+     "RUNUP:ALWAYS_BUY-CASH": null,
+     "RUNUP:CHALLENGER-PRICE_ONLY": "0",
+     "RUNUP:PRICE_ONLY-CASH": "0",
+     "RUNUP:RESEARCH-CHALLENGER": "0",
+     "THROUGH:ALWAYS_BUY-CASH": null,
+     "THROUGH:CHALLENGER-PRICE_ONLY": "0",
+     "THROUGH:PRICE_ONLY-CASH": "0",
+     "THROUGH:RESEARCH-CHALLENGER": "5.1504"
+    },
+    "status": "RUN"
+   },
+   {
+    "error": null,
+    "name": "leave_out_issuer:WMT",
+    "points_pp": {
+     "RUNUP:ALWAYS_BUY-CASH": "-1.6636",
+     "RUNUP:CHALLENGER-PRICE_ONLY": "0",
+     "RUNUP:PRICE_ONLY-CASH": "0",
+     "RUNUP:RESEARCH-CHALLENGER": "0",
+     "THROUGH:ALWAYS_BUY-CASH": null,
+     "THROUGH:CHALLENGER-PRICE_ONLY": "0",
+     "THROUGH:PRICE_ONLY-CASH": "0",
+     "THROUGH:RESEARCH-CHALLENGER": "0"
+    },
+    "status": "RUN"
+   },
+   {
+    "error": null,
+    "name": "research_cost_x2",
+    "points_pp": {
+     "RUNUP:ALWAYS_BUY-CASH": null,
+     "RUNUP:CHALLENGER-PRICE_ONLY": "0",
+     "RUNUP:PRICE_ONLY-CASH": "0",
+     "RUNUP:RESEARCH-CHALLENGER": "0",
+     "THROUGH:ALWAYS_BUY-CASH": null,
+     "THROUGH:CHALLENGER-PRICE_ONLY": "0",
+     "THROUGH:PRICE_ONLY-CASH": "0",
+     "THROUGH:RESEARCH-CHALLENGER": "5.1504"
+    },
+    "status": "RUN"
+   },
+   {
+    "error": null,
+    "name": "timing_add_inferred",
+    "points_pp": {},
+    "status": "requires decision-provider rerun"
+   },
+   {
+    "error": null,
+    "name": "spread_filter_0.25",
+    "points_pp": {},
+    "status": "requires decision-provider rerun"
+   }
+  ]
+ }
+}
