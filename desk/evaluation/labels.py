@@ -17,7 +17,7 @@ from desk.contracts.canonical import to_jsonable
 from desk.contracts.clock import et, next_minute_boundary_after
 from desk.contracts.codec import from_dict
 from desk.contracts.enums import Flag, LabelKind, LegQuoteStatus, Partition, ReleaseClass
-from desk.contracts.released import write_released_labels
+from desk.contracts.released import read_released_labels, released_labels_path, write_released_labels
 from desk.contracts.types import ActualRelease, Label, OpportunityPlan, PlannedEvent, ReleasedLabel
 
 Q10 = Decimal("1E-10")
@@ -128,10 +128,18 @@ def to_released(lab: Label) -> ReleasedLabel:
 
 def release_labels(labels: Iterable[Label], partitions: Sequence[str] = ("train",),
                    path: str | Path | None = None) -> Path:
-    """Write the released-labels file for A4's trainer, restricted to `partitions` (default Train only)."""
+    """Merge `labels` into the released-labels file for A4's trainer, restricted to `partitions` (default Train).
+
+    Rows already in the file are kept (re-filtered to `partitions`); the current batch wins for the
+    (event_id, policy) keys it contains. Releasing a Test-only batch therefore never drops released Train labels.
+    """
     allowed = {Partition(p) for p in partitions}
-    rows = [to_released(lab) for lab in labels if Partition(lab.partition) in allowed]
-    return write_released_labels(rows, path)
+    p = released_labels_path(path)
+    merged = {label_key(r.event_id, r.policy): r for r in (read_released_labels(p) if p.exists() else ())
+              if Partition(r.partition) in allowed}
+    merged.update({label_key(lab.event_id, lab.policy): to_released(lab) for lab in labels
+                   if Partition(lab.partition) in allowed})
+    return write_released_labels(list(merged.values()), p)
 
 
 def _visible(lab: Label, cutoff: datetime) -> Label:
