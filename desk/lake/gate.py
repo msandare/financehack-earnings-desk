@@ -17,7 +17,7 @@ from desk.providers.events.sessions import et_instant
 from . import api
 from .paths import calendar_dir
 
-EVENT_ID = "NXPI-2025-10-27"
+EVENT_ID = "NXPI-2025Q3"
 MAX_DTE = 21
 FALLBACKS = 2
 
@@ -71,6 +71,57 @@ def first_exit_frame(ticker, call_sym, put_sym, N, u, last_minutes=30, zero_bid_
     return None, cid, pid, tried
 
 
+def _leg(row) -> "Leg":
+    from desk.contracts.types import Leg
+
+    return Leg(raw_symbol=row["raw_symbol"], instrument_id=int(row["instrument_id"]), right=row["right"],
+               strike=Decimal(str(row["strike"])), expiration=row["expiration"], multiplier=int(row["multiplier"]))
+
+
+def factory_trace(event_id: str, sel, t0, u) -> bool:
+    """Re-run the join through the AGENTS.md factories (what `desk replay --mode historical` calls)."""
+    from desk.contracts.clock import et
+    from desk.contracts.config import load_config
+    from desk.providers.events.calendar import load_calendar
+
+    from .sources import open_bar_source, open_quote_source
+
+    cfg = load_config()
+    cal = load_calendar(cfg)
+    evs = [e for e in cal.events(["train", "validation", "test", "shared", "prospective"]) if e.event_id == event_id]
+    print(f"[F1] load_calendar(cfg).events(all): {event_id} found={len(evs) == 1}")
+    if len(evs) != 1:
+        return False
+    pe = evs[0]
+    print(f"     PlannedEvent fiscal_period={pe.fiscal_period!r} partition={pe.partition.value} class={pe.planned_class.value}"
+          f" timing={pe.timing_class.value} S={pe.planned_s} N={pe.planned_n} S-3={pe.runup_s_minus_3} notice={pe.notice_id}")
+    qs = open_quote_source(cfg)
+    legs = (_leg(sel["call"]), _leg(sel["put"]))
+    ok = True
+    for hhmm in ("15:45", "15:46", "15:47"):
+        k = et(pe.planned_s, hhmm)
+        qq = [qs.leg_quote(leg, k) for leg in legs]
+        txt = " | ".join("None" if q is None else f"{q.status.value} id={q.instrument_id} {q.bid}/{q.ask} "
+                         f"sz={q.bid_size}/{q.ask_size} rec={_et(q.record_ts)}" for q in qq)
+        print(f"[F2] leg_quote S {hhmm} ET: {txt}")
+        ok &= hhmm != "15:45" or all(q is not None for q in qq)
+    exit_ok = False
+    for m in range(1, 31):
+        k = pd.Timestamp(u).to_pydatetime() + timedelta(minutes=m)
+        qq = [qs.leg_quote(leg, k) for leg in legs]
+        if all(q is not None for q in qq):
+            b = sum(q.bid for q in qq)
+            print(f"[F3] exit frame {_et(k)}: " + " | ".join(
+                f"{q.status.value} id={q.instrument_id} {q.bid}/{q.ask}" for q in qq) + f" package bid={b}")
+            exit_ok = True
+            break
+    if not exit_ok:
+        print("[F3] exit: no admissible frame in 30 minutes after u (MISSING_EXIT)")
+    bars = open_bar_source(cfg)
+    print(f"[F4] open_bar_source(cfg).close: S={bars.close(pe.issuer, pe.planned_s)} N={bars.close(pe.issuer, pe.planned_n)}")
+    return ok and exit_ok
+
+
 def _et(ts) -> str:
     return pd.Timestamp(ts).tz_convert(api.ET_TZ).strftime("%Y-%m-%d %H:%M:%S %Z")
 
@@ -95,7 +146,7 @@ def main(event_id: str = EVENT_ID) -> int:
     if sq is None:
         print("[2] spot: NO_SPOT")
         return 1
-    print(f"[2] spot at t0={_et(t0)}: mid={sq.mid} bid={sq.bid} ask={sq.ask} source={sq.source} "
+    print(f"[2] spot at t0={_et(t0)}: mid={sq.mid} bid={sq.bid} ask={sq.ask} feed={sq.feed} "
           f"(ATM parity pair K={info['strike']} exp={info['expiration']})")
     print(f"    cross-check Yahoo close(S)={api.daily_close(tk, S)} (16:00, after t0; not a decision input)")
     d_all = api.definitions(tk, S)
@@ -137,5 +188,6 @@ def main(event_id: str = EVENT_ID) -> int:
     if cs and cn:
         print(f"[7] reaction move m=|close(N)/close(S)-1|={abs(cn / cs - 1):.4f} (close S {cs}, N {cn}); "
               f"available_at {_et(r['N_close_utc'])}")
+    ok &= factory_trace(event_id, sel, t0, u)
     print("GATE", "PASS" if ok else "FAIL")
     return 0 if ok else 1
