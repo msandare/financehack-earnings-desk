@@ -17,7 +17,7 @@ llm = ["anthropic>=0.40"]
 mongo = ["pymongo>=4.6"]
 
 [dependency-groups]
-dev = ["pytest>=8.0", "import-linter>=2.0", "ruff>=0.6"]
+dev = ["pytest>=8.0", "import-linter>=2.0", "ruff>=0.6", "mongomock>=4.1"]
 
 [project.scripts]
 desk = "desk.cli.main:main"
