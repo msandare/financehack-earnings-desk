@@ -1049,7 +1049,8 @@ def funnel_html(stages: list[tuple[str, int | None]]) -> str:
 
 
 STAGE_LABEL = {"expected_releases": "Expected releases", "schedule_recovered": "Schedule recovered",
-               "timing_confirmed": "Timing confirmed", "timing_confirmed_or_inferred": "Timing confirmed",
+               "timing_confirmed": "Timing confirmed", "timing_confirmed_or_inferred": "Timing confirmed or inferred",
+               "timing_confirmed_or_inferred_primary": "Timing confirmed or inferred",
                "session_supported": "Session supported", "definitions_standard": "Standard contracts",
                "matched_t0_frame": "Matched t0 frame", "spread_ok": "Spread ≤ 8%", "affordable": "Affordable",
                "model_supported": "Model supported"}
@@ -1187,7 +1188,7 @@ def results_from_scorecard(card: dict, run_dir: Path) -> dict:
         if ch:
             stages += [("Challenger: buy", ch.get("buy")), ("Challenger: filled", ch.get("filled")),
                        ("Challenger: closed", ch.get("closed"))]
-        funnels.append((("Through-release" if pol == "THROUGH" else "Run-up") + " · primary (confirmed timing)", stages))
+        funnels.append((("Through-release" if pol == "THROUGH" else "Run-up") + " · primary (confirmed or inferred timing)", stages))
     rows, bars = [], []
     accts = card.get("accounts") or {}
 
@@ -1307,6 +1308,8 @@ def sponsor_cards(content: dict, active: set[str], have_run: bool) -> str:
             st, cls = "active in this run", "on"
         elif str(s.get("status", "")).lower() == "used":
             st, cls = "used in the build", "on"
+        elif str(s.get("status", "")).lower() == "qualified":
+            st, cls = "built · qualified on live Atlas", "on"
         else:
             st, cls = "integration point · behind a flag", "off"
         out.append(f'<div class="card" data-reveal><div class="sp {cls}"><i></i>{esc(st)}</div><h3>{esc(s.get("name"))}</h3>'

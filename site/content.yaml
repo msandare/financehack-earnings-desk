@@ -17,12 +17,14 @@ members:
 # Shown as pills under "Built with". Edit freely.
 tools:
   - {name: Python 3.12, note: uv, lockfile}
-  - {name: Claude, note: research + forecasting agents, coding agents}
+  - {name: Claude Opus 5.5, note: move-forecast agent (40 of 40), coding + QA agents}
   - {name: pandas + PyArrow, note: Parquet lake}
   - {name: SQLite, note: journal + stores (P0 default)}
   - {name: exchange-calendars, note: S / N sessions}
   - {name: Databento OPRA, note: minute quotes, never published}
-  - {name: Alpaca, note: daily bars}
+  - {name: Yahoo Finance + SEC EDGAR, note: daily closes, release timing}
+  - {name: Google Gemini 3.8 Flash, note: move-forecast agent (16 of 40)}
+  - {name: Finnhub, note: dated company news}
   - {name: import-linter, note: information boundary in CI}
   - {name: pytest + ruff, note: golden fixtures to the cent}
   - {name: GitHub Actions, note: CI}
@@ -33,13 +35,14 @@ tools:
 sponsors:
   - name: MongoDB Atlas
     key: mongodb
-    status: designed
+    status: qualified
     role: >-
       Decision and outcome stores behind the existing repository interface. Separate database users
       (desk_decision_rw vs desk_eval) turn the information boundary into a credential boundary.
+      Qualified against a live cluster (identical journals, refused cross-reads); the official run used SQLite.
   - name: Atlas Vector Search
     key: mongodb
-    status: designed
+    status: qualified
     role: >-
       Point-in-time evidence index: the $vectorSearch pre-filter on available_at runs inside the database,
       so retrieval cannot reach a passage published after the cutoff.
@@ -57,7 +60,7 @@ sponsors:
       outcome credentials.
   - name: You.com
     key: youcom
-    status: designed
+    status: used
     role: >-
-      News search for sealed prospective forecasts only, behind the AsOf tool. Never used for historical
+      Live news for the two sealed prospective forecasts (Broadcom, Costco), behind the AsOf tool. Never used for historical
       decisions, where a search index would leak the future.

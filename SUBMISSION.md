@@ -1,7 +1,7 @@
 # Autonomous Earnings-Options Desk
 
 **Team:** N00bs4EquitiesOPtions · Mike Sandare, Alex Olive · FinanceHack, December 5, 2026
-**Repo:** https://github.com/msandare/financehack-earnings-desk
+**Repo:** https://github.com/msandare/financehack-earnings-desk · **Official run:** `results/historical-test-20261205T175452Z/`
 
 An autonomous agent desk that trades US equity earnings straddles on a deterministic, point-in-time historical
 replay, and reports honestly whether it has an edge, no edge, or not enough evidence.
@@ -9,85 +9,123 @@ replay, and reports honestly whether it has an edge, no edge, or not enough evid
 ## What it does
 
 1. **Plans** every earnings release of six issuers (COST, WMT, TGT, TXN, NXPI, ADI) from 2024 to November 2026,
-   placing each decision before the release whether the issuer reports before the open or after the close.
-2. **Researches** each event before the decision with LLM agents that read only documents available at the time
-   (EDGAR 8-Ks, dated news). Every number they extract is re-parsed from a cited span.
-3. **Forecasts** the stock's reaction move as quantiles, and scores the agent against a historical baseline (WIS).
-4. **Prices** an at-the-money straddle with a price-only model and a challenger. The challenger compares the
-   issuer's historical earnings moves with the option-implied move, following Milian (2023) and Goyal and
-   Saretto (2009).
-5. **Trades** five accounts per policy (cash, always-buy, price-only, challenger, research), USD 50,000 each,
-   against later minute OPRA quotes: it crosses the full spread, pays fees, and fills nothing at the midpoint.
-6. **Accounts** for every pass and every cent in an append-only journal. Balances are a fold of the journal.
-7. **Judges** itself with a rubric written before the test block was opened: EFFECT ABOVE δ /
+   placing each decision session before the release whether the issuer reports before the open or after the close.
+2. **Forecasts** the stock's reaction move as quantiles with LLM agents (Claude Opus 5.5 and Gemini 3.8 Flash) that
+   see only evidence available at the cutoff, and scores them against a historical baseline with the weighted
+   interval score (WIS).
+3. **Prices** an at-the-money straddle with a price-only model (10% trimmed mean of past exit-bid ratios) and a
+   challenger. The challenger compares the issuer's historical earnings moves with the option-implied move,
+   following Milian (2023) and Goyal and Saretto (2009).
+4. **Trades** five accounts per policy (cash, always-buy, price-only, challenger, research), USD 50,000 each, in two
+   timing policies (run-up and through-release). It fills against later minute OPRA quotes, crosses the full
+   spread, pays fees, and never fills at the midpoint.
+5. **Accounts** for every pass and every cent in an append-only journal. Balances are a fold of the journal.
+6. **Judges** itself with an ordered rubric frozen before the test block was opened: EFFECT ABOVE δ /
    POSITIVE EFFECT (diagnostic) / NO ECONOMICALLY MEANINGFUL EDGE / INCONCLUSIVE / INCOMPLETE.
 
-## Results (sealed test block, July–November 2026)
+## Results (historical simulation; sealed test block of 11 releases per policy, July–November 2026)
 
-_Filled from `scorecard.json` of the sealed run, verbatim: funnel, ROI by account, verdicts, stress._
+- **Mechanics:**
+  - 0 duplicate fills, 0¢ balance differences, 0 clock leaks, 0 invariant failures.
+  - `desk audit` PASS; an independent recomputation from the fills alone matches (G5).
+  - The golden fixtures (WF-0, GF-1..3) reproduce to the cent.
+- **Funnel:**
+  - Through-release: 11 releases; 9 had a standard expiry (2 NXPI events had none, NO_EXPIRY); all 9 were within
+    the 8% spread limit, affordable and model-supported.
+  - Run-up: 11 releases; 9 had a standard expiry; 5 remained after the spread filter.
+- **The models said BUY on every eligible event but never got filled.** The ask stayed above their limit for the
+  whole two-minute window, so price-only and challenger filled 0 packages in both policies. Had they bought at the
+  t0 ask, the mean package return would have been −16.0% through release and −7.5% in the run-up. Passing avoided
+  those losses (a diagnostic, not a verdict).
+- **Always-buy control:**
+  - Through release: −USD 5,657.60 realized on 7 closed positions (1 of 7 positive), plus 1 open position
+    (ADI-2026Q4, zero bid at exit).
+  - Run-up: −USD 1,173.80 on 5 closed positions (0 of 5 positive).
+- **Research arm:** +USD 2,575.20 (+5.15% economic ROI) from one fill (WMT-2027Q2). The stress set removes it, so the
+  verdict is INCONCLUSIVE (1 closed position).
+- **Verdicts:**
+  - H2 (run-up always-buy vs cash): **_TBD after re-score_** (event-level diagnostic −3.52 to −1.25 pp).
+  - H3 (challenger vs price-only): **INCONCLUSIVE**; neither arm closed a position.
+  - H4 (agent vs baseline forecasts): **EVIDENCE on 4 sealed events**. The 4 rows mix models (3 Claude, 1 Gemini);
+    see the 40-event table below.
+  - H5: **NOT PROMOTED** (by construction on the event day).
+- **Move forecasts on the 40-event shared manifest** (Oct–Nov 2026, all after the models' stated cutoff;
+  event-cluster bootstrap, 80% interval):
 
-- Funnel: TBD
-- Economic ROI (through-release): price-only TBD, challenger TBD, always-buy TBD
-- Challenger vs price-only: TBD pp (80% interval TBD to TBD), verdict **TBD**
-- Agent vs baseline WIS on TBD post-cutoff events: verdict **TBD**
-- Sealed prospective forecasts: Broadcom (Dec 9) and Costco (Dec 10), with hashes in `desk/forecast/sealed/HASHES.txt`
+  | Model | n | Mean WIS | Paired diff vs baseline | Reading |
+  |---|---|---|---|---|
+  | HIST_BASELINE | 40 | 0.0320 | — | — |
+  | Claude Opus 5.5 | 40 | 0.0299 | −0.00214 [−0.00394, −0.00032] | evidence (upper bound < 0) |
+  | Gemini 3.8 Flash | 16 | 0.0217 | −0.00265 [−0.00474, −0.00100] | evidence on 16 events only |
 
-These are historical simulations with simulated fills. With about 11 test events per policy, INCONCLUSIVE is the
-expected honest verdict unless an effect is large.
+  On the 16 events both models answered, Claude scores slightly better than Gemini (−0.00095). Claude's 80%
+  intervals covered only 68% of outcomes, so they are too narrow.
+- **Sealed prospective forecasts** (scored after release): Broadcom (Dec 9) and Costco (Dec 10), committed with
+  sha256 hashes in `desk/forecast/sealed/HASHES.txt`.
+
+With 11 events per policy, INCONCLUSIVE and INCOMPLETE are the honest outcomes. No claim of profitability is made.
 
 ## Why you can trust the numbers
 
-- **Point-in-time:** every source carries the earliest instant it could have been seen, and decision code cannot
-  read anything later than its cutoff.
-- **Outcomes are walled off:** outcomes live in a separate store that only the evaluator can open. CI enforces
-  this with import-linter contracts.
-- **Golden fixtures:** every fixture's cash, fees and ROI were computed by hand before any code existed, and the
-  replay reproduces them to the cent (WF-0, GF-1..3).
-- **Independent QA:** a separate QA agent wrote 27 adversarial scenarios. 30% of them sit in a hidden oracle
-  outside the repo.
-- **Seeded mutants:** CI must kill them all: midpoint fills, a future exit funding an earlier entry, a stale
-  schedule, a zero-bid leg treated as sold, and money-rounding bugs.
-- **Independent recomputation (G5):** cash and ROI are recomputed from the fills alone and must match.
+- **Point-in-time:** every source carries the earliest instant it could have been seen. Cutoff tests
+  (`tests/research/test_cutoff.py`, Q07) prove that a document available one second after the cutoff is invisible;
+  the audit found 0 clock leaks.
+- **Outcomes are walled off:** outcomes live in a separate store that only the evaluator process opens, with
+  import-linter contracts enforced in CI. In the official run this is a software boundary; a MongoDB credential
+  boundary is built and qualified (below).
+- **Golden fixtures:** cash, fees and ROI were computed by hand before any code existed, and the replay reproduces
+  them to the cent.
+- **Independent QA:** a separate QA agent wrote adversarial scenarios: 19 in the repo plus a hidden set outside it.
+  Mutation tests must kill seeded bugs: midpoint fills, a future exit funding an earlier entry, a stale schedule,
+  a zero-bid leg treated as sold, and money rounding.
+- **Sealed before scoring:** test events sha256 `ab5b9540…4143845`, seal sha256 `0acfb58c…f97e1a`, code `4ec829d`,
+  journal hash `3082a1c7d446`. Evaluator reporting fixes made after the seal changed no decision or journal entry.
 
 ## Tools we built
 
 - `desk` CLI (`python -m desk …`): calendar, lake, research, train, forecast, replay, audit, labels, evaluate,
-  stress, export, UI build.
+  stress, export, UI and MongoDB commands.
 - A deterministic replay engine: a chronological per-account event queue, a governor, an all-or-none broker,
   and a journal with fold and invariants.
 - An evaluator: labels with their own availability instants, cluster-bootstrap diagnostics, the ordered verdict
   rubric, a stress set, and a public export that holds no licensed data.
-- A read-only replay inspector and the showcase site (`site/`), with an auto-generated walkthrough video.
-- QA tooling: adversarial scenarios, a mutation harness, a hidden oracle and the G5 recompute.
+- Data tooling (Workstream A): an EDGAR and Yahoo release calendar, a Databento OPRA → Parquet lake with checksums
+  and carry-forward, a cutoff-bound research index over 4,859 dated documents, model training on released labels
+  only, and move-forecast agents.
+- A read-only replay inspector, the showcase site (`site/`) with an auto-generated walkthrough video, and QA
+  tooling (adversarial scenarios, mutation harness, hidden oracle, G5 recompute).
 
-## Tools and services we used
+## Tools and services used
 
-| Tool | How we used it |
+| Tool | How it was used |
 |---|---|
-| Claude (Claude Code agents) | Built the system with parallel coding, review and QA agents |
-| Google Gemini | Move-forecast agent (model id frozen and recorded; contamination flagged before its cutoff) |
-| You.com Search API | Live news for prospective forecasts only (historical web search stays off by design) |
-| MongoDB Atlas | _TBD after qualification:_ decision and outcome stores behind separate database users, Vector Search with a time pre-filter, live change streams |
-| Coder | _TBD:_ isolated evaluator workspace |
-| Archil | _TBD:_ hidden-oracle disk |
-| Databento (OPRA cbbo-1m, definitions) | Option quotes; raw rows never committed or exported |
-| SEC EDGAR, Yahoo Finance, Finnhub, EarningsWatcher (CC BY 4.0) | Release timing, daily moves, dated news, implied-move cross-check |
-| Python 3.12, uv, pandas, PyArrow, exchange-calendars, SQLite, import-linter, pytest, GitHub Actions, ffmpeg | Core stack |
+| Claude (Opus 5.5 via Claude Code) | Move-forecast agent on all 40 cohort events and both prospective forecasts (USD 2.27); also the coding, review and QA agents that built the repository |
+| Google Gemini 3.8 Flash | Move-forecast agent on 16 of 40 cohort events (free-tier quota; billing enabled afterwards) |
+| You.com Search API | Live news for the two prospective forecasts only (off for historical events by design, to avoid leaking the future) |
+| MongoDB Atlas | **Built and qualified, not used in the official run (SQLite).** The qualification passed against a live Atlas cluster: journals identical to SQLite, decision user refused reading outcomes, viewer refused writing, Vector Search pre-filtered by availability time, change stream to a read-only viewer (`results/mongo_qualification.txt`) |
+| Databento OPRA (cbbo-1m, definitions) | Every option quote, fill and exit; raw rows never committed or exported |
+| SEC EDGAR, Yahoo Finance, Finnhub, EarningsWatcher (CC BY 4.0) | Release timing, daily closes, dated news, implied-move cross-check |
+| Python 3.12, uv, pandas, PyArrow, exchange-calendars, SQLite, import-linter, pytest, GitHub Actions, headless Chrome, ffmpeg | Core stack, CI, site and video |
 
-## Stated deviations from our own design
+## Limitations we state up front
 
-- **Timing class:** no dated advance notices were collected, so release timing is INFERRED (four prior releases
-  in the same session, plus EDGAR/Yahoo agreement). INFERRED is the primary analysis; the CONFIRMED-only funnel
-  is printed alongside.
-- **Multiplier:** OPRA definitions carry a placeholder multiplier, so 100 is set when the option root equals the
-  ticker. Adjusted contracts use different roots and are excluded.
-- **Exit legs:** OPRA instrument ids change daily, so exit legs are matched by OCC symbol.
+1. **Timing is INFERRED for every event** (four prior releases in the same session plus EDGAR/Yahoo agreement). No
+   dated advance notices were collected, so the CONFIRMED-only funnel is empty. INFERRED is the primary analysis.
+2. **The sample is small:** 11 test events per policy, and 0 closed positions in the compared model arms.
+3. **The multiplier is inferred:** 100 when the option root equals the ticker. Adjusted contracts are excluded.
+4. **Carry-forward of minute quotes is provisional** until a cbbo-1s comparison confirms it.
+5. **Research ran deterministically** in the sealed run (no LLM-extracted claims), and research cost is USD 0.
+6. **Model and prompt hashes are null in the test seal.** The frozen model bundle hashes are recorded in the run log
+   only.
+7. **The no-tools leak-canary prompts are designed but not implemented.** Contamination is handled by evaluating
+   only events after the models' stated cutoffs, plus the cutoff tests above.
+8. **Exit legs are matched by OCC symbol,** because OPRA instrument ids change daily.
 
 ## Run it
 
 ```
 uv sync --all-extras
-uv run pytest                                          # full suite
+uv run pytest                                                # full suite
 uv run python -m desk replay --fixtures all --mode fixture   # golden fixtures to the cent
-scripts/sealed_run.sh                                  # full sealed run (needs the local data lake)
+scripts/sealed_run.sh                                        # full sealed run (needs the local data lake)
 ```
