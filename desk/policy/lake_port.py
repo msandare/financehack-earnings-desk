@@ -11,7 +11,7 @@ from typing import Protocol, runtime_checkable
 
 import pandas as pd
 
-from desk.contracts import PackageQuote, SpotQuote
+from desk.contracts.types import PackageQuote, SpotQuote
 
 CHAIN_COLUMNS = ["instrument_id", "raw_symbol", "right", "strike", "expiration", "multiplier",
                  "bid", "ask", "bid_sz", "ask_sz"]

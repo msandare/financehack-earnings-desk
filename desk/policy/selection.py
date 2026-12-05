@@ -17,7 +17,7 @@ from decimal import Decimal
 
 import pandas as pd
 
-from desk.contracts import Leg, SpotQuote
+from desk.contracts.types import Leg, SpotQuote
 from desk.policy import reasons as R
 from desk.policy.config import DeskConfig
 from desk.policy.timing import ET

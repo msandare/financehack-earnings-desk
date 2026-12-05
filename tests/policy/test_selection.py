@@ -4,7 +4,7 @@ from decimal import Decimal as D
 
 import pandas as pd
 
-from desk.contracts import SpotQuote
+from desk.contracts.types import SpotQuote
 from desk.policy import reasons as R
 from desk.policy.selection import select_contracts
 from desk.policy.timing import et_instant

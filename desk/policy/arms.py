@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from decimal import Decimal
 
-from desk.contracts import DecisionSnapshot, TradeIntent
+from desk.contracts.types import DecisionSnapshot, TradeIntent
 from desk.models.pricing import PredictResult, predict_all
 from desk.policy import reasons as R
 from desk.policy.canonical import sha256_hex

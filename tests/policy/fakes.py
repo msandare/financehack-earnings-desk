@@ -6,7 +6,7 @@ from decimal import Decimal
 
 import pandas as pd
 
-from desk.contracts import PackageQuote, SpotQuote
+from desk.contracts.types import PackageQuote, SpotQuote
 
 
 def leg_row(iid, right, strike, exp, bid, ask, bsz=10, asz=10, mult=100, sym=None):

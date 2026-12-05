@@ -14,7 +14,7 @@ from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
-from desk.contracts import Forecast, Unsupported
+from desk.contracts.types import Forecast, Unsupported
 from desk.models.stats import median, shrink, shrink_residual, trimmed_mean
 from desk.policy import reasons as R
 from desk.policy.canonical import sha256_hex

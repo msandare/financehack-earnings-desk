@@ -29,7 +29,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from desk.contracts import PackageQuote, SpotQuote
+from desk.contracts.types import PackageQuote, SpotQuote
 
 from .convert import partition_path
 from .paths import DATA_ROOT

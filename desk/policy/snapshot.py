@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from desk.contracts import DecisionSnapshot
+from desk.contracts.types import DecisionSnapshot
 from desk.models.features import hist_move, q12, ratio as ratio_of
 from desk.policy import reasons as R
 from desk.policy.canonical import sha256_hex, to_jsonable
