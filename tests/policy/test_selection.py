@@ -90,8 +90,8 @@ def test_spread_filter_funded_and_label():
 
 def test_no_spot_stale_or_future():
     rows = pair(1, 225)
-    stale = SpotQuote(T0 - timedelta(seconds=61), D("224.99"), D("225.01"), D("225"), "t")
-    fut = SpotQuote(T0 + timedelta(seconds=1), D("224.99"), D("225.01"), D("225"), "t")
+    stale = SpotQuote("NXPI", T0 - timedelta(seconds=61), D("224.99"), D("225.01"), D("225"), "t")
+    fut = SpotQuote("NXPI", T0 + timedelta(seconds=1), D("224.99"), D("225.01"), D("225"), "t")
     assert select_contracts(FakeLake({"X": pd.DataFrame(rows)}, {"X": stale}), "X", T0, N).reason == R.NO_SPOT
     assert select_contracts(FakeLake({"X": pd.DataFrame(rows)}, {"X": fut}), "X", T0, N).reason == R.NO_SPOT
     assert select_contracts(FakeLake({"X": pd.DataFrame(rows)}, {}), "X", T0, N).reason == R.NO_SPOT

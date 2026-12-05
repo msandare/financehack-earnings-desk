@@ -8,8 +8,9 @@ import pytest
 
 from desk.models.pricing import TrainingRow, fit_all
 from desk.policy import reasons as R
-from desk.policy.arms import ARMS, ResearchInputs, decide
-from desk.policy.snapshot import build_opportunity, snapshot_hash_ok
+from desk.contracts.enums import Action, Side
+from desk.policy.arms import ARMS, ResearchInputs, decide, trade_intent
+from desk.policy.snapshot import build_opportunity, planned_event_from_row, snapshot_hash_ok
 from desk.policy.timing import et_instant, policy_window, timing_eligibility
 from tests.policy.fakes import FakeLake, leg_row
 
@@ -17,11 +18,11 @@ EXP = date(2025, 10, 31)
 
 
 def ev(**kw):
-    e = dict(event_id="NXPI-2025-10-27", ticker="NXPI", release_date=date(2025, 10, 27), planned_class="AMC",
+    e = dict(event_id="NXPI-2025Q3", ticker="NXPI", release_date=date(2025, 10, 27), planned_class="AMC",
              timing_class="CONFIRMED", S=date(2025, 10, 27), N=date(2025, 10, 28), S_minus_3=date(2025, 10, 22),
              partition="train")
     e.update(kw)
-    return e
+    return planned_event_from_row(e)
 
 
 def mk_lake(cb=5.0, ca=5.2, pb=4.9, pa=5.1, spot="226.10"):
@@ -82,7 +83,7 @@ def test_hist_move_k8_strictly_before_t0():
     assert opp.hist_n == 8
     used = MOVES.sort_values("release_date", ascending=False).head(8)["move_abs"]
     assert opp.hist_move == (sum(D(repr(float(x))) for x in used) / 8).quantize(D("1e-12"))
-    assert opp.ratio == (opp.hist_move / opp.im0).quantize(D("1e-12"))
+    assert opp.ratio == opp.hist_move / opp.im0 and opp.im0 == opp.selection.p0 / opp.selection.spot.mid
     # a move becoming available exactly at t0 is NOT used
     t0 = opp.window.t0
     m2 = pd.concat([MOVES, pd.DataFrame({"ticker": ["NXPI"], "release_date": [pd.Timestamp("2025-10-20")],
@@ -92,7 +93,9 @@ def test_hist_move_k8_strictly_before_t0():
 
 def test_hist_move_min_4():
     opp = build_opportunity(ev(), "THROUGH", mk_lake(), MOVES.head(3))
-    assert opp.hist_move is None and opp.ratio is None and R.NO_FEATURE_SUPPORT in opp.flags
+    assert opp.hist_move is None and opp.ratio is None
+    _, arms, _ = decide(opp, bundle(), run_id="r", mode="FIXTURE")
+    assert R.NO_FEATURE_SUPPORT in {a.arm: a for a in arms}["CHALLENGER"].flags   # challenger falls back to V_base
 
 
 def test_snapshot_deterministic_and_hash_verifies():
@@ -109,25 +112,27 @@ def test_snapshot_deterministic_and_hash_verifies():
 # ---------------------------------------------------------------- arms
 
 def _by_arm(arms):
-    return {a.arm: a for a in arms}
+    return {a.arm.value: a for a in arms}
 
 
 def test_five_arms_and_intents():
     opp = build_opportunity(ev(), "THROUGH", mk_lake(), MOVES)
     snap, arms, preds = decide(opp, bundle(), run_id="r", mode="FIXTURE")
     a = _by_arm(arms)
-    assert set(a) == set(ARMS)
-    assert a["CASH"].reason == R.CASH_ACCOUNT and a["CASH"].intent is None
+    assert list(a) == list(ARMS)
+    assert all(x.account_id == f"THROUGH:{k}" for k, x in a.items())
+    assert a["CASH"].primary_reason == R.CASH_ACCOUNT and a["CASH"].action == Action.PASS
     ab = a["ALWAYS_BUY"]
-    assert ab.limit == D("10.50") and ab.quantity == 3 and ab.intent.limit == D("10.50")   # 10.3*1.02=10.506
+    assert ab.limit == D("10.50") and ab.proposed_quantity == 3 and ab.action == Action.BUY   # 10.3*1.02=10.506
+    assert trade_intent(ab, opp, snap, "r").limit == D("10.50")
     for arm in ("PRICE_ONLY", "CHALLENGER", "RESEARCH"):
         x = a[arm]
-        assert x.value is not None and snap.forecasts[arm] == str(x.value)
+        assert x.v is not None and snap.forecasts[arm] == x.v and snap.model_ids[arm] == x.model_id
         h = max(D(5), D("0.03") * 100 * snap.p0)
-        assert x.limit == ((x.value - (D("2.80") + h) / 100) / D("0.01")).to_integral_value(rounding="ROUND_FLOOR") * D("0.01")
-    pi = a["PRICE_ONLY"].intent
+        assert x.limit == ((x.v - (D("2.80") + h) / 100) / D("0.01")).to_integral_value(rounding="ROUND_FLOOR") * D("0.01")
+    pi = trade_intent(a["PRICE_ONLY"], opp, snap, "r")
     if pi is not None:
-        assert pi.side == "BUY" and pi.snapshot_id == snap.snapshot_id and pi.expires_at == opp.window.entry_deadline
+        assert pi.side == Side.BUY and pi.snapshot_id == snap.snapshot_id and pi.expires_at == opp.window.entry_deadline
     assert "PREMIUM_ONLY" in preds and "PREMIUM_ONLY" not in snap.forecasts
 
 
@@ -135,11 +140,11 @@ def test_unsupported_models_pass():
     opp = build_opportunity(ev(), "THROUGH", mk_lake(), MOVES)
     _, arms, _ = decide(opp, bundle(n=5), run_id="r", mode="FIXTURE")
     a = _by_arm(arms)
-    assert a["PRICE_ONLY"].reason == R.INSUFFICIENT_SUPPORT and a["PRICE_ONLY"].intent is None
-    assert a["CHALLENGER"].reason == R.INSUFFICIENT_SUPPORT and R.NO_FEATURE_SUPPORT in a["CHALLENGER"].flags
-    assert a["ALWAYS_BUY"].intent is not None
+    assert a["PRICE_ONLY"].primary_reason == R.INSUFFICIENT_SUPPORT and a["PRICE_ONLY"].action == Action.PASS
+    assert a["CHALLENGER"].primary_reason == R.INSUFFICIENT_SUPPORT and R.NO_FEATURE_SUPPORT in a["CHALLENGER"].flags
+    assert a["ALWAYS_BUY"].action == Action.BUY
     _, arms, _ = decide(opp, None, run_id="r", mode="FIXTURE")
-    assert _by_arm(arms)["RESEARCH"].reason == R.INSUFFICIENT_SUPPORT
+    assert _by_arm(arms)["RESEARCH"].primary_reason == R.INSUFFICIENT_SUPPORT
 
 
 def test_excess_spread_priced_but_not_funded():
@@ -147,15 +152,16 @@ def test_excess_spread_priced_but_not_funded():
     assert opp.reason == R.EXCESS_SPREAD and opp.priced
     snap, arms, _ = decide(opp, bundle(), run_id="r", mode="FIXTURE")
     assert snap is not None
-    assert all(x.intent is None for x in arms)
-    assert all(x.reason in (R.EXCESS_SPREAD, R.CASH_ACCOUNT) for x in arms)
+    assert all(x.action == Action.PASS for x in arms)
+    assert all(x.primary_reason in (R.EXCESS_SPREAD, R.CASH_ACCOUNT) for x in arms)
 
 
 def test_ineligible_event_all_arms_pass():
     opp = build_opportunity(ev(timing_class="UNCONFIRMED"), "THROUGH", mk_lake(), MOVES)
+    assert opp.priced                     # still priced, so A9 can label Train/Validation events
     snap, arms, _ = decide(opp, bundle(), run_id="r", mode="FIXTURE")
     assert snap is None
-    assert {x.reason for x in arms} == {R.NO_ADVANCE_SCHEDULE, R.CASH_ACCOUNT}
+    assert {x.primary_reason for x in arms} == {R.NO_ADVANCE_SCHEDULE, R.CASH_ACCOUNT}
 
 
 def test_research_vetoes_and_late():
@@ -163,23 +169,24 @@ def test_research_vetoes_and_late():
     _, arms, _ = decide(opp, bundle(), run_id="r", mode="FIXTURE",
                         research=ResearchInputs("COMPLETE", D("0.05"), ("SCHEDULE_REVISED",)))
     a = _by_arm(arms)
-    assert a["RESEARCH"].reason == R.VETO_SCHEDULE_REVISED and a["RESEARCH"].intent is None
-    assert a["CHALLENGER"].reason != R.VETO_SCHEDULE_REVISED
+    assert a["RESEARCH"].primary_reason == R.VETO_SCHEDULE_REVISED and a["RESEARCH"].action == Action.PASS
+    assert a["CHALLENGER"].primary_reason != R.VETO_SCHEDULE_REVISED
     _, arms, _ = decide(opp, bundle(), run_id="r", mode="FIXTURE",
                         research=ResearchInputs("RESEARCH_LATE", D("0.05")))
     a = _by_arm(arms)
-    assert a["RESEARCH"].value == a["CHALLENGER"].value and R.RESEARCH_LATE in a["RESEARCH"].flags
+    assert a["RESEARCH"].v == a["CHALLENGER"].v and R.RESEARCH_LATE in a["RESEARCH"].flags
 
 
 def test_cash_limits_quantity_per_account():
     opp = build_opportunity(ev(), "THROUGH", mk_lake(), MOVES)
     _, arms, _ = decide(opp, bundle(), run_id="r", mode="FIXTURE", cash_avail={"THROUGH:ALWAYS_BUY": D("1000")})
-    assert _by_arm(arms)["ALWAYS_BUY"].reason == R.UNAFFORDABLE
+    assert _by_arm(arms)["ALWAYS_BUY"].primary_reason == R.UNAFFORDABLE
 
 
 def test_intent_ids_distinct_per_account_and_stable():
     opp = build_opportunity(ev(), "THROUGH", mk_lake(), MOVES)
-    _, a1, _ = decide(opp, bundle(), run_id="r", mode="FIXTURE")
-    _, a2, _ = decide(opp, bundle(), run_id="r", mode="FIXTURE")
-    ids1 = [x.intent.intent_id for x in a1 if x.intent]
-    assert ids1 == [x.intent.intent_id for x in a2 if x.intent] and len(set(ids1)) == len(ids1)
+    s1, a1, _ = decide(opp, bundle(), run_id="r", mode="FIXTURE")
+    s2, a2, _ = decide(opp, bundle(), run_id="r", mode="FIXTURE")
+    ids1 = [trade_intent(x, opp, s1, "r").intent_id for x in a1 if x.action == Action.BUY]
+    ids2 = [trade_intent(x, opp, s2, "r").intent_id for x in a2 if x.action == Action.BUY]
+    assert ids1 == ids2 and len(set(ids1)) == len(ids1) and ids1

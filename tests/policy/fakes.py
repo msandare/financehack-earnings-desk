@@ -57,5 +57,5 @@ class FakeLake:
         if isinstance(v, SpotQuote):
             return v
         m = Decimal(str(v))
-        return SpotQuote(ts=ts_utc - timedelta(seconds=5), bid=m - Decimal("0.01"), ask=m + Decimal("0.01"),
-                         mid=m, source="fixture")
+        return SpotQuote(issuer="NXPI", ts=ts_utc - timedelta(seconds=5), bid=m - Decimal("0.01"), ask=m + Decimal("0.01"),
+                         mid=m, feed="fixture")
