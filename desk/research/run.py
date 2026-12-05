@@ -75,7 +75,7 @@ def load_resolved_moves(paths: ResearchPaths) -> pd.DataFrame | None:
 
 
 def _feature_hash(row: dict) -> str:
-    keys = sorted(k for k in row if k not in ("job_id", "feature_hash", "elapsed_ms"))
+    keys = sorted(k for k in row if k not in ("job_id", "feature_hash", "elapsed_ms", "legacy_event_id"))
     return "sha256:" + hashlib.sha256(json.dumps({k: row[k] for k in keys}, default=str, sort_keys=True)
                                       .encode()).hexdigest()
 
@@ -150,6 +150,9 @@ def run_job(store: DocumentStore, ev: pd.Series, policy: str, moves: pd.DataFram
         max_available_at_seen=max((c.max_available_at for c in tools.log if c.max_available_at), default=None),
         job_id=job_id, extractor=EXTRACTOR_ID,
     )
+    legacy = ev.get("legacy_event_id")
+    if isinstance(legacy, str) and legacy:
+        row["legacy_event_id"] = legacy   # informational join key; event_id itself is opaque
     row["feature_hash"] = _feature_hash(row)
     claims = (_claim_rows(g1_claims, job_id, ev["event_id"], policy, "G1")
               + _claim_rows(t1_claims, job_id, ev["event_id"], policy, "T1")
@@ -175,6 +178,7 @@ def run_job(store: DocumentStore, ev: pd.Series, policy: str, moves: pd.DataFram
 
 
 def _merge_write(df: pd.DataFrame, path: Path, event_ids: set, sort_cols: list[str]) -> pd.DataFrame:
+    """Replace rows of ``event_ids`` (which include superseded legacy ids, see :func:`replaced_ids`)."""
     if path.exists():
         old = pd.read_parquet(path)
         old = old[~old["event_id"].isin(event_ids)]
@@ -185,6 +189,20 @@ def _merge_write(df: pd.DataFrame, path: Path, event_ids: set, sort_cols: list[s
         df = df.sort_values(sort_cols, kind="mergesort").reset_index(drop=True)
     df.to_parquet(path, index=False)
     return df
+
+
+def replaced_ids(events: pd.DataFrame, paths: ResearchPaths) -> set:
+    """Event ids whose old output rows a run replaces: the events' own ids plus any legacy ids they superseded
+    (``legacy_event_id`` column of the calendar, or ``calendar/event_id_map.parquet``). Ids are opaque."""
+    ids = set(events["event_id"])
+    if "legacy_event_id" in events.columns:
+        ids |= set(events["legacy_event_id"].dropna().astype(str))
+    mp = paths.lake_root / "calendar" / "event_id_map.parquet"
+    if mp.exists():
+        m = pd.read_parquet(mp)
+        if {"event_id", "legacy_event_id"} <= set(m.columns):
+            ids |= set(m.loc[m["event_id"].isin(set(events["event_id"])), "legacy_event_id"].dropna().astype(str))
+    return ids
 
 
 def run(partition: str = "all", reindex: bool = False, use_llm: bool = True, paths: ResearchPaths | None = None,
@@ -206,7 +224,7 @@ def run(partition: str = "all", reindex: bool = False, use_llm: bool = True, pat
             claims += c
             calls += t
             jobs.append(m)
-    ids = set(events["event_id"])
+    ids = replaced_ids(events, paths)
     feats = _merge_write(pd.DataFrame(rows), out / "features.parquet", ids, ["release_date", "event_id", "policy"])
     cl = pd.DataFrame(claims)
     if cl.empty:
@@ -231,7 +249,7 @@ def run(partition: str = "all", reindex: bool = False, use_llm: bool = True, pat
         jobs=jobs,
     )
     (out / f"context_manifest_{partition}.json").write_text(json.dumps(manifest, default=str, indent=1, sort_keys=True))
-    sub = feats[feats["event_id"].isin(ids)]
+    sub = feats[feats["event_id"].isin(set(events["event_id"]))]
     return summarize(sub)
 
 

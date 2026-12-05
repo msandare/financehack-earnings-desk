@@ -23,7 +23,7 @@ def _mk(q, **kw):
 
 def test_valid_record_frozen_and_ok():
     f = _mk(GOOD)
-    assert f.status == "OK" and f.quantiles[0.5] == Decimal("0.03000000")
+    assert f.status == "OK" and f.quantiles["0.50"] == Decimal("0.03000000")
     with pytest.raises(FrozenInstanceError):
         f.status = "INVALID"  # type: ignore[misc]
 
@@ -82,7 +82,7 @@ def test_baseline_deterministic_and_formula():
     assert i1.k_used == 12
     # Formula: issuer mean x pooled normalized quantile
     for lvl, pq in zip((0.10, 0.25, 0.50, 0.75, 0.90), i1.pool_quantiles):
-        assert float(f1.quantiles[lvl]) == pytest.approx(i1.hist_mean * pq, abs=1e-8)
+        assert float(f1.quantiles[f"{lvl:.2f}"]) == pytest.approx(i1.hist_mean * pq, abs=1e-8)
     # issuer mean is the mean of the 12 most recent resolved moves
     rows = sorted([r for r in _synthetic() if r[0] == "AAA"], key=lambda r: r[1])[-12:]
     assert i1.hist_mean == pytest.approx(np.mean([r[2] for r in rows]))

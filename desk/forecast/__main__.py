@@ -2,7 +2,7 @@
 
     python -m desk.forecast run --cohort shared [--dry-run] [--agent auto|off] [--max-usd 30]
     python -m desk.forecast --cohort shared --dry-run            # acceptance form (A6, 14.4)
-    python -m desk.forecast seal-prospective --events AVGO-2026-12-09,COST-2026-12-10
+    python -m desk.forecast seal-prospective --events AVGO-2026Q4,COST-2027Q1
     python -m desk.forecast score --outcomes PATH                # evaluator-side only (A9)
 """
 from __future__ import annotations
@@ -34,14 +34,16 @@ def main(argv=None) -> int:
     r.add_argument("--cohort", default="shared", choices=["shared"])
     r.add_argument("--dry-run", action="store_true", help="no writes, no LLM calls; print plan and baseline")
     r.add_argument("--agent", default="auto", choices=["auto", "off"])
+    r.add_argument("--provider", default="auto", choices=["auto", "anthropic", "gemini"])
     r.add_argument("--moves-source", default="auto", choices=["auto", "lake", "earningswatcher"])
     r.add_argument("--max-usd", type=float, default=None)
     r.add_argument("--concurrency", type=int, default=None)
     r.add_argument("--limit", type=int, default=None, help="first N manifest events only (debug)")
     r.add_argument("--config", default=None, help="accepted for CLI compatibility (16.2); defaults are built in")
     s = sub.add_parser("seal-prospective", help="seal AVGO / COST prospective forecasts")
-    s.add_argument("--events", default="AVGO-2026-12-09,COST-2026-12-10")
+    s.add_argument("--events", default="AVGO-2026Q4,COST-2027Q1")
     s.add_argument("--agent", default="auto", choices=["auto", "off"])
+    s.add_argument("--provider", default="auto", choices=["auto", "anthropic", "gemini"])
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("--force", action="store_true", help="re-issue (keeps the superseded file)")
     s.add_argument("--max-usd", type=float, default=None)
@@ -51,10 +53,14 @@ def main(argv=None) -> int:
     sub.add_parser("manifest", help="build and write the shared manifest only")
     a = p.parse_args(argv)
     cfg = _cfg(a)
+    if a.cmd in ("run", "seal-prospective") and not getattr(a, "dry_run", False) and a.agent != "off":
+        from .gemini import load_key_files   # NOT FOR DEPLOYMENT: local key files -> process env
+        load_key_files()
 
     if a.cmd == "run":
         from .runner import run_shared
-        res = run_shared(cfg, dry_run=a.dry_run, agent=a.agent, moves_source=a.moves_source, limit=a.limit)
+        res = run_shared(cfg, dry_run=a.dry_run, agent=a.agent, moves_source=a.moves_source, limit=a.limit,
+                         provider=a.provider)
         card = res["card"]
         print(json.dumps({"agent": card["agent"]["status"], "counts": card["counts"],
                           "denominators": {k: card["manifest"][k] for k in ("n_events", "n_execution", "n_cohort")},
@@ -64,9 +70,9 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "seal-prospective":
         from .prospective import seal_prospective
-        alias = {"AVGO-FY2026Q4": "AVGO-2026-12-09", "COST-FY2027Q1": "COST-2026-12-10"}  # 16.2 ids
+        from .config import PROSPECTIVE_ALIASES as alias  # legacy / 16.2 ids -> current event ids
         seal_prospective(cfg, [alias.get(e.strip(), e.strip()) for e in a.events.split(",") if e.strip()], agent=a.agent,
-                         dry_run=a.dry_run, force=a.force)
+                         dry_run=a.dry_run, force=a.force, provider=a.provider)
         return 0
     if a.cmd == "manifest":
         from .manifest import build_shared_manifest, write_shared_manifest

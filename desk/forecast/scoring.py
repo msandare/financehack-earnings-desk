@@ -6,6 +6,7 @@ outcome store.
 """
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import Mapping, Sequence
 
 import numpy as np
@@ -143,3 +144,45 @@ def score_report(forecasts: pd.DataFrame, outcomes: pd.DataFrame, **boot_kw) -> 
         rep["paired_when_answered"] = paired_difference(sc, "AGENT", "HIST_BASELINE", **boot_kw)
         rep["paired_deployable"] = paired_difference(sc, "AGENT_DEPLOYABLE", "HIST_BASELINE", **boot_kw)
     return rep
+
+
+# ------------------------------------------------------------------ exact (Decimal) scoring of contract records
+_D_ALPHAS = (Decimal("0.2"), Decimal("0.5"))
+_D_INTERVALS = {Decimal("0.2"): ("0.10", "0.90"), Decimal("0.5"): ("0.25", "0.75")}
+
+
+def wis_exact(quantiles: Mapping, y) -> Decimal:
+    """WIS in exact Decimal arithmetic on contract quantiles ({"0.10": Decimal, ...}); same formula as :func:`wis`.
+
+    Used for reproducible hand-checkable values (WF-0 expected WIS)."""
+    q = {f"{float(k):.2f}": Decimal(str(v)) for k, v in quantiles.items()}
+    yd = Decimal(str(y))
+    total = Decimal("0.5") * abs(yd - q["0.50"])
+    for a in _D_ALPHAS:
+        lo_k, hi_k = _D_INTERVALS[a]
+        lo, hi = q[lo_k], q[hi_k]
+        s = hi - lo
+        if yd < lo:
+            s += 2 / a * (lo - yd)
+        if yd > hi:
+            s += 2 / a * (yd - hi)
+        total += a / 2 * s
+    return (total / (len(_D_ALPHAS) + Decimal("0.5"))).normalize()
+
+
+def wis_by_source(forecasts, moves: Mapping[str, Decimal]) -> dict:
+    """Mean exact WIS per source over OK records with a realized move, plus the paired AGENT - HIST_BASELINE
+    difference on events scored for both. ``forecasts``: iterable of contract MoveForecast (or IssuedForecast);
+    ``moves``: event_id -> realized m (evaluator-side input; nothing here opens the outcome store)."""
+    per: dict[str, dict[str, Decimal]] = {}
+    for f in forecasts:
+        if str(f.status) != "OK" or f.event_id not in moves:
+            continue
+        per.setdefault(str(f.source), {})[f.event_id] = wis_exact(f.quantiles, moves[f.event_id])
+    out: dict = {src: (sum(v.values(), Decimal(0)) / len(v)).normalize() for src, v in per.items() if v}
+    a, b = per.get("AGENT", {}), per.get("HIST_BASELINE", {})
+    common = sorted(set(a) & set(b))
+    if common:
+        out["paired_diff"] = (sum((a[e] - b[e] for e in common), Decimal(0)) / len(common)).normalize()
+    out["n"] = {src: len(v) for src, v in per.items()}
+    return out

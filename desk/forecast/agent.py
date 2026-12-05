@@ -23,7 +23,7 @@ from pathlib import Path
 
 from .config import (MODEL_TRAINING_CUTOFF, PRICE_CACHE_READ_PER_MTOK, PRICE_CACHE_WRITE_PER_MTOK,
                      PRICE_IN_PER_MTOK, PRICE_OUT_PER_MTOK, QUANTILE_LEVELS, ForecastConfig)
-from .record import MoveForecast, make_forecast
+from .record import IssuedForecast, make_forecast
 from .tools import TOOL_SCHEMAS, Toolbox
 
 PROMPT_PATH = Path(__file__).parent / "prompts" / "move_forecaster_v1.txt"
@@ -53,6 +53,18 @@ PROMPT_HASH = "sha256:" + _h({"system": SYSTEM_PROMPT, "tools": TOOL_SCHEMAS, "o
 
 def agent_available() -> bool:
     return bool(os.environ.get("ANTHROPIC_API_KEY"))
+
+
+def choose_provider(provider: str = "auto") -> str | None:
+    """'anthropic' | 'gemini' | None (no key). auto prefers Anthropic when its key is set."""
+    from .gemini import gemini_available
+    if provider == "anthropic":
+        return "anthropic" if agent_available() else None
+    if provider == "gemini":
+        return "gemini" if gemini_available() else None
+    if agent_available():
+        return "anthropic"
+    return "gemini" if gemini_available() else None
 
 
 def contamination_for(release: date) -> str:
@@ -89,7 +101,7 @@ class SpendTracker:
 
 @dataclass
 class AgentResult:
-    forecast: MoveForecast | None
+    forecast: IssuedForecast | None
     error: str | None
     cache_hit: bool
     cost_usd: float
@@ -180,9 +192,10 @@ def run_agent(cfg: ForecastConfig, ev: dict, toolbox: Toolbox, baseline_payload:
     return AgentResult(f, None, False, cost, str(cpath), (output or {}).get("rationale", ""))
 
 
-def _to_forecast(cfg, ev, output, refusal, im_f, contamination, cost, seen_ids, extra_flags=()) -> MoveForecast:
+def _to_forecast(cfg, ev, output, refusal, im_f, contamination, cost, seen_ids, extra_flags=(),
+                 prompt_hash: str | None = None) -> IssuedForecast:
     common = dict(event_id=ev["event_id"], source="AGENT", issued_at=ev["issued_at"], im_f=im_f,
-                  model_id=cfg.model_id, prompt_hash=PROMPT_HASH, contamination=contamination, cost_usd=round(cost, 6))
+                  model_id=cfg.model_id, prompt_hash=prompt_hash or PROMPT_HASH, contamination=contamination, cost_usd=round(cost, 6))
     flags = tuple(extra_flags)
     if im_f is None:
         flags += ("IM_F_MISSING",)

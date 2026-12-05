@@ -8,6 +8,8 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from desk.contracts.env import DESK_LAKE_DIR
+
 UNIVERSE: tuple[str, ...] = ("COST", "WMT", "TGT", "TXN", "NXPI", "ADI")
 
 # Peer map is configuration, not inferred (spec 9.1). Order = typical reporting order in a cycle.
@@ -50,7 +52,10 @@ def data_root() -> Path:
 
 
 def lake_root() -> Path:
-    return Path(os.environ.get("LAKE_ROOT", os.environ.get("DESK_LAKE_ROOT", "/local/home/oliaalex/desk_lake")))
+    for name in ("LAKE_ROOT", "DESK_LAKE_ROOT", DESK_LAKE_DIR):
+        if os.environ.get(name):
+            return Path(os.environ[name])
+    return Path("/local/home/oliaalex/desk_lake")
 
 
 @dataclass(frozen=True)

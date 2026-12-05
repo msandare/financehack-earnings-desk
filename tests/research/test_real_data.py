@@ -4,7 +4,7 @@ from decimal import Decimal
 import pandas as pd
 import pytest
 
-from desk.research.claims import Claim, validate_claim
+from desk.research.claims import CLAIM_FIELDS, Claim, validate_claim
 from desk.research.config import ResearchPaths
 from desk.research.extract import extract_g1
 from desk.research.run import research_cutoff
@@ -57,7 +57,7 @@ def test_outputs_leak_audit_and_claims_validate(store):
         assert c["status"] == "OBSERVED"
         got = store.text(c["source_version_id"], r["cutoff_utc"])
         cl = Claim(**{k: (None if (isinstance(v, float) and pd.isna(v)) else v) for k, v in c.items()
-                      if k in Claim.model_fields and k != "claim_id"})
+                      if k in CLAIM_FIELDS and k != "claim_id"})
         assert validate_claim(cl, got[0], got[1], check_injection=False).ok
     # COST is UNKNOWN by rule
     assert (feats.loc[feats["ticker"] == "COST", "G1_status"] == "UNKNOWN").all()
