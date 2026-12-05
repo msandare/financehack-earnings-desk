@@ -154,7 +154,7 @@ all with INFERRED timing.
 - ALWAYS_BUY control: through-release realized −USD 5,657.60 on 7 closed positions, 1 of 7 positive, plus 1 open
   (ADI-2026Q4: `EXIT_UNRESOLVED | ZERO_BID_LEG`, cost basis USD 2,811.40). Run-up realized −USD 1,173.80 on 5
   closed, 0 of 5 positive.
-- Verdicts: **H2 INCOMPLETE** (a required mark is missing; event-level diagnostic −3.52 to −1.25 pp, n = 11 events,
+- Verdicts: **H2 NO ECONOMICALLY MEANINGFUL EDGE (after the A9 ending-NAV fix; earlier INCOMPLETE)** (a required mark is missing; event-level diagnostic −3.52 to −1.25 pp, n = 11 events,
   10 clusters). **H3 INCONCLUSIVE** (0 closed positions in either arm). Secondary exit-value MAE: challenger USD 5.92
   per share vs price-only USD 5.63 (n = 18). The PREMIUM_ONLY comparator was unavailable, so the history signal is not
   credited. **H4 EVIDENCE on 4 events. H5 NOT PROMOTED.** Research diagnostics are INCONCLUSIVE in both policies.

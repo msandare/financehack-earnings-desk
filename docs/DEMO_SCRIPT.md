@@ -111,7 +111,7 @@ each*.
 | Model arms | 9 BUY decisions (through-release) and 5 (run-up), 0 fills for PRICE_ONLY and CHALLENGER, all LIMIT_EXPIRED | accounts.reasons |
 | Pass quality | Counterfactual mean r_pkg at the ask: −16.0% (n = 9, through-release), −7.5% (n = 5, run-up) | pass_quality |
 | ALWAYS_BUY through-release | −USD 5,657.60 realized, 7 closed (1 positive), 1 open (ADI-2026Q4, zero-bid leg) | accounts, decisions.csv |
-| ALWAYS_BUY run-up | −USD 1,173.80, 5 closed (0 positive); H2 INCOMPLETE, diagnostic −3.52 to −1.25 pp | accounts, hypotheses |
+| ALWAYS_BUY run-up | −USD 1,173.80, 5 closed (0 positive); H2 NO ECONOMICALLY MEANINGFUL EDGE (after the A9 ending-NAV fix; earlier INCOMPLETE), diagnostic −3.52 to −1.25 pp | accounts, hypotheses |
 | H3 | INCONCLUSIVE, 0/0 closed | hypotheses |
 | RESEARCH through-release | +USD 2,575.20 (+5.15%), 1 fill (WMT-2027Q2); 0 with the largest winner removed; 0 closed with spreads +25% | accounts, stress.json |
 | H4 (sealed) | 0.04123 vs 0.04530, diff −0.00407 [−0.00664, −0.00158], **n = 4**, EVIDENCE | forecast |
