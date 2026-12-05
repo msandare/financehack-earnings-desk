@@ -135,10 +135,15 @@ class GeminiError(RuntimeError):
     pass
 
 
+_QUOTA = {"exhausted": False}   # process-wide circuit breaker for a daily-quota 429
+
+
 def call_interactions(text: str, schema: dict = OUTPUT_SCHEMA, model: str = GEMINI_MODEL_ID,
                       opener=urllib.request.urlopen, sleep=time.sleep) -> dict:
     body = json.dumps({"model": model, "input": text,
                        "response_format": {"type": "text", "mime_type": "application/json", "schema": schema}}).encode()
+    if _QUOTA["exhausted"]:
+        raise GeminiError("QUOTA_EXHAUSTED")
     last = None
     for attempt in range(MAX_RETRIES + 1):
         req = urllib.request.Request(GEMINI_URL, data=body, method="POST", headers={
@@ -150,6 +155,9 @@ def call_interactions(text: str, schema: dict = OUTPUT_SCHEMA, model: str = GEMI
         except urllib.error.HTTPError as exc:
             detail = exc.read()[:300].decode(errors="replace") if hasattr(exc, "read") else ""
             last = f"HTTP_{exc.code}:{detail}"
+            if exc.code == 429 and "per day" in detail:
+                _QUOTA["exhausted"] = True     # daily quota: retrying cannot help; stop all further calls
+                raise GeminiError("QUOTA_EXHAUSTED:" + detail[:120]) from None
             if exc.code not in (429, 500, 502, 503, 504):
                 raise GeminiError(last) from None
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
@@ -173,6 +181,8 @@ def run_gemini_agent(cfg: ForecastConfig, ev: dict, toolbox: Toolbox, im_f, spen
                      prospective_queries: tuple[str, ...] = (), extra_input_hash: str = "",
                      call=call_interactions) -> AgentResult:
     """One Gemini forecast (or a cache replay). ``ev`` as in agent.run_agent (cutoff iso, issued_at datetime)."""
+    if _QUOTA["exhausted"]:       # do not spend You.com calls / build bundles for a call that cannot happen
+        return AgentResult(None, "PROVIDER_ERROR:QUOTA_EXHAUSTED", False, 0.0, None)
     bundle = assemble_evidence(toolbox, prospective_queries)
     bundle["_ids"] = sorted(toolbox.seen_ids)
     text = build_input(ev, bundle)

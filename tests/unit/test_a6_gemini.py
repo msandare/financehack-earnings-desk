@@ -92,3 +92,20 @@ def test_call_interactions_retries_503_then_succeeds(monkeypatch):
     with pytest.raises(G.GeminiError):
         G.call_interactions("x", opener=lambda req, timeout: (_ for _ in ()).throw(
             urllib.error.HTTPError(req.full_url, 400, "bad", {}, io.BytesIO(b"bad"))), sleep=lambda s: None)
+
+
+def test_daily_quota_429_stops_all_calls(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-not-a-key")
+    monkeypatch.setitem(G._QUOTA, "exhausted", False)
+    n = {"i": 0}
+
+    def opener(req, timeout):
+        n["i"] += 1
+        raise urllib.error.HTTPError(req.full_url, 429, "rl", {},
+                                     io.BytesIO(b'{"error":{"message":"limit: 20 requests per day"}}'))
+
+    with pytest.raises(G.GeminiError, match="QUOTA_EXHAUSTED"):
+        G.call_interactions("x", opener=opener, sleep=lambda s: None)
+    with pytest.raises(G.GeminiError, match="QUOTA_EXHAUSTED"):
+        G.call_interactions("x", opener=opener, sleep=lambda s: None)
+    assert n["i"] == 1
