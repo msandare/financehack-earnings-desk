@@ -93,3 +93,12 @@ def test_wf0_runup_plan_is_well_formed(fx):
     assert got.legs is None and got.snapshot is None and got.eligibility_reason is not None
     assert {d.primary_reason for d in got.arm_decisions if d.arm != Arm.CASH} == {got.eligibility_reason}
     assert all(d.action == Action.PASS for d in got.arm_decisions)
+
+
+def test_wf0_plans_roundtrip_canonical_json(fx):
+    import json
+    from desk.contracts.canonical import canonical_json
+    from desk.contracts.codec import from_dict
+    from desk.contracts.types import OpportunityPlan
+    for p in _provider(fx).plans(fx.events):
+        assert canonical_json(from_dict(OpportunityPlan, json.loads(canonical_json(p)))) == canonical_json(p)
