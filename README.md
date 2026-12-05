@@ -1,5 +1,7 @@
 # financehack-earnings-desk
 
+**Website:** https://msandare.github.io/financehack-earnings-desk/ · **Submission:** [SUBMISSION.md](SUBMISSION.md)
+
 Autonomous earnings-options paper desk (FinanceHack, 2026-12-05). Deterministic historical replay of US equity
 earnings straddles with an honest scorecard. Design: TDD v2.1 rev3. Agents: read `AGENTS.md` first.
 

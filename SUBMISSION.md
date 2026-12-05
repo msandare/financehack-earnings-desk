@@ -1,7 +1,8 @@
 # Autonomous Earnings-Options Desk
 
 **Team:** N00bs4EquitiesOPtions · Mike Sandare, Alex Olive · FinanceHack, December 5, 2026
-**Repo:** https://github.com/msandare/financehack-earnings-desk · **Official run:** `results/historical-test-20261205T175452Z/`
+**Repo:** https://github.com/msandare/financehack-earnings-desk · **Website:** https://msandare.github.io/financehack-earnings-desk/
+**Official run:** `results/historical-test-20261205T175452Z/` · **Walkthrough video:** on the website (75 s) · **Screenshots:** `docs/screens/`
 
 An autonomous agent desk that trades US equity earnings straddles on a deterministic, point-in-time historical
 replay, and reports honestly whether it has an edge, no edge, or not enough evidence.
