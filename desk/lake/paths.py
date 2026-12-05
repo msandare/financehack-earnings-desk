@@ -46,3 +46,10 @@ def data_available() -> bool:
 
 def lake_available() -> bool:
     return (LAKE_ROOT / "calendar" / "events.parquet").exists()
+
+
+def partition_path(schema: str, ticker: str, day: str) -> Path:
+    """Parquet partition for one (schema, ticker, day). Lives here (not in convert.py) so read-side code never
+    imports the DBN converter, which needs databento (import-linter contract (e))."""
+    sub = "definitions" if schema == "definition" else "cbbo1m"
+    return quotes_dir() / sub / f"ticker={ticker}" / f"day={day}" / "part.parquet"

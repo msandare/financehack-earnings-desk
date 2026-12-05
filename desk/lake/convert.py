@@ -24,7 +24,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from .paths import DATA_ROOT, quotes_dir
+from .paths import DATA_ROOT, partition_path, quotes_dir
 
 INT64_MAX = 2**63 - 1
 UINT64_MAX = 2**64 - 1
@@ -138,9 +138,6 @@ def _job(args) -> str:
     return f"wrote {out} rows={tbl.num_rows}"
 
 
-def partition_path(schema: str, ticker: str, day: str) -> Path:
-    sub = "definitions" if schema == "definition" else "cbbo1m"
-    return quotes_dir() / sub / f"ticker={ticker}" / f"day={day}" / "part.parquet"
 
 
 def build_lake(tickers=None, force=False, workers: int = 8, root: Path = DATA_ROOT) -> int:

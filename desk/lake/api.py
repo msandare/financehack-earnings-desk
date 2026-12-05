@@ -32,8 +32,7 @@ import pandas as pd
 
 from desk.contracts.types import PackageQuote, SpotQuote
 
-from .convert import partition_path
-from .paths import DATA_ROOT
+from .paths import DATA_ROOT, partition_path
 
 ET_TZ = "America/New_York"
 # Registered provider gaps: list of (start_utc, end_utc). Databento marks 2025-10-22 degraded but our windows
