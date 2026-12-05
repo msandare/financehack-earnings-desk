@@ -183,3 +183,25 @@ def test_artifacts_deterministic():
     r = rows([1.0] * 10, [0.5 + 0.1 * i for i in range(10)])
     a, b = fit_all(r, "THROUGH"), fit_all(list(reversed(r)), "THROUGH")
     assert {k: v["model_id"] for k, v in a.items()} == {k: v["model_id"] for k, v in b.items()}
+
+
+def test_q36_premium_noise_only_premium_matches_challenger():
+    """Labels depend only on entry-premium noise; ratio = hist/im0 with constant hist -> both bin identically."""
+    import random
+    from desk.models.pricing import heldout_mae
+    rnd = random.Random(7)
+
+    def mk(n, off):
+        out = []
+        for i in range(n):
+            noise = D(str(round(rnd.uniform(-0.3, 0.3), 4)))
+            im0 = D("0.05") * (1 + noise)
+            ratio = D("0.04") / im0                                  # history constant: no signal
+            y = D("0.9") - D("0.5") * noise                          # premium noise drives y
+            out.append(TrainingRow(f"E{off + i:03d}", "THROUGH", y, D("10"), im0, ratio, None, f"L{off + i}",
+                                   BASE_T + timedelta(days=off + i)))
+        return out
+    b = fit_all(mk(40, 0), "THROUGH")
+    m = heldout_mae(b, mk(30, 100))
+    assert m["PREMIUM_ONLY"]["mae"] == m["CHALLENGER"]["mae"]
+    assert D(m["CHALLENGER"]["mae"]) < D(m["PRICE_ONLY"]["mae"])

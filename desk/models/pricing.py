@@ -287,3 +287,26 @@ def predict_all(bundle: dict[str, dict], p0: Decimal, im0: Decimal | None, ratio
         "PREMIUM_ONLY": predict_binned(prem, base, p0, im0),
         "RESEARCH": predict_research(res, chal, base, p0, ratio, g1),
     }
+
+
+# ---------------------------------------------------------------- shared-denominator check (7.5, Q36)
+
+def heldout_mae(bundle: dict[str, dict], rows: list[TrainingRow]) -> dict:
+    """Mean absolute error of V - B_exit (USD/share) on held-out rows for PRICE_ONLY, PREMIUM_ONLY, CHALLENGER.
+
+    B_exit = y * P0. Rows where an arm is unsupported are counted separately. For A9's model comparison; if
+    PREMIUM_ONLY matches CHALLENGER the history signal is not credited.
+    """
+    out = {}
+    for arm in ("PRICE_ONLY", "PREMIUM_ONLY", "CHALLENGER"):
+        errs, unsupported = [], 0
+        for r in rows:
+            preds = predict_all(bundle, r.p0, r.im0, r.ratio, r.g1)
+            v = preds[arm].value
+            if v is None:
+                unsupported += 1
+                continue
+            errs.append(abs(v - r.y * r.p0))
+        out[arm] = {"n": len(errs), "unsupported": unsupported,
+                    "mae": str(sum(errs, Decimal(0)) / len(errs)) if errs else None}
+    return out

@@ -119,3 +119,29 @@ def test_policy_does_not_import_execution_or_outcomes():
                 assert not n.startswith("desk.execution"), f"{f.name} imports {n}"
                 assert not n.startswith("desk.evaluation"), f"{f.name} imports {n}"
                 assert n != "desk.models.provisional_labels", f"{f.name} imports provisional labels"
+
+
+def test_q16_future_label_permutation_changes_nothing(lake_root):
+    ev = _events()
+    factors = {("TXN", e.N): 0.7 + 0.05 * i for i, e in enumerate(ev.itertuples())}
+    lake = SeqLake(factors)
+    opp = build_opportunities("train", lake)
+    labels = build_train_labels(lake, opp)
+    target = ev.iloc[11]                                     # 11 earlier events -> PIT model supported
+    rec1 = decide_event(target.event_id, "THROUGH", lake)
+    t0 = pd.Timestamp(rec1["t0"])
+    lp = lake_root / "labels" / "train_labels.parquet"
+    lab = pd.read_parquet(lp)
+    fut = pd.to_datetime(lab["label_available_at"], utc=True) >= t0
+    assert fut.sum() >= 2
+    lab.loc[fut, "y"] = list(reversed(lab.loc[fut, "y"].tolist()))
+    lab.loc[fut, "y"] = lab.loc[fut, "y"] * 3.0
+    lab.to_parquet(lp, index=False)
+    rec2 = decide_event(target.event_id, "THROUGH", lake)
+    assert rec1["snapshot"]["snapshot_id"] == rec2["snapshot"]["snapshot_id"]
+    assert [(a["V"], a["L"], a["q"]) for a in rec1["arms"]] == [(a["V"], a["L"], a["q"]) for a in rec2["arms"]]
+    # whereas changing a PAST label does change the forecast
+    lab.loc[~fut, "y"] = lab.loc[~fut, "y"] * 1.5
+    lab.to_parquet(lp, index=False)
+    rec3 = decide_event(target.event_id, "THROUGH", lake)
+    assert {a["arm"]: a["V"] for a in rec3["arms"]}["PRICE_ONLY"] != {a["arm"]: a["V"] for a in rec1["arms"]}["PRICE_ONLY"]
