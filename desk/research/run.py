@@ -10,6 +10,7 @@ import hashlib
 import json
 import subprocess
 import time as _time
+import warnings
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -177,7 +178,9 @@ def _merge_write(df: pd.DataFrame, path: Path, event_ids: set, sort_cols: list[s
     if path.exists():
         old = pd.read_parquet(path)
         old = old[~old["event_id"].isin(event_ids)]
-        df = pd.concat([old, df], ignore_index=True) if len(df) else old
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", FutureWarning)
+            df = pd.concat([old, df], ignore_index=True) if len(df) else old
     if len(df):
         df = df.sort_values(sort_cols, kind="mergesort").reset_index(drop=True)
     df.to_parquet(path, index=False)
