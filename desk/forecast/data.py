@@ -124,6 +124,8 @@ class MoveStore:
         p = cfg.lake_root / "calendar" / "resolved_moves.parquet"
         if source in ("auto", "lake") and p.exists():
             df = pd.read_parquet(p)
+            if "status" in df.columns:
+                df = df[df["status"] == "OK"]
             return cls(df[["ticker", "release_date", "move_abs", "available_at"]], "LAKE_RESOLVED_MOVES")
         if source == "lake":
             raise FileNotFoundError(p)

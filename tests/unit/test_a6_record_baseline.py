@@ -112,3 +112,49 @@ def test_session_and_tf():
     assert session_s_n(date(2026, 11, 2), "BMO") == (date(2026, 10, 30), date(2026, 11, 2))
     # DST ended Nov 1, 2026: 15:30 ET = 20:30 UTC after, 19:30 UTC before
     assert t_f_for(date(2026, 11, 3)).hour == 20 and t_f_for(date(2026, 10, 30)).hour == 19
+
+
+def test_q25_shadow_skips_abstentions_and_reconciles():
+    from desk.forecast.shadow import selection_counts, selection_inputs
+    rows = pd.DataFrame([
+        {"event_id": "A", "im_f": 0.05, "hist_median": 0.06, "agent_q50": 0.07, "agent_status": "OK"},
+        {"event_id": "B", "im_f": 0.05, "hist_median": 0.03, "agent_q50": np.nan, "agent_status": "ABSTAIN"},
+        {"event_id": "C", "im_f": 0.05, "hist_median": 0.05, "agent_q50": np.nan, "agent_status": "ABSTAIN"},
+        {"event_id": "D", "im_f": np.nan, "hist_median": 0.05, "agent_q50": 0.09, "agent_status": "OK"},
+    ])
+    s = selection_inputs(rows, tau=1.0)
+    c = selection_counts(s)
+    assert c == {"n_events": 4, "always_buy_shared": 3, "hist_gated": 2, "agent_gated": 1, "agent_skipped_not_ok": 2}
+    assert list(s["select_agent_gated"]) == [True, False, False, False]
+
+
+def test_news_tool_excludes_post_cutoff_and_shifts_benzinga(tmp_path):
+    import json
+    from desk.forecast.config import ForecastConfig
+    from desk.forecast.tools import Toolbox
+    news = tmp_path / "finnhub" / "news"
+    news.mkdir(parents=True)
+    cut = datetime(2026, 10, 21, 19, 30, tzinfo=timezone.utc)
+    arts = [
+        {"id": 1, "datetime": int(cut.timestamp()) - 3600, "source": "Yahoo", "headline": "pre", "summary": ""},
+        {"id": 2, "datetime": int(cut.timestamp()) + 1, "source": "Yahoo", "headline": "post", "summary": ""},
+        # Benzinga stamps ET wall clock as UTC: 16:02 'UTC' is really 20:02 UTC -> after the cutoff
+        {"id": 3, "datetime": int(datetime(2026, 10, 21, 16, 2, tzinfo=timezone.utc).timestamp()),
+         "source": "Benzinga", "headline": "TXN Q3 EPS Beats", "summary": ""},
+        {"id": 4, "datetime": int(cut.timestamp()) - 7200, "source": "Yahoo", "headline": "pre", "summary": "dup"},
+    ]
+    (news / "TXN_2026-10-21.json").write_text(json.dumps(arts))
+    cfg = ForecastConfig(data_root=tmp_path, lake_root=tmp_path / "lake")
+    tb = Toolbox(cfg, "TXN", "TXN-2026-10-21", cut, _store(_synthetic()), {}, {})
+    got = tb.search_news("", 10)
+    assert [a["news_id"] for a in got["articles"]] == ["news:1"]
+
+
+def test_past_releases_tool_hides_unresolved():
+    from desk.forecast.config import ForecastConfig
+    from desk.forecast.tools import Toolbox
+    rows = _synthetic()
+    cut = datetime(2023, 6, 1, 19, 30, tzinfo=timezone.utc)
+    tb = Toolbox(ForecastConfig(), "AAA", "AAA-1", cut, _store(rows), {}, {})
+    got = tb.past_releases("AAA", 50)["releases"]
+    assert got and all(datetime.fromisoformat(r["release_date"]) < datetime(2023, 6, 1) for r in got)
