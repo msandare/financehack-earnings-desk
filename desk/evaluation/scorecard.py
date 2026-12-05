@@ -386,8 +386,14 @@ def _timing(plan: OpportunityPlan, ev: dict[str, PlannedEvent]) -> TimingClass:
     return TimingClass.UNCONFIRMED
 
 
-def population_funnel(rd: RunData, events: Iterable[PlannedEvent] = ()) -> dict:
+def primary_timing_classes(cfg=None) -> set[TimingClass]:
+    raw = cfg.get("evaluation.primary_timing_classes") if cfg is not None else None
+    return {TimingClass(x) for x in (raw or ["CONFIRMED"])}
+
+
+def population_funnel(rd: RunData, events: Iterable[PlannedEvent] = (), cfg=None) -> dict:
     ev = {e.event_id: e for e in events}
+    primary_set = primary_timing_classes(cfg)
     out = {}
     for pol in Policy:
         plans = [p for p in rd.plans if Policy(p.policy) == pol]
@@ -400,7 +406,7 @@ def population_funnel(rd: RunData, events: Iterable[PlannedEvent] = ()) -> dict:
                           | ({e.event_id for e in ev.values()} if plans else set()))
         pmap = {p.event_id: p for p in plans}
         res = {}
-        for name, allowed in (("primary", {TimingClass.CONFIRMED}),
+        for name, allowed in (("primary", primary_set), ("confirmed_only", {TimingClass.CONFIRMED}),
                               ("sensitivity", {TimingClass.CONFIRMED, TimingClass.INFERRED})):
             alive = set(expected)
             stages = []
@@ -705,7 +711,7 @@ def _md(card: dict) -> str:
         if not f.get("primary"):
             L.append(f"- {pol}: {f.get('note')}")
             continue
-        L.append(f"- {pol} (primary, CONFIRMED): " + " → ".join(
+        L.append(f"- {pol} (primary, timing {'+'.join(card.get('primary_timing_classes', ['CONFIRMED']))}): " + " → ".join(
             f"{s['stage']} {s['count']}" + (f"/{s['denominator']}" if s["denominator"] is not None else "")
             for s in f["primary"]["stages"]))
     r = card["reliability"]
@@ -805,7 +811,8 @@ def evaluate_run(run_dir: str | Path, cfg, *, labels: Iterable[Label] = (), fore
         "seal": {"status": seal_status, "problems": seal_problems},
         "evidence_level": "Engineering (FIXTURE: mechanics only)" if rd.mode == "FIXTURE"
         else "Forecast and trading evaluation (historical simulation)",
-        "funnel": population_funnel(rd, events),
+        "funnel": population_funnel(rd, events, cfg),
+        "primary_timing_classes": sorted(c.value for c in primary_timing_classes(cfg)),
         "accounts": accts,
         "comparisons": comps,
         "hypotheses": hypotheses,
