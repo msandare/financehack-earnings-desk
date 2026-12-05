@@ -82,9 +82,11 @@ def implied_move_at(cfg: ForecastConfig, event_id: str, ticker: str, s: date, n:
     lake = _lake_provider()
     if lake is not None:  # pragma: no cover - activated when A2 lands
         try:
-            return _via_lake(lake, event_id, ticker, n, t_f)
-        except Exception as exc:  # noqa: BLE001
-            return ImpliedMove(event_id, t_f, None, f"LAKE_ERROR:{type(exc).__name__}", provider="DESK_LAKE")
+            im = _via_lake(lake, event_id, ticker, n, t_f)
+            if im.im_f is not None:
+                return im
+        except Exception:  # noqa: BLE001 - A2 API not usable here: fall back to the local DBN files below
+            pass
     hhmm = t_f.astimezone(timezone.utc).strftime("%H%M")
     defs_p = _file(cfg, ticker, "definition", s, "*")
     q_p = _file(cfg, ticker, "cbbo-1m", s, hhmm)
