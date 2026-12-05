@@ -62,6 +62,7 @@ def load_training_rows(policy: str, decision_cutoff: datetime, *, labels: pd.Dat
              "missing_y": 0, "excluded_spread_above_funded": 0}
     lab = labels[labels["policy"] == policy]
     audit["labels_in"] = int(len(lab))
+    audit["label_provenance"] = sorted(set(lab["provenance"].astype(str))) if "provenance" in lab.columns else ["A9"]
     if events is not None and "partition" in events.columns:
         part = dict(zip(events["event_id"], events["partition"]))
         keep = lab["event_id"].map(lambda e: part.get(e) in partitions)
@@ -175,7 +176,9 @@ def train(partition: str = "train", dry_run: bool = True, cfg: DeskConfig = Desk
               "config": cfg.as_dict(), "policies": {}}
     for pol in POLICIES:
         rows, audit = load_training_rows(pol, cutoff, max_spread=cfg.funded_max_spread, **frames)
-        bundle = fit_all(rows, pol, cfg)
+        meta = {"label_provenance": ",".join(audit["label_provenance"]),
+                "decision_cutoff_exclusive": cutoff.isoformat(), "fitted_partition": "train(+dev)"}
+        bundle = fit_all(rows, pol, cfg, meta)
         entry = {"audit": audit, "support": support_summary(bundle)}
         if not dry_run:
             entry["frozen"] = write_artifacts(bundle, pol)

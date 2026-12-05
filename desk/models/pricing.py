@@ -94,9 +94,9 @@ def _finish(art: dict) -> dict:
     return art
 
 
-def _base_fields(arm, policy, rows, feature, cfg: DeskConfig) -> dict:
+def _base_fields(arm, policy, rows, feature, cfg: DeskConfig, meta: dict | None = None) -> dict:
     cutoff = max((r.label_available_at for r in rows), default=None)
-    return {
+    return {**(meta or {}),
         "schema_version": MODEL_SCHEMA_VERSION,
         "arm": arm, "policy": policy,
         "training_row_hash": training_row_hash(rows, feature),
@@ -109,16 +109,21 @@ def _base_fields(arm, policy, rows, feature, cfg: DeskConfig) -> dict:
 
 
 def _stats(pairs, cfg) -> dict:
+    pairs = list(pairs)
     t = trimmed_mean(pairs, cfg.trim_fraction)
+    # stress (7.3): the same trimmed mean with the single largest winner removed (reported, never priced)
+    drop = sorted(pairs, key=lambda p: (p[1], p[0]))[:-1] if pairs else []
+    ts = trimmed_mean(drop, cfg.trim_fraction) if drop else None
     return {"n": t.n, "g": t.g, "retained": t.retained, "trimmed_mean": _s(t.trimmed_mean),
-            "mean": _s(t.mean), "median": _s(t.median)}
+            "mean": _s(t.mean), "median": _s(t.median),
+            "stress_trimmed_mean_without_largest_winner": _s(ts.trimmed_mean) if ts else None}
 
 
 # ---------------------------------------------------------------- PRICE_ONLY (7.3)
 
-def fit_price_only(rows: list[TrainingRow], policy: str, cfg: DeskConfig = DeskConfig()) -> dict:
+def fit_price_only(rows: list[TrainingRow], policy: str, cfg: DeskConfig = DeskConfig(), meta: dict | None = None) -> dict:
     rows = _dedupe(rows, policy)
-    art = _base_fields("PRICE_ONLY", policy, rows, None, cfg)
+    art = _base_fields("PRICE_ONLY", policy, rows, None, cfg, meta)
     st = _stats([(r.event_id, r.y) for r in rows], cfg)
     art["stats"] = st
     art["supported"] = st["n"] >= cfg.min_events
@@ -142,10 +147,11 @@ def predict_price_only(art: dict, p0: Decimal) -> PredictResult:
 
 # ---------------------------------------------------------------- binned models (7.5)
 
-def fit_binned(rows: list[TrainingRow], policy: str, feature: str, arm: str, cfg: DeskConfig = DeskConfig()) -> dict:
+def fit_binned(rows: list[TrainingRow], policy: str, feature: str, arm: str, cfg: DeskConfig = DeskConfig(),
+               meta: dict | None = None) -> dict:
     """Median split on `feature` (ratio for CHALLENGER, im0 for PREMIUM_ONLY). tau uses features only."""
     rows = [r for r in _dedupe(rows, policy) if getattr(r, feature) is not None]
-    art = _base_fields(arm, policy, rows, feature, cfg)
+    art = _base_fields(arm, policy, rows, feature, cfg, meta)
     tau = median([getattr(r, feature) for r in rows])
     art["tau"] = _s(tau)
     pooled = _stats([(r.event_id, r.y) for r in rows], cfg)
@@ -171,12 +177,12 @@ def fit_binned(rows: list[TrainingRow], policy: str, feature: str, arm: str, cfg
     return _finish(art)
 
 
-def fit_challenger(rows, policy, cfg: DeskConfig = DeskConfig()) -> dict:
-    return fit_binned(rows, policy, "ratio", "CHALLENGER", cfg)
+def fit_challenger(rows, policy, cfg: DeskConfig = DeskConfig(), meta: dict | None = None) -> dict:
+    return fit_binned(rows, policy, "ratio", "CHALLENGER", cfg, meta)
 
 
-def fit_premium_only(rows, policy, cfg: DeskConfig = DeskConfig()) -> dict:
-    return fit_binned(rows, policy, "im0", "PREMIUM_ONLY", cfg)
+def fit_premium_only(rows, policy, cfg: DeskConfig = DeskConfig(), meta: dict | None = None) -> dict:
+    return fit_binned(rows, policy, "im0", "PREMIUM_ONLY", cfg, meta)
 
 
 def bin_of(art: dict, x: Decimal) -> str:
@@ -205,10 +211,11 @@ def predict_binned(art: dict, base_art: dict, p0: Decimal, x: Decimal | None) ->
 
 # ---------------------------------------------------------------- RESEARCH (7.6, 9.4)
 
-def fit_research(rows: list[TrainingRow], policy: str, chal_art: dict, cfg: DeskConfig = DeskConfig()) -> dict:
+def fit_research(rows: list[TrainingRow], policy: str, chal_art: dict, cfg: DeskConfig = DeskConfig(),
+                 meta: dict | None = None) -> dict:
     """G1 residual on top of the challenger. Residual e = y - y_hat_b(rho) on Train; G1 median split."""
     rows = [r for r in _dedupe(rows, policy) if r.g1 is not None and r.ratio is not None]
-    art = _base_fields("RESEARCH", policy, rows, "g1", cfg)
+    art = _base_fields("RESEARCH", policy, rows, "g1", cfg, meta)
     art["challenger_model_id"] = chal_art["model_id"]
     art["bins"], art["bin_counts"], art["adjust"] = {}, {}, {}
     if not chal_art["supported"]:
@@ -253,11 +260,11 @@ def predict_research(art: dict, chal_art: dict, base_art: dict, p0: Decimal, rat
 
 # ---------------------------------------------------------------- bundle per policy
 
-def fit_all(rows: list[TrainingRow], policy: str, cfg: DeskConfig = DeskConfig()) -> dict[str, dict]:
-    base = fit_price_only(rows, policy, cfg)
-    chal = fit_challenger(rows, policy, cfg)
-    prem = fit_premium_only(rows, policy, cfg)
-    res = fit_research(rows, policy, chal, cfg)
+def fit_all(rows: list[TrainingRow], policy: str, cfg: DeskConfig = DeskConfig(), meta: dict | None = None) -> dict[str, dict]:
+    base = fit_price_only(rows, policy, cfg, meta)
+    chal = fit_challenger(rows, policy, cfg, meta)
+    prem = fit_premium_only(rows, policy, cfg, meta)
+    res = fit_research(rows, policy, chal, cfg, meta)
     return {"PRICE_ONLY": base, "CHALLENGER": chal, "PREMIUM_ONLY": prem, "RESEARCH": res}
 
 
