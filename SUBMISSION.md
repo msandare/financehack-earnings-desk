@@ -23,7 +23,7 @@ replay, and reports honestly whether it has an edge, no edge, or not enough evid
 6. **Judges** itself with an ordered rubric frozen before the test block was opened: EFFECT ABOVE δ /
    POSITIVE EFFECT (diagnostic) / NO ECONOMICALLY MEANINGFUL EDGE / INCONCLUSIVE / INCOMPLETE.
 
-## Results (historical simulation; sealed test block of 11 releases per policy, July–November 2026)
+## Results (historical simulation; INFERRED timing on all 11 releases per policy; sealed test block, July–November 2026)
 
 - **Mechanics:**
   - 0 duplicate fills, 0¢ balance differences, 0 clock leaks, 0 invariant failures.
@@ -35,18 +35,21 @@ replay, and reports honestly whether it has an edge, no edge, or not enough evid
   - Run-up: 11 releases; 9 had a standard expiry; 5 remained after the spread filter.
 - **The models said BUY on every eligible event but never got filled.** The ask stayed above their limit for the
   whole two-minute window, so price-only and challenger filled 0 packages in both policies. Had they bought at the
-  t0 ask, the mean package return would have been −16.0% through release and −7.5% in the run-up. Passing avoided
+  t0 ask, the mean package return would have been −16.0% through release and −7.5% in the run-up. Not filling avoided
   those losses (a diagnostic, not a verdict).
 - **Always-buy control:**
   - Through release: −USD 5,657.60 realized on 7 closed positions (1 of 7 positive), plus 1 open position
     (ADI-2026Q4, zero bid at exit).
   - Run-up: −USD 1,173.80 on 5 closed positions (0 of 5 positive).
-- **Research arm:** +USD 2,575.20 (+5.15% economic ROI) from one fill (WMT-2027Q2). The stress set removes it, so the
-  verdict is INCONCLUSIVE (1 closed position).
+- **Research arm:** +USD 2,575.20 (+5.15% economic ROI) from one fill (WMT-2027Q2). The verdict is INCONCLUSIVE
+  (rubric rule 2: only 1 closed position). Removing the largest winner in the stress set takes it to 0.
 - **Verdicts:**
   - H2 (run-up always-buy vs cash): **NO ECONOMICALLY MEANINGFUL EDGE**. −2.35 pp of equity; the 80% interval of the
     event-level diagnostic is −3.52 to −1.25 pp, entirely below δ = 0.5 pp (5 closed positions, 10 release-date
-    clusters).
+    clusters). This verdict uses the post-seal evaluator fix `29f1376` (ROI from the ending NAV; 8 intermediate marks
+    were missing on days without lake quotes). At seal time the evaluator returned INCOMPLETE for H2.
+  - Through-release always-buy vs cash: **INCOMPLETE** (ADI-2026Q4 is still open with a zero-bid leg, so economic ROI
+    is unavailable).
   - H3 (challenger vs price-only): **INCONCLUSIVE**; neither arm closed a position.
   - H4 (agent vs baseline forecasts): **EVIDENCE on 4 sealed test events** (paired WIS −0.0045, 80% interval
     −0.0062 to −0.0028). The sealed agent series mixes models, so the 40-event per-model table below is the
@@ -72,7 +75,8 @@ replay, and reports honestly whether it has an edge, no edge, or not enough evid
   | Costco, Dec 10 | 2.66% / 2.3% / 2.25% | `58dbcaf4…` / `7ca7a651…` / `82d14e6c…` |
 
   Full hashes are in `desk/forecast/sealed/HASHES.txt`. Gemini's web results were re-queried about 20 minutes
-  after Claude's; this is flagged (`YOUCOM_REQUERIED`), and the prompt and other evidence were identical.
+  after Claude's; this is flagged (`YOUCOM_REQUERIED`). The prompt hash was identical; the web results and the
+  re-issued baseline record differed.
 
 With 11 events per policy, INCONCLUSIVE and INCOMPLETE are the honest outcomes. No claim of profitability is made.
 
@@ -84,13 +88,15 @@ With 11 events per policy, INCONCLUSIVE and INCOMPLETE are the honest outcomes. 
 - **Outcomes are walled off:** outcomes live in a separate store that only the evaluator process opens, with
   import-linter contracts enforced in CI. In the official run this is a software boundary; a MongoDB credential
   boundary is built and qualified (below).
-- **Golden fixtures:** cash, fees and ROI were computed by hand before any code existed, and the replay reproduces
-  them to the cent.
-- **Independent QA:** a separate QA agent wrote adversarial scenarios: 19 in the repo plus a hidden set outside it.
+- **Synthetic golden fixtures:** expected cash, fees and ROI are hand-computed literals written independently of the
+  desk code (`fixtures/build_fixtures.py`), and the replay reproduces them to the cent.
+- **Independent QA:** a separate QA agent wrote 19 adversarial scenarios that are in the repo. It reports a further
+  hidden set kept outside the repo, which cannot be inspected here.
   Mutation tests must kill seeded bugs: midpoint fills, a future exit funding an earlier entry, a stale schedule,
   a zero-bid leg treated as sold, and money rounding.
 - **Sealed before scoring:** test events sha256 `ab5b9540…4143845`, seal sha256 `0acfb58c…f97e1a`, code `4ec829d`,
-  journal hash `3082a1c7d446`. Evaluator reporting fixes made after the seal changed no decision or journal entry.
+  journal hash `3082a1c7d446` (from the run log; it is not in the committed results). Evaluator reporting fixes made
+  after the seal changed no decision or journal entry; one of them changed the H2 verdict (see Results).
 
 ## Tools we built
 
@@ -99,7 +105,7 @@ With 11 events per policy, INCONCLUSIVE and INCOMPLETE are the honest outcomes. 
 - A deterministic replay engine: a chronological per-account event queue, a governor, an all-or-none broker,
   and a journal with fold and invariants.
 - An evaluator: labels with their own availability instants, cluster-bootstrap diagnostics, the ordered verdict
-  rubric, a stress set, and a public export that holds no licensed data.
+  rubric, a stress set, and a public export with no raw quotes and no outcome store.
 - Data tooling (Workstream A): an EDGAR and Yahoo release calendar, a Databento OPRA → Parquet lake with checksums
   and carry-forward, a cutoff-bound research index over 4,859 dated documents, model training on released labels
   only, and move-forecast agents.
@@ -110,7 +116,7 @@ With 11 events per policy, INCONCLUSIVE and INCOMPLETE are the honest outcomes. 
 
 | Tool | How it was used |
 |---|---|
-| Claude (Opus 5.5 via Claude Code) | Move-forecast agent on all 40 cohort events and both prospective forecasts (USD 2.27); also the coding, review and QA agents that built the repository |
+| Claude (Opus 5.5 via Claude Code) | Move-forecast agent on all 40 cohort events (USD 2.27) and both prospective forecasts (USD 0.11); also the coding, review and QA agents that built the repository |
 | Google Gemini 3.8 Flash | Move-forecast agent on all 40 cohort events and both prospective forecasts (16 on the free tier, 24 after billing was enabled; same frozen prompt and evidence as Claude) |
 | You.com Search API | Live news for the two prospective forecasts only (off for historical events by design, to avoid leaking the future) |
 | MongoDB Atlas | **Built and qualified, not used in the official run (SQLite).** The qualification passed against a live Atlas cluster: journals identical to SQLite, decision user refused reading outcomes, viewer refused writing, Vector Search pre-filtered by availability time, change stream to a read-only viewer (`results/mongo_qualification.txt`) |
