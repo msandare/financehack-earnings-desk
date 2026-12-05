@@ -1,0 +1,143 @@
+{
+  "baseline": "HIST_BASELINE",
+  "c4_mode": "pseudo-prospective (historical, post-model-cutoff)",
+  "models": {
+    "claude-opus-5-5": {
+      "criteria": {
+        "C1": {
+          "n": 40,
+          "reason": "mean -0.0021444310 < 0 and upper bound -0.0003207255 < 0 on 40 >= 30 events",
+          "status": "MET",
+          "values": {
+            "ci80_hi": "-0.0003207255",
+            "ci80_lo": "-0.0039371717",
+            "clusters": 25,
+            "mean_wis_diff": "-0.0021444310",
+            "resamples": 2000,
+            "seed": 20261205
+          }
+        },
+        "C2": {
+          "n": 0,
+          "reason": "needs A4 variant forecasts on held-out execution rows",
+          "status": "NOT_EVALUABLE",
+          "values": {}
+        },
+        "C3": {
+          "n": 0,
+          "reason": "needs shadow selection accounts replayed with quotes",
+          "status": "NOT_EVALUABLE",
+          "values": {}
+        },
+        "C4": {
+          "n": 16,
+          "reason": "[pseudo-prospective (historical, post-model-cutoff)] mean -0.003433467311519105275 < 0 on 16 >= 10 events (not truly prospective)",
+          "status": "MET",
+          "values": {
+            "cutoff": "2026-11-01",
+            "events": [
+              "ACHR-2026Q4",
+              "ADI-2026Q4",
+              "AMAT-2026Q4",
+              "AMD-2026Q4",
+              "ASTS-2026Q4",
+              "COHR-2026Q4",
+              "CRWV-2026Q4",
+              "CSCO-2026Q4",
+              "HIMS-2026Q4",
+              "LITE-2026Q4",
+              "NVDA-2026Q4",
+              "RKLB-2026Q4",
+              "TGT-2026Q3",
+              "TJX-2026Q4",
+              "TPR-2026Q4",
+              "WMT-2027Q3"
+            ],
+            "mean_wis_agent": "0.0328581569389224596375",
+            "mean_wis_baseline": "0.0362916242504415649125",
+            "mean_wis_diff": "-0.003433467311519105275",
+            "mode": "pseudo-prospective (historical, post-model-cutoff)",
+            "pending_prospective": [],
+            "selection_attestation": "caller-asserted: segment not used to choose anything",
+            "truly_prospective": false
+          }
+        }
+      },
+      "failing": [],
+      "missing": [
+        "C2",
+        "C3"
+      ],
+      "verdict": "NOT PROMOTED"
+    },
+    "gemini-3.8-flash": {
+      "criteria": {
+        "C1": {
+          "n": 40,
+          "reason": "mean -0.0017648096 < 0 and upper bound -0.0006296943 < 0 on 40 >= 30 events",
+          "status": "MET",
+          "values": {
+            "ci80_hi": "-0.0006296943",
+            "ci80_lo": "-0.0028911267",
+            "clusters": 25,
+            "mean_wis_diff": "-0.0017648096",
+            "resamples": 2000,
+            "seed": 20261205
+          }
+        },
+        "C2": {
+          "n": 0,
+          "reason": "needs A4 variant forecasts on held-out execution rows",
+          "status": "NOT_EVALUABLE",
+          "values": {}
+        },
+        "C3": {
+          "n": 0,
+          "reason": "needs shadow selection accounts replayed with quotes",
+          "status": "NOT_EVALUABLE",
+          "values": {}
+        },
+        "C4": {
+          "n": 16,
+          "reason": "[pseudo-prospective (historical, post-model-cutoff)] mean -0.002226470855732644775 < 0 on 16 >= 10 events (not truly prospective)",
+          "status": "MET",
+          "values": {
+            "cutoff": "2026-11-01",
+            "events": [
+              "ACHR-2026Q4",
+              "ADI-2026Q4",
+              "AMAT-2026Q4",
+              "AMD-2026Q4",
+              "ASTS-2026Q4",
+              "COHR-2026Q4",
+              "CRWV-2026Q4",
+              "CSCO-2026Q4",
+              "HIMS-2026Q4",
+              "LITE-2026Q4",
+              "NVDA-2026Q4",
+              "RKLB-2026Q4",
+              "TGT-2026Q3",
+              "TJX-2026Q4",
+              "TPR-2026Q4",
+              "WMT-2027Q3"
+            ],
+            "mean_wis_agent": "0.0340651533947089201375",
+            "mean_wis_baseline": "0.0362916242504415649125",
+            "mean_wis_diff": "-0.002226470855732644775",
+            "mode": "pseudo-prospective (historical, post-model-cutoff)",
+            "pending_prospective": [],
+            "selection_attestation": "caller-asserted: segment not used to choose anything",
+            "truly_prospective": false
+          }
+        }
+      },
+      "failing": [],
+      "missing": [
+        "C2",
+        "C3"
+      ],
+      "verdict": "NOT PROMOTED"
+    }
+  },
+  "pseudo_prospective_from": "2026-11-01"
+}

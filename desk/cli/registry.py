@@ -135,6 +135,18 @@ COMMANDS: tuple[Command, ...] = (
             (_run(), Arg(("--public",), {"action": "store_true", "help": "public export (derived rows only)"})),
             needs_run=True,
             example="python -m desk export --run last --public"),
+    Command("promotion check", "desk.evaluation.promotion:cli", "A9",
+            "Evaluate the H5 promotion criteria C1-C4 (8.5) per agent model: promotion.json and promotion.md.",
+            (Arg(("--forecasts",), {"default": "results/forecast_cohort/forecasts.csv",
+                                    "help": "forecast rows CSV (default: %(default)s)"}),
+             Arg(("--realized",), {"default": "results/forecast_cohort/realized_moves.csv",
+                                   "help": "realized moves CSV (default: %(default)s)"}),
+             Arg(("--pseudo-prospective-from",), {"default": None, "metavar": "YYYY-MM-DD",
+                                                  "help": "C4 PSEUDO-PROSPECTIVE mode: events released on or "
+                                                          "after this date form the held-out segment"}),
+             Arg(("--out",), {"default": None, "help": "output directory (default: new folder under the runs dir)"})),
+            example="python -m desk promotion check --forecasts results/forecast_cohort/forecasts.csv "
+                    "--realized results/forecast_cohort/realized_moves.csv"),
     # inspector
     Command("ui build", "ui.inspector:build_inspector", "A11",
             "Build the static read-only inspector into <run>/inspector/ (no server, no network).",

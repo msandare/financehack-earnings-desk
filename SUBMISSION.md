@@ -59,6 +59,11 @@ replay, and reports honestly whether it has an edge, no edge, or not enough evid
     −0.0062 to −0.0028). The sealed agent series mixes models, so the 40-event per-model table below is the
     cleaner comparison.
   - H5: **NOT PROMOTED** (by construction on the hackathon day, TDD 8.5).
+    Computed from data with `desk promotion check` (`results/forecast_cohort/promotion/`): criterion 1 is MET for
+    both agents on the 40-event cohort. Criterion 4 is MET only in a **pseudo-prospective** reading (16 November
+    events, all forecasts issued before release; the cutoff date was chosen after the 40-event results were seen,
+    so this is exploratory, not prospective). Criteria 2 (exit-value error) and 3 (agent-selected trades) are not
+    evaluable yet, so H5 stays NOT PROMOTED.
 - **Move forecasts on the 40-event shared manifest** (Oct–Nov 2026, all after the models' stated cutoff; per-event
   forecasts and realized moves in `results/forecast_cohort/`, recomputed independently with the evaluator's own
   WIS and bootstrap code;
