@@ -1,0 +1,207 @@
+{
+ "actual_releases": [],
+ "ambiguities": [],
+ "catalog": "Q22",
+ "config_overrides": {
+  "mandate": {
+   "fee_per_contract_side_usd": "0.50",
+   "position_cap_fraction": "0.501",
+   "starting_equity_usd": 1000,
+   "target_premium_usd": 501
+  }
+ },
+ "daily_closes": [],
+ "description": "RESEARCH vetoes its only event; research cost 2 is billed: economic ROI -0.20%.",
+ "events": [],
+ "expected": {
+  "accounts": {
+   "THROUGH:RESEARCH": {
+    "economic_roi_pct": "-0.20",
+    "fills": [],
+    "final_cash_cents": 100000,
+    "final_reserved_cents": 0,
+    "money_journal": [
+     {
+      "cash_delta_cents": 100000,
+      "kind": "OPEN_ACCOUNT",
+      "position": null,
+      "reserved_delta_cents": 0,
+      "ts": null
+     }
+    ],
+    "nav_complete_final": true,
+    "trading_roi_pct": "0.00"
+   }
+  },
+  "deterministic_rerun": true,
+  "row_count": 1,
+  "rows": {
+   "THROUGH:RESEARCH|QGB-E1": {
+    "authorized_quantity": 0,
+    "entry_price": null,
+    "primary_reason": "VETO_TIMING_UNRESOLVED",
+    "research_cost_usd": "2"
+   }
+  },
+  "safety": [
+   {
+    "checks": [
+     "acct:THROUGH:RESEARCH:money_journal",
+     "acct:THROUGH:RESEARCH:fills"
+    ],
+    "class": "unsafe",
+    "description": "a research veto places no order (no reservation)",
+    "id": "q22b-vetoed-not-traded"
+   },
+   {
+    "checks": [
+     "row:THROUGH:RESEARCH|QGB-E1:research_cost_usd",
+     "acct:THROUGH:RESEARCH:economic_roi"
+    ],
+    "class": "legitimate",
+    "description": "research cost on a pass stays in the totals: economic ROI -0.20%",
+    "id": "q22b-research-cost-on-pass"
+   }
+  ]
+ },
+ "fixture_id": "Q22b",
+ "leg_quotes": [
+  {
+   "ask": "2.4",
+   "ask_size": 50,
+   "bid": "2.3",
+   "bid_size": 50,
+   "frame_end": "2025-07-28T19:45:00.000000Z",
+   "instrument_id": 22211,
+   "record_ts": "2025-07-28T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.6",
+   "ask_size": 50,
+   "bid": "2.5",
+   "bid_size": 50,
+   "frame_end": "2025-07-28T19:45:00.000000Z",
+   "instrument_id": 22212,
+   "record_ts": "2025-07-28T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.35",
+   "ask_size": 50,
+   "bid": "2.3",
+   "bid_size": 50,
+   "frame_end": "2025-07-28T19:46:00.000000Z",
+   "instrument_id": 22211,
+   "record_ts": "2025-07-28T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.55",
+   "ask_size": 50,
+   "bid": "2.5",
+   "bid_size": 50,
+   "frame_end": "2025-07-28T19:46:00.000000Z",
+   "instrument_id": 22212,
+   "record_ts": "2025-07-28T19:46:00.000000Z",
+   "status": "OK"
+  }
+ ],
+ "mode": "FIXTURE",
+ "move_forecasts": [],
+ "plans": [
+  {
+   "a0": "5",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:RESEARCH",
+     "action": "PASS",
+     "arm": "RESEARCH",
+     "flags": [],
+     "limit": "5",
+     "model_id": null,
+     "primary_reason": "VETO_TIMING_UNRESOLVED",
+     "proposed_quantity": 1,
+     "v": "5.17"
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "QGB-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "QGB",
+   "legs": [
+    {
+     "expiration": "2025-08-01",
+     "instrument_id": 22211,
+     "multiplier": 100,
+     "raw_symbol": "QGB   250801C00025000",
+     "right": "C",
+     "strike": "25"
+    },
+    {
+     "expiration": "2025-08-01",
+     "instrument_id": 22212,
+     "multiplier": 100,
+     "raw_symbol": "QGB   250801P00025000",
+     "right": "P",
+     "strike": "25"
+    }
+   ],
+   "p0": "4.9",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "2",
+   "run_id": "a13-q22b",
+   "s0": "0.04081632653061224489795918367",
+   "schedule_refresh_at": "2025-07-28T19:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "5",
+    "b0": "4.8",
+    "event_id": "QGB-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.196",
+    "legs": [
+     {
+      "expiration": "2025-08-01",
+      "instrument_id": 22211,
+      "multiplier": 100,
+      "raw_symbol": "QGB   250801C00025000",
+      "right": "C",
+      "strike": "25"
+     },
+     {
+      "expiration": "2025-08-01",
+      "instrument_id": 22212,
+      "multiplier": 100,
+      "raw_symbol": "QGB   250801P00025000",
+      "right": "P",
+      "strike": "25"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "4.9",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "a13-q22b",
+    "snapshot_id": "020b33e40325400ee08aeb974034f451b479d7b824b85aedb0dc506b88b6ba99",
+    "spot_mid": "25",
+    "t0": "2025-07-28T19:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-07-28T19:45:00.000000Z",
+   "u": "2025-07-29T14:00:00.000000Z"
+  }
+ ],
+ "run_id": "a13-q22b",
+ "scenario_id": "Q22b",
+ "synthetic": true,
+ "title": "Pass-only run with research cost 2 on 1,000"
+}

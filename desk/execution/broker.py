@@ -48,6 +48,28 @@ class StressedQuoteSource:
         return replace(q, bid=bid, ask=ask, status=status)
 
 
+class AdmissibleQuoteSource:
+    """Defense in depth over any QuoteFrameSource: re-applies the section 6.4 record rule 3 to quotes marked OK.
+
+    A quote marked OK by the source but with a missing side, ask < bid (crossed), non-positive sizes, or bid <= 0
+    is downgraded: bid 0 with bid size 0 -> ZERO_BID (no modeled buyer, 10.4); anything else -> INADMISSIBLE.
+    """
+
+    def __init__(self, base: QuoteFrameSource):
+        self.base = base
+
+    def leg_quote(self, leg: Leg, frame_end: datetime) -> LegQuote | None:
+        q = self.base.leg_quote(leg, frame_end)
+        if q is None or q.status is not LegQuoteStatus.OK:
+            return q
+        if q.bid is not None and q.bid == 0 and q.bid_size == 0:
+            return replace(q, status=LegQuoteStatus.ZERO_BID)
+        if (q.bid is None or q.ask is None or q.bid <= 0 or q.ask < q.bid or q.bid_size <= 0
+                or q.ask_size <= 0):
+            return replace(q, status=LegQuoteStatus.INADMISSIBLE)
+        return q
+
+
 def _sellable(x: LegQuote | None) -> bool:
     """Exit admissibility of one leg: status OK with bid > 0 (ZERO_BID, missing or invalid -> no modeled buyer)."""
     return x is not None and x.status == LegQuoteStatus.OK and x.bid is not None and x.bid > 0
@@ -93,8 +115,9 @@ class ReplayBroker:
     _src: QuoteFrameSource = field(init=False)
 
     def __post_init__(self) -> None:
-        self._src = (StressedQuoteSource(self.quotes, self.half_spread_widen)
-                     if self.half_spread_widen else self.quotes)
+        guarded = AdmissibleQuoteSource(self.quotes)
+        self._src = (AdmissibleQuoteSource(StressedQuoteSource(guarded, self.half_spread_widen))
+                     if self.half_spread_widen else guarded)
 
     @property
     def source(self) -> QuoteFrameSource:

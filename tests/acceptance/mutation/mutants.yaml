@@ -1,0 +1,102 @@
+# A12 seeded mutants (TDD 14.7 step 5, catalog Q15). CI MUST fail on each one: every mutant must be KILLED.
+#
+# Fields: id, catalog, description, file (repo-relative), find (exact text, must occur exactly once),
+#         replace, tests (pytest node ids or directories, run inside the mutant copy).
+# A `find` that starts with "TODO" (or `todo: true`) is a placeholder -> NOT_APPLICABLE -> the gate fails until the
+# integrator replaces it with the exact line from the landed implementation. Keep tests narrow (fast) but make sure
+# they include at least one test written by someone other than the implementer (tests/adversarial, tests/acceptance).
+#
+# Run: uv run python tests/acceptance/mutation/run_mutants.py [--ids ...]
+
+mutants:
+  # ------------------------------------------------------------------ harness self-tests (contracts exist today)
+  - id: M00-money-target-ceiling
+    catalog: harness self-test (10.2, Q23, Q31)
+    description: size_quantity rounds the target-premium cap up (ROUND_CEILING) instead of down
+    file: desk/contracts/money.py
+    find: "by_target = max(1, int((target_premium / unit).to_integral_value(rounding=ROUND_FLOOR)))"
+    replace: "by_target = max(1, int((target_premium / unit).to_integral_value(rounding='ROUND_CEILING')))"
+    tests: [tests/contracts]
+
+  - id: M00-money-budget-ceiling
+    catalog: harness self-test (10.2, 10.8 Q30)
+    description: size_quantity rounds the cash/cap budget up (ROUND_CEILING) - buys a package the cash cannot fund
+    file: desk/contracts/money.py
+    find: "by_budget = int((budget / unit).to_integral_value(rounding=ROUND_FLOOR))"
+    replace: "by_budget = int((budget / unit).to_integral_value(rounding='ROUND_CEILING'))"
+    # tests/contracts alone does NOT kill this one (every budget there is either >= T or < one unit);
+    # tests/acceptance/test_money_boundaries.py pins the budget-binding branch.
+    tests: [tests/contracts, tests/acceptance/test_money_boundaries.py]
+
+  - id: M00-money-fee-one-leg
+    catalog: harness self-test (10.3)
+    description: F_side counts one contract per package instead of two
+    file: desk/contracts/money.py
+    find: "return fee_per_contract_side * LEGS_PER_PACKAGE"
+    replace: "return fee_per_contract_side"
+    tests: [tests/contracts, tests/acceptance/test_money_boundaries.py]
+
+  - id: M00-money-limit-ceiling
+    catalog: harness self-test (7.4)
+    description: limit price rounded to the nearest tick instead of floored
+    file: desk/contracts/money.py
+    find: "return floor_to_tick(v - (2 * fee_side + h) / m)"
+    replace: "return (v - (2 * fee_side + h) / m).quantize(CENT)"
+    tests: [tests/contracts, tests/acceptance/test_money_boundaries.py]
+
+  # ------------------------------------------------------------------ Q15 seeded mutants (fill `find` when code lands)
+  - id: M01-midpoint-fill
+    catalog: Q15 (10.4 no midpoint fills)
+    description: entry fills at the package mid (A + B) / 2 instead of the full ask A
+    file: desk/execution/broker.py
+    find: "a = sum((x.ask for x in qs), Decimal(0))  # type: ignore[union-attr]"
+    replace: "a = sum(((x.ask + x.bid) / 2 for x in qs), Decimal(0))  # type: ignore[union-attr]"
+    tests: [tests/execution, tests/adversarial]
+
+  - id: M02-post-t0-quote-in-snapshot
+    catalog: Q15 (4.2, 7.1 t0 frame only)
+    description: the decision snapshot reads the first frame AFTER t0 (t0 + 60 s) instead of the t0 frame
+    file: desk/policy/selection.py
+    find: "TODO: the call that fetches the t0-frame leg quotes for the snapshot (frame_end = t0)"
+    replace: "TODO: same call with frame_end = t0 + timedelta(seconds=60)"
+    tests: [tests/policy, tests/unit]
+
+  - id: M03-median-not-trimmed-mean
+    catalog: Q15 (7.3 trimmed mean, never the median)
+    description: PRICE_ONLY prices with the median of y instead of the 10% trimmed mean
+    file: desk/models/baseline.py
+    find: "TODO: the return of the trimmed-mean helper used for V_base"
+    replace: "TODO: statistics.median(values)"
+    tests: [tests/models, tests/unit]
+
+  - id: M04-strike-from-post-t0-spot
+    catalog: Q15 (7.1 strike at t0, Q29)
+    description: strike chosen with the spot at t0 + 60 s instead of spot_mid at t0
+    file: desk/policy/selection.py
+    find: "TODO: the spot lookup used for nearest-strike selection (as of t0)"
+    replace: "TODO: same lookup as of t0 + 60 s"
+    tests: [tests/policy, tests/unit]
+
+  - id: M05-future-exit-funds-entry
+    catalog: Q15, Q30 (10.8 chronological queue)
+    description: open positions' value (their future exit proceeds) counted as cash available to a new entry
+    file: desk/execution/governor.py
+    find: "available = money.cents_to_usd(account.available_cents)"
+    replace: "available = money.cents_to_usd(account.available_cents + account.open_cost_basis_cents)"
+    tests: [tests/execution, tests/adversarial]
+
+  - id: M06-stale-schedule-authorized
+    catalog: Q15, Q28 (3.6 schedule refresh at t0 - 60 s)
+    description: the governor authorizes even when the t0 - 60 s refresh found a superseding notice
+    file: desk/execution/governor.py
+    find: "        if schedule_revised:"
+    replace: "        if False and schedule_revised:"
+    tests: [tests/execution, tests/adversarial]
+
+  - id: M07-zero-size-exit-leg-sold
+    catalog: Q15, Q34 (10.4 zero-bid leg has no modeled buyer)
+    description: an exit frame with a zero-bid/zero-size leg sells the package at the other leg's bid
+    file: desk/execution/broker.py
+    find: "            if not all(_sellable(x) for x in qs):\n                continue\n            size = min(x.bid_size for x in qs)  # type: ignore[union-attr]"
+    replace: "            if not all(x is not None and x.bid is not None for x in qs):\n                continue\n            size = max(x.bid_size for x in qs)  # type: ignore[union-attr]"
+    tests: [tests/execution, tests/adversarial]

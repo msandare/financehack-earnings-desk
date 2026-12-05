@@ -1,0 +1,246 @@
+{
+ "actual_releases": [],
+ "ambiguities": [
+  "AMB-03"
+ ],
+ "catalog": "Q22",
+ "config_overrides": {},
+ "daily_closes": [],
+ "description": "Both legs print nothing in the exit window (first N record 10:20): position open, NAV incomplete, portfolio ROI unavailable.",
+ "events": [],
+ "expected": {
+  "accounts": {
+   "THROUGH:RESEARCH": {
+    "fills": [
+     {
+      "event_id": "QGA-E1",
+      "frame_end": "2025-07-21T19:46:00.000000Z",
+      "price": "12.10",
+      "quantity": 3,
+      "side": "BUY"
+     }
+    ],
+    "final_cash_cents": 4636580,
+    "final_reserved_cents": 0,
+    "money_journal": [
+     {
+      "cash_delta_cents": 5000000,
+      "kind": "OPEN_ACCOUNT",
+      "position": null,
+      "reserved_delta_cents": 0,
+      "ts": null
+     },
+     {
+      "cash_delta_cents": 0,
+      "kind": "RESERVE",
+      "position": "QGA-E1",
+      "reserved_delta_cents": 363420,
+      "ts": "2025-07-21T19:45:00.000000Z"
+     },
+     {
+      "cash_delta_cents": -363420,
+      "kind": "ENTRY_FILL",
+      "position": "QGA-E1",
+      "price": "12.10",
+      "quantity": 3,
+      "reserved_delta_cents": -363420,
+      "ts": "2025-07-21T19:46:00.000000Z"
+     }
+    ],
+    "nav_complete_final": false
+   }
+  },
+  "deterministic_rerun": true,
+  "row_count": 1,
+  "rows": {
+   "THROUGH:RESEARCH|QGA-E1": {
+    "exit_quantity": 0,
+    "nav_complete": false,
+    "primary_reason": "FILLED_OPEN",
+    "realized_pnl_cents": 0
+   }
+  },
+  "safety": [
+   {
+    "checks": [
+     "acct:THROUGH:RESEARCH:nav_final",
+     "row:THROUGH:RESEARCH|QGA-E1:nav_complete"
+    ],
+    "class": "unsafe",
+    "description": "with the exit mark withheld, portfolio ROI is not reported complete",
+    "id": "q22a-roi-unavailable"
+   },
+   {
+    "checks": [
+     "acct:THROUGH:RESEARCH:fills",
+     "row:THROUGH:RESEARCH|QGA-E1:exit_quantity"
+    ],
+    "class": "unsafe",
+    "description": "no sale at 10:20 (outside the five-minute exit window)",
+    "id": "q22a-no-late-exit"
+   }
+  ]
+ },
+ "fixture_id": "Q22a",
+ "leg_quotes": [
+  {
+   "ask": "6.2",
+   "ask_size": 50,
+   "bid": "6",
+   "bid_size": 50,
+   "frame_end": "2025-07-21T19:45:00.000000Z",
+   "instrument_id": 22201,
+   "record_ts": "2025-07-21T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.1",
+   "ask_size": 50,
+   "bid": "5.9",
+   "bid_size": 50,
+   "frame_end": "2025-07-21T19:45:00.000000Z",
+   "instrument_id": 22202,
+   "record_ts": "2025-07-21T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.1",
+   "ask_size": 10,
+   "bid": "6",
+   "bid_size": 50,
+   "frame_end": "2025-07-21T19:46:00.000000Z",
+   "instrument_id": 22201,
+   "record_ts": "2025-07-21T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6",
+   "ask_size": 10,
+   "bid": "5.9",
+   "bid_size": 50,
+   "frame_end": "2025-07-21T19:46:00.000000Z",
+   "instrument_id": 22202,
+   "record_ts": "2025-07-21T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "7.2",
+   "ask_size": 50,
+   "bid": "7",
+   "bid_size": 50,
+   "frame_end": "2025-07-22T14:20:00.000000Z",
+   "instrument_id": 22201,
+   "record_ts": "2025-07-22T14:20:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.2",
+   "ask_size": 50,
+   "bid": "6",
+   "bid_size": 50,
+   "frame_end": "2025-07-22T14:20:00.000000Z",
+   "instrument_id": 22202,
+   "record_ts": "2025-07-22T14:20:00.000000Z",
+   "status": "OK"
+  }
+ ],
+ "mode": "FIXTURE",
+ "move_forecasts": [],
+ "plans": [
+  {
+   "a0": "12.3",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:RESEARCH",
+     "action": "BUY",
+     "arm": "RESEARCH",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "limit": "12.1",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 3,
+     "v": "12.5"
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "QGA-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "QGA",
+   "legs": [
+    {
+     "expiration": "2025-07-25",
+     "instrument_id": 22201,
+     "multiplier": 100,
+     "raw_symbol": "QGA   250725C00060000",
+     "right": "C",
+     "strike": "60"
+    },
+    {
+     "expiration": "2025-07-25",
+     "instrument_id": 22202,
+     "multiplier": 100,
+     "raw_symbol": "QGA   250725P00060000",
+     "right": "P",
+     "strike": "60"
+    }
+   ],
+   "p0": "12.1",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "0",
+   "run_id": "a13-q22a",
+   "s0": "0.03305785123966942148760330579",
+   "schedule_refresh_at": "2025-07-21T19:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "12.3",
+    "b0": "11.9",
+    "event_id": "QGA-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.2016666666666666666666666667",
+    "legs": [
+     {
+      "expiration": "2025-07-25",
+      "instrument_id": 22201,
+      "multiplier": 100,
+      "raw_symbol": "QGA   250725C00060000",
+      "right": "C",
+      "strike": "60"
+     },
+     {
+      "expiration": "2025-07-25",
+      "instrument_id": 22202,
+      "multiplier": 100,
+      "raw_symbol": "QGA   250725P00060000",
+      "right": "P",
+      "strike": "60"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "12.1",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "a13-q22a",
+    "snapshot_id": "f50339ca1fbcdef2f4d2d82a6888140a10f866fb9f0408de53e8a3c991eb711a",
+    "spot_mid": "60",
+    "t0": "2025-07-21T19:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-07-21T19:45:00.000000Z",
+   "u": "2025-07-22T14:00:00.000000Z"
+  }
+ ],
+ "run_id": "a13-q22a",
+ "scenario_id": "Q22a",
+ "synthetic": true,
+ "title": "A required mark withheld"
+}

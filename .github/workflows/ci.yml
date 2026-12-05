@@ -1,16 +1,167 @@
+# CI sequence (TDD 14.7). Owner: A12.
+# No job on push / pull_request / merge_group reads a secret. Provider-key checks run only on manual dispatch in
+# this repository (workflow_dispatch never fires for fork PRs), behind the `provider-keys` environment.
+# Step 6 of 14.7 (replay against the previous golden manifest) joins once a golden manifest is committed.
 name: ci
 on:
-  push: {branches: [main]}
+  push:
+    branches: [main]
   pull_request: {}
   merge_group: {}
+  workflow_dispatch:
+    inputs:
+      provider_checks:
+        description: "Run provider-key checks (uses repository secrets; trusted context only)"
+        type: boolean
+        default: false
+
 permissions:
   contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_PYTHON: "3.12"
+  PYTHONDONTWRITEBYTECODE: "1"
+
 jobs:
-  test:
+  # 1. Schema and contract compatibility
+  contracts:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v3
-      - run: uv python install 3.12
+        with: {persist-credentials: false}
+      - uses: astral-sh/setup-uv@v5
       - run: uv sync --all-extras --frozen
-      - run: uv run pytest
+      - name: Contract tests
+        run: uv run pytest -q tests/contracts
+
+  # 2. Unit tests (pure quant and ledger code, GF-1..GF-3 to the cent) + acceptance + adversarial scenarios
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --all-extras --frozen
+      - name: Unit, acceptance and adversarial tests
+        run: uv run pytest -q -rs --ignore=tests/contracts --ignore=tests/acceptance/mutation
+
+  # 3. Import-boundary checks (14.5, Q43)
+  import-boundaries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --all-extras --frozen
+      - name: lint-imports
+        run: uv run lint-imports --no-cache
+      - name: Planted violations are caught
+        run: uv run pytest -q tests/acceptance/test_import_boundaries.py
+
+  # 4. Fixture replay, invariant report and independent recomputation (G5)
+  fixture-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DESK_RUNS_DIR: ${{ github.workspace }}/runs
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --all-extras --frozen
+      - name: Replay WF-0 and GF-1..GF-3
+        run: uv run python -m desk replay --fixtures all --mode fixture
+      - name: Audit balances, clock, dedup, invariants
+        run: uv run python -m desk audit --run last --check balances,clock,dedup,invariants
+      - name: Independent recomputation of every fixture run (G5)
+        run: uv run python tests/adversarial/recompute.py --all "$DESK_RUNS_DIR"
+      - name: Upload run directories
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fixture-runs
+          path: runs/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # 5. Mutation tests (Q15): CI MUST fail on the seeded mutants (every mutant must be KILLED)
+  mutation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --all-extras --frozen
+      - name: Harness self-test
+        run: uv run pytest -q tests/acceptance/mutation
+      - name: Seeded mutants
+        # Workstream A mutants (M02 snapshot frame, M03 trimmed mean, M04 strike spot) join once desk/policy and
+        # desk/models land and their find strings are filled in.
+        run: >-
+          uv run python tests/acceptance/mutation/run_mutants.py --json mutation-report.json --ids
+          M00-money-target-ceiling M00-money-budget-ceiling M00-money-fee-one-leg M00-money-limit-ceiling
+          M01-midpoint-fill M05-future-exit-funds-entry M06-stale-schedule-authorized M07-zero-size-exit-leg-sold
+      - name: Upload mutation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mutation-report
+          path: mutation-report.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # 7. Clean-checkout smoke on the integrated commit: fresh clone into a temp dir, frozen lockfile, replay
+  clean-checkout-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, fetch-depth: 0}
+      - uses: astral-sh/setup-uv@v5
+      - name: Fresh clone of the integrated commit
+        run: |
+          sha="$(git rev-parse HEAD)"
+          dest="$RUNNER_TEMP/clean-checkout"
+          git clone --no-checkout --no-hardlinks "$GITHUB_WORKSPACE" "$dest"
+          git -C "$dest" checkout --detach "$sha"
+          test -z "$(git -C "$dest" status --porcelain)"
+          echo "CLEAN_DIR=$dest" >> "$GITHUB_ENV"
+      - name: uv sync --frozen
+        working-directory: ${{ env.CLEAN_DIR }}
+        run: uv sync --all-extras --frozen
+      - name: Fixture replay from the clean checkout
+        working-directory: ${{ env.CLEAN_DIR }}
+        env:
+          DESK_RUNS_DIR: ${{ env.CLEAN_DIR }}/runs
+        run: |
+          uv run python -m desk doctor --mode fixture
+          uv run python -m desk replay --fixtures all --mode fixture
+          uv run python -m desk audit --run last --check balances,clock,dedup,invariants
+
+  # Manual only: provider-key checks in the trusted repository context.
+  provider-keys:
+    if: github.event_name == 'workflow_dispatch' && inputs.provider_checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: provider-keys
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --all-extras --frozen
+      - name: Provider doctor (keys are read by adapters only; never echoed)
+        env:
+          DATABENTO_API_KEY: ${{ secrets.DATABENTO_API_KEY }}
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: uv run python -m desk doctor --mode historical

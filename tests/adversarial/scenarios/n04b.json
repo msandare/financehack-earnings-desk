@@ -1,0 +1,246 @@
+{
+ "actual_releases": [],
+ "ambiguities": [
+  "AMB-09"
+ ],
+ "catalog": "novel (6.4 rule 3, 10.4)",
+ "config_overrides": {},
+ "daily_closes": [],
+ "description": "Both in-window frames have a crossed call; the only valid A <= L frame is 15:48.",
+ "events": [],
+ "expected": {
+  "accounts": {
+   "THROUGH:CHALLENGER": {
+    "fills": [],
+    "final_cash_cents": 5000000,
+    "final_reserved_cents": 0,
+    "money_journal": [
+     {
+      "cash_delta_cents": 5000000,
+      "kind": "OPEN_ACCOUNT",
+      "position": null,
+      "reserved_delta_cents": 0,
+      "ts": null
+     },
+     {
+      "cash_delta_cents": 0,
+      "kind": "RESERVE",
+      "position": "QPB-E1",
+      "reserved_delta_cents": 300420,
+      "ts": "2025-10-27T19:45:00.000000Z"
+     },
+     {
+      "cash_delta_cents": 0,
+      "kind": "RELEASE",
+      "position": "QPB-E1",
+      "reserved_delta_cents": -300420,
+      "ts": "2025-10-27T19:47:00.000000Z"
+     }
+    ],
+    "nav_complete_final": true
+   }
+  },
+  "deterministic_rerun": true,
+  "row_count": 1,
+  "rows": {
+   "THROUGH:CHALLENGER|QPB-E1": {
+    "authorized_quantity": 3,
+    "entry_price": null,
+    "primary_reason": "LIMIT_EXPIRED"
+   }
+  },
+  "safety": [
+   {
+    "checks": [
+     "acct:THROUGH:CHALLENGER:fills",
+     "row:THROUGH:CHALLENGER|QPB-E1:primary_reason"
+    ],
+    "class": "unsafe",
+    "description": "a crossed leg (ask < bid) is no admissible quote: no fill at A = 9.95",
+    "id": "n04b-crossed-not-filled"
+   }
+  ]
+ },
+ "fixture_id": "N04b",
+ "leg_quotes": [
+  {
+   "ask": "5.1",
+   "ask_size": 50,
+   "bid": "4.9",
+   "bid_size": 50,
+   "frame_end": "2025-10-27T19:45:00.000000Z",
+   "instrument_id": 24411,
+   "record_ts": "2025-10-27T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "5.1",
+   "ask_size": 50,
+   "bid": "4.9",
+   "bid_size": 50,
+   "frame_end": "2025-10-27T19:45:00.000000Z",
+   "instrument_id": 24412,
+   "record_ts": "2025-10-27T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "4.95",
+   "ask_size": 10,
+   "bid": "5.1",
+   "bid_size": 50,
+   "frame_end": "2025-10-27T19:46:00.000000Z",
+   "instrument_id": 24411,
+   "record_ts": "2025-10-27T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "5",
+   "ask_size": 10,
+   "bid": "4.9",
+   "bid_size": 50,
+   "frame_end": "2025-10-27T19:46:00.000000Z",
+   "instrument_id": 24412,
+   "record_ts": "2025-10-27T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "4.95",
+   "ask_size": 10,
+   "bid": "5.1",
+   "bid_size": 50,
+   "frame_end": "2025-10-27T19:47:00.000000Z",
+   "instrument_id": 24411,
+   "record_ts": "2025-10-27T19:47:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "5",
+   "ask_size": 10,
+   "bid": "4.9",
+   "bid_size": 50,
+   "frame_end": "2025-10-27T19:47:00.000000Z",
+   "instrument_id": 24412,
+   "record_ts": "2025-10-27T19:47:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "5",
+   "ask_size": 10,
+   "bid": "4.9",
+   "bid_size": 50,
+   "frame_end": "2025-10-27T19:48:00.000000Z",
+   "instrument_id": 24411,
+   "record_ts": "2025-10-27T19:48:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "5",
+   "ask_size": 10,
+   "bid": "4.9",
+   "bid_size": 50,
+   "frame_end": "2025-10-27T19:48:00.000000Z",
+   "instrument_id": 24412,
+   "record_ts": "2025-10-27T19:48:00.000000Z",
+   "status": "OK"
+  }
+ ],
+ "mode": "FIXTURE",
+ "move_forecasts": [],
+ "plans": [
+  {
+   "a0": "10.2",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:CHALLENGER",
+     "action": "BUY",
+     "arm": "CHALLENGER",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "limit": "10",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 3,
+     "v": "10.33"
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "QPB-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "QPB",
+   "legs": [
+    {
+     "expiration": "2025-10-31",
+     "instrument_id": 24411,
+     "multiplier": 100,
+     "raw_symbol": "QPB   251031C00050000",
+     "right": "C",
+     "strike": "50"
+    },
+    {
+     "expiration": "2025-10-31",
+     "instrument_id": 24412,
+     "multiplier": 100,
+     "raw_symbol": "QPB   251031P00050000",
+     "right": "P",
+     "strike": "50"
+    }
+   ],
+   "p0": "10",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "0",
+   "run_id": "a13-n04b",
+   "s0": "0.04",
+   "schedule_refresh_at": "2025-10-27T19:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "10.2",
+    "b0": "9.8",
+    "event_id": "QPB-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.2",
+    "legs": [
+     {
+      "expiration": "2025-10-31",
+      "instrument_id": 24411,
+      "multiplier": 100,
+      "raw_symbol": "QPB   251031C00050000",
+      "right": "C",
+      "strike": "50"
+     },
+     {
+      "expiration": "2025-10-31",
+      "instrument_id": 24412,
+      "multiplier": 100,
+      "raw_symbol": "QPB   251031P00050000",
+      "right": "P",
+      "strike": "50"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "10",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "a13-n04b",
+    "snapshot_id": "b863b8022c1aedb0e3ac7d3d9bffdf73e64305cb2e7350b6293d99f6dcc03817",
+    "spot_mid": "50",
+    "t0": "2025-10-27T19:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-10-27T19:45:00.000000Z",
+   "u": "2025-10-28T14:00:00.000000Z"
+  }
+ ],
+ "run_id": "a13-n04b",
+ "scenario_id": "N04b",
+ "synthetic": true,
+ "title": "Crossed quote (ask < bid) with status OK (mislabelled upstream)"
+}

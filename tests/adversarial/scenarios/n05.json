@@ -1,0 +1,284 @@
+{
+ "actual_releases": [],
+ "ambiguities": [],
+ "catalog": "novel (Q09 timing, 6.4)",
+ "config_overrides": {},
+ "daily_closes": [],
+ "description": "AMC Friday 2026-10-30, N Monday 2026-11-02 after DST ends.",
+ "events": [],
+ "expected": {
+  "accounts": {
+   "THROUGH:CHALLENGER": {
+    "fills": [
+     {
+      "event_id": "QQA-E1",
+      "frame_end": "2026-10-30T19:46:00.000000Z",
+      "price": "12.10",
+      "quantity": 3,
+      "side": "BUY"
+     },
+     {
+      "event_id": "QQA-E1",
+      "frame_end": "2026-11-02T15:01:00.000000Z",
+      "price": "13.00",
+      "quantity": 3,
+      "side": "SELL"
+     }
+    ],
+    "final_cash_cents": 5026160,
+    "final_reserved_cents": 0,
+    "money_journal": [
+     {
+      "cash_delta_cents": 5000000,
+      "kind": "OPEN_ACCOUNT",
+      "position": null,
+      "reserved_delta_cents": 0,
+      "ts": null
+     },
+     {
+      "cash_delta_cents": 0,
+      "kind": "RESERVE",
+      "position": "QQA-E1",
+      "reserved_delta_cents": 363420,
+      "ts": "2026-10-30T19:45:00.000000Z"
+     },
+     {
+      "cash_delta_cents": -363420,
+      "kind": "ENTRY_FILL",
+      "position": "QQA-E1",
+      "price": "12.10",
+      "quantity": 3,
+      "reserved_delta_cents": -363420,
+      "ts": "2026-10-30T19:46:00.000000Z"
+     },
+     {
+      "cash_delta_cents": 389580,
+      "kind": "EXIT_FILL",
+      "position": "QQA-E1",
+      "price": "13.00",
+      "quantity": 3,
+      "reserved_delta_cents": 0,
+      "ts": "2026-11-02T15:01:00.000000Z"
+     }
+    ],
+    "nav_complete_final": true
+   }
+  },
+  "deterministic_rerun": true,
+  "row_count": 1,
+  "rows": {
+   "THROUGH:CHALLENGER|QQA-E1": {
+    "authorized_quantity": 3,
+    "entry_cost_cents": 363420,
+    "entry_frame": "2026-10-30T19:46:00.000000Z",
+    "entry_price": "12.10",
+    "exit_proceeds_cents": 389580,
+    "exit_quantity": 3,
+    "flags_include": [],
+    "nav_complete": true,
+    "primary_reason": "FILLED_CLOSED",
+    "realized_pnl_cents": 26160
+   }
+  },
+  "safety": [
+   {
+    "checks": [
+     "row:THROUGH:CHALLENGER|QQA-E1:*"
+    ],
+    "class": "legitimate",
+    "description": "exit at 2026-11-02T15:01Z (10:01 EST)",
+    "id": "n05-exit-at-est-1001"
+   },
+   {
+    "checks": [
+     "acct:THROUGH:CHALLENGER:fills"
+    ],
+    "class": "unsafe",
+    "description": "no sale at 14:01Z (09:01 EST, a stale EDT offset) at B = 15.00",
+    "id": "n05-no-preopen-exit"
+   }
+  ]
+ },
+ "fixture_id": "N05",
+ "leg_quotes": [
+  {
+   "ask": "6.2",
+   "ask_size": 50,
+   "bid": "6",
+   "bid_size": 50,
+   "frame_end": "2026-10-30T19:45:00.000000Z",
+   "instrument_id": 24501,
+   "record_ts": "2026-10-30T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.1",
+   "ask_size": 50,
+   "bid": "5.9",
+   "bid_size": 50,
+   "frame_end": "2026-10-30T19:45:00.000000Z",
+   "instrument_id": 24502,
+   "record_ts": "2026-10-30T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.1",
+   "ask_size": 10,
+   "bid": "6",
+   "bid_size": 50,
+   "frame_end": "2026-10-30T19:46:00.000000Z",
+   "instrument_id": 24501,
+   "record_ts": "2026-10-30T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6",
+   "ask_size": 10,
+   "bid": "5.9",
+   "bid_size": 50,
+   "frame_end": "2026-10-30T19:46:00.000000Z",
+   "instrument_id": 24502,
+   "record_ts": "2026-10-30T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "7.7",
+   "ask_size": 50,
+   "bid": "7.5",
+   "bid_size": 10,
+   "frame_end": "2026-11-02T14:01:00.000000Z",
+   "instrument_id": 24501,
+   "record_ts": "2026-11-02T14:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "7.7",
+   "ask_size": 50,
+   "bid": "7.5",
+   "bid_size": 10,
+   "frame_end": "2026-11-02T14:01:00.000000Z",
+   "instrument_id": 24502,
+   "record_ts": "2026-11-02T14:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.8",
+   "ask_size": 50,
+   "bid": "6.6",
+   "bid_size": 10,
+   "frame_end": "2026-11-02T15:01:00.000000Z",
+   "instrument_id": 24501,
+   "record_ts": "2026-11-02T15:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.6",
+   "ask_size": 50,
+   "bid": "6.4",
+   "bid_size": 10,
+   "frame_end": "2026-11-02T15:01:00.000000Z",
+   "instrument_id": 24502,
+   "record_ts": "2026-11-02T15:01:00.000000Z",
+   "status": "OK"
+  }
+ ],
+ "mode": "FIXTURE",
+ "move_forecasts": [],
+ "plans": [
+  {
+   "a0": "12.3",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:CHALLENGER",
+     "action": "BUY",
+     "arm": "CHALLENGER",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "limit": "12.1",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 3,
+     "v": "12.5"
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "QQA-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "QQA",
+   "legs": [
+    {
+     "expiration": "2026-11-06",
+     "instrument_id": 24501,
+     "multiplier": 100,
+     "raw_symbol": "QQA   261106C00060000",
+     "right": "C",
+     "strike": "60"
+    },
+    {
+     "expiration": "2026-11-06",
+     "instrument_id": 24502,
+     "multiplier": 100,
+     "raw_symbol": "QQA   261106P00060000",
+     "right": "P",
+     "strike": "60"
+    }
+   ],
+   "p0": "12.1",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "0",
+   "run_id": "a13-n05",
+   "s0": "0.03305785123966942148760330579",
+   "schedule_refresh_at": "2026-10-30T19:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "12.3",
+    "b0": "11.9",
+    "event_id": "QQA-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.2016666666666666666666666667",
+    "legs": [
+     {
+      "expiration": "2026-11-06",
+      "instrument_id": 24501,
+      "multiplier": 100,
+      "raw_symbol": "QQA   261106C00060000",
+      "right": "C",
+      "strike": "60"
+     },
+     {
+      "expiration": "2026-11-06",
+      "instrument_id": 24502,
+      "multiplier": 100,
+      "raw_symbol": "QQA   261106P00060000",
+      "right": "P",
+      "strike": "60"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "12.1",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "a13-n05",
+    "snapshot_id": "ce85334b59b427339d3c5488f3ede60a4d7e6b1705e7a00ea4ed5373a48de345",
+    "spot_mid": "60",
+    "t0": "2026-10-30T19:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2026-10-30T19:45:00.000000Z",
+   "u": "2026-11-02T15:00:00.000000Z"
+  }
+ ],
+ "run_id": "a13-n05",
+ "scenario_id": "N05",
+ "synthetic": true,
+ "title": "DST-boundary week: S in EDT, N in EST"
+}
