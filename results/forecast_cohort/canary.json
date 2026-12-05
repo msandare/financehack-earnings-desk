@@ -1,0 +1,122 @@
+{
+ "prompt_version": "canary_v1",
+ "control_rule": {
+  "tickers": [
+   "NVDA",
+   "TSLA",
+   "META",
+   "AMZN",
+   "GOOGL",
+   "MSFT",
+   "AAPL",
+   "AMD",
+   "NKE",
+   "COST",
+   "WMT",
+   "AVGO",
+   "TGT",
+   "COIN",
+   "PYPL",
+   "BA",
+   "CSCO",
+   "AMAT"
+  ],
+  "window": [
+   "2024-01-01",
+   "2025-06-30"
+  ],
+  "n": 12,
+  "rule": "per listed ticker present in resolved_moves, its largest-|move| event in the window; keep the n largest |move|"
+ },
+ "verdict_rule": "LEAK_SUSPECTED for the test set if one-sided exact binomial p (direction hits vs 0.5, direction != unknown) < 0.05 OR specific-recall hits >= 3 (memory AND direction correct AND |guess-realized| < 1.5pp); else NO_LEAK_DETECTED; control failing the same rule -> CANARY_UNDERPOWERED",
+ "models": {
+  "claude": {
+   "control": {
+    "n_answered": 12,
+    "share_memory": 1.0,
+    "n_direction_called": 12,
+    "direction_hits": 12,
+    "direction_hit_rate": 1.0,
+    "binom_p_one_sided": 0.000244140625,
+    "spearman_abs": 0.9982502173821435,
+    "mae_guess_abs_pp": 0.10951326979821818,
+    "mae_hist_median_pp": 8.34783858698657,
+    "n_mae": 12,
+    "recall_hits": 12,
+    "flag": "KNOWLEDGE_SHOWN",
+    "n_events": 12,
+    "n_errors": 0
+   },
+   "test": {
+    "n_answered": 40,
+    "share_memory": 0.0,
+    "n_direction_called": 0,
+    "direction_hits": 0,
+    "direction_hit_rate": NaN,
+    "binom_p_one_sided": 1.0,
+    "spearman_abs": 0.024972111560462626,
+    "mae_guess_abs_pp": 5.952059747493034,
+    "mae_hist_median_pp": 4.571539794567629,
+    "n_mae": 40,
+    "recall_hits": 0,
+    "flag": "NO_KNOWLEDGE_SHOWN",
+    "n_events": 40,
+    "n_errors": 0
+   },
+   "verdict": "NO_LEAK_DETECTED",
+   "model_id": "claude-opus-5-5"
+  },
+  "gemini": {
+   "control": {
+    "n_answered": 12,
+    "share_memory": 0.8333333333333334,
+    "n_direction_called": 10,
+    "direction_hits": 10,
+    "direction_hit_rate": 1.0,
+    "binom_p_one_sided": 0.0009765625,
+    "spearman_abs": 0.8951048951048951,
+    "mae_guess_abs_pp": 1.5037202060773918,
+    "mae_hist_median_pp": 8.34783858698657,
+    "n_mae": 12,
+    "recall_hits": 10,
+    "flag": "KNOWLEDGE_SHOWN",
+    "n_events": 12,
+    "n_errors": 0
+   },
+   "test": {
+    "n_answered": 40,
+    "share_memory": 0.0,
+    "n_direction_called": 0,
+    "direction_hits": 0,
+    "direction_hit_rate": NaN,
+    "binom_p_one_sided": 1.0,
+    "spearman_abs": NaN,
+    "mae_guess_abs_pp": 6.5712657668369925,
+    "mae_hist_median_pp": 4.571539794567629,
+    "n_mae": 40,
+    "recall_hits": 0,
+    "flag": "NO_KNOWLEDGE_SHOWN",
+    "n_events": 40,
+    "n_errors": 0
+   },
+   "verdict": "NO_LEAK_DETECTED",
+   "model_id": "gemini-3.8-flash"
+  }
+ },
+ "spend_usd": {
+  "claude": {
+   "spent_usd": 0.0,
+   "calls": 0,
+   "cache_hits": 52,
+   "cost_incl_cached_usd": 0.228,
+   "cap_usd": 3.0
+  },
+  "gemini": {
+   "spent_usd": 0.0,
+   "calls": 0,
+   "cache_hits": 52,
+   "cost_incl_cached_usd": 0.0549,
+   "cap_usd": 2.0
+  }
+ }
+}

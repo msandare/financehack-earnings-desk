@@ -73,7 +73,8 @@ each*.
 > The sealed test block has 11 releases from July to November 2026, and 9 were eligible through-release. The
 > model-priced accounts wanted to buy all 9 and filled none, because the market asked more than our models thought
 > the straddles were worth. Had they paid the ask, those 9 would have averaged minus 16% per package. The always-buy
-> control lost $5,657 on 7 closed trades, with one exit unresolved, so its verdict is INCOMPLETE. Challenger
+> control lost $5,657 on 7 closed trades (one exit unresolved); run-up always-buy lost 2.35%, and H2 reads NO
+> ECONOMICALLY MEANINGFUL EDGE. Challenger
 > versus price-only had zero closed trades: INCONCLUSIVE. Research's single winning fill vanishes under stress:
 > INCONCLUSIVE. The mechanics show zero duplicate fills, zero clock leaks and zero cents unexplained, and an
 > independent recomputation matches.
@@ -111,7 +112,7 @@ each*.
 | Model arms | 9 BUY decisions (through-release) and 5 (run-up), 0 fills for PRICE_ONLY and CHALLENGER, all LIMIT_EXPIRED | accounts.reasons |
 | Pass quality | Counterfactual mean r_pkg at the ask: −16.0% (n = 9, through-release), −7.5% (n = 5, run-up) | pass_quality |
 | ALWAYS_BUY through-release | −USD 5,657.60 realized, 7 closed (1 positive), 1 open (ADI-2026Q4, zero-bid leg) | accounts, decisions.csv |
-| ALWAYS_BUY run-up | −USD 1,173.80, 5 closed (0 positive); H2 INCOMPLETE, diagnostic −3.52 to −1.25 pp | accounts, hypotheses |
+| ALWAYS_BUY run-up | −USD 1,173.80, 5 closed (0 positive); H2 NO ECONOMICALLY MEANINGFUL EDGE (after the A9 ending-NAV fix; earlier INCOMPLETE), diagnostic −3.52 to −1.25 pp | accounts, hypotheses |
 | H3 | INCONCLUSIVE, 0/0 closed | hypotheses |
 | RESEARCH through-release | +USD 2,575.20 (+5.15%), 1 fill (WMT-2027Q2); 0 with the largest winner removed; 0 closed with spreads +25% | accounts, stress.json |
 | H4 (sealed) | 0.04123 vs 0.04530, diff −0.00407 [−0.00664, −0.00158], **n = 4**, EVIDENCE | forecast |

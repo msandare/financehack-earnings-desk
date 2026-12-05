@@ -93,6 +93,19 @@ per-model 40-event table in 4a is the cleaner comparison.
 run, and criterion 4 needs 10 prospective events. The scorecard reports no shadow selection accounts for this run.
 `forecast_run.json` records gating counts (ALWAYS_BUY_SHARED 39, HIST_GATED 20, AGENT_GATED 27) but no ROI.
 
+### 4c. LLM knowledge-leak canary (TDD 9 item 4)
+
+`python -m desk.forecast canary` (code `desk/forecast/canary.py`, output `results/forecast_cohort/canary.{md,json,csv}`)
+asks each forecasting model, with no documents and no tools, what the stock did after a given earnings release.
+The verdict rule was fixed before the calls: LEAK_SUSPECTED if the test-set direction hit rate has one-sided
+binomial p < 0.05, or if there are 3 or more specific-recall hits (claims memory, direction correct, |guess -
+realized| < 1.5pp). The 12-event pre-cutoff control (2024-01..2025-06, largest big-name moves) shows the canary
+works. Claude recalled 12/12 control moves to within 1.5pp and Gemini 10/12. On the 40 test events both models
+answered `unknown` every time, claimed memory 0/40 times and had 0 recall hits. Their best-guess |move| MAE was
+worse than the issuer historical median (Claude 5.95pp, Gemini 6.57pp, median 4.57pp). Verdict: NO_LEAK_DETECTED
+for both. A negative canary cannot prove absence of knowledge, and the cutoffs are vendor statements. Spend: Claude
+USD 0.23, Gemini USD 0.05.
+
 ## 5. Prospective sealed forecasts (forecast-only, scored after release, never pooled)
 
 `desk/forecast/sealed/HASHES.txt` is identical to `desk_lake/forecast/prospective/HASHES.txt`, and every file's
@@ -141,7 +154,7 @@ all with INFERRED timing.
 - ALWAYS_BUY control: through-release realized −USD 5,657.60 on 7 closed positions, 1 of 7 positive, plus 1 open
   (ADI-2026Q4: `EXIT_UNRESOLVED | ZERO_BID_LEG`, cost basis USD 2,811.40). Run-up realized −USD 1,173.80 on 5
   closed, 0 of 5 positive.
-- Verdicts: **H2 INCOMPLETE** (a required mark is missing; event-level diagnostic −3.52 to −1.25 pp, n = 11 events,
+- Verdicts: **H2 NO ECONOMICALLY MEANINGFUL EDGE (after the A9 ending-NAV fix; earlier INCOMPLETE)** (a required mark is missing; event-level diagnostic −3.52 to −1.25 pp, n = 11 events,
   10 clusters). **H3 INCONCLUSIVE** (0 closed positions in either arm). Secondary exit-value MAE: challenger USD 5.92
   per share vs price-only USD 5.63 (n = 18). The PREMIUM_ONLY comparator was unavailable, so the history signal is not
   credited. **H4 EVIDENCE on 4 events. H5 NOT PROMOTED.** Research diagnostics are INCONCLUSIVE in both policies.
