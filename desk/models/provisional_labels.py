@@ -8,7 +8,8 @@ on Saturday before A9 publishes $LAKE_ROOT/labels/train_labels.parquet. It:
   * stamps every row provenance = "PROVISIONAL_A4" and label_available_at = end of the exit frame;
   * records labels for s0 <= 0.25 (label_max_spread) so the 0.08 funded filter can be measured.
 Decision-side code (desk/policy) must never import this module: it reads post-t0 quotes.
-When A9's file exists, delete this module's output and re-run `python -m desk.models train`.
+Opt-in only: `python -m desk.models train` reads A9's released labels (DESK_RELEASED_LABELS) and uses this
+module's output only when DESK_ALLOW_PROVISIONAL_LABELS=1 is set and A9's file is absent (loud warning).
 """
 from __future__ import annotations
 

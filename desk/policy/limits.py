@@ -1,59 +1,61 @@
-"""Limit price and quantity (section 7.4), limit first, quantity second.
+"""Limit price and quantity (section 7.4): thin adapters over A0's desk.contracts.money (single source of truth).
 
-  L = floor_0.01( V - (2 F_side + H) / M ),   H = max(USD 5, 0.03 * M * P0)
-  q = max{ k >= 0 : k (M L + F_side) <= min(C_pos, cash_avail)  and  k <= max(1, floor(T / (M L + F_side))) }
-  ALWAYS_BUY: L = floor_0.01(A0 * 1.02)
-F_side is per PACKAGE per side (USD 1.40 at the default 0.70 per contract).
+  L = floor_0.01( V - (2 F_side + H) / M ),   H = max(USD 5, 0.03 * M * P0)      money.limit_price / surplus_h
+  q = max{ k : k (M L + F_side) <= min(C_pos, cash_avail), k <= max(1, floor(T / (M L + F_side))) }  size_quantity
+  ALWAYS_BUY: L = floor_0.01(A0 * 1.02)                                             money.always_buy_limit
+F_side is per PACKAGE per side (USD 1.40 at the default 0.70 per contract): money.fee_per_package_side.
+Nothing here re-implements a formula; this module only binds DeskConfig parameters.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
-from decimal import Decimal, ROUND_FLOOR
+from decimal import Decimal
 
+from desk.contracts import money
 from desk.policy import reasons as R
 from desk.policy.config import DeskConfig
 
-TICK = Decimal("0.01")
+TICK = money.CENT
 
 
 def floor_tick(x: Decimal, tick: Decimal = TICK) -> Decimal:
-    return (x / tick).to_integral_value(rounding=ROUND_FLOOR) * tick
+    return money.floor_to_tick(x, tick)
+
+
+def fee_side(cfg: DeskConfig = DeskConfig()) -> Decimal:
+    return money.fee_per_package_side(cfg.fee_per_contract_side_usd)
 
 
 def hurdle(p0: Decimal, cfg: DeskConfig = DeskConfig()) -> Decimal:
-    return max(cfg.surplus_min_usd, cfg.surplus_fraction_of_premium * cfg.multiplier * p0)
+    return money.surplus_h(p0, cfg.surplus_min_usd, cfg.surplus_fraction_of_premium, cfg.multiplier)
 
 
 def limit_price(v: Decimal, p0: Decimal, cfg: DeskConfig = DeskConfig()) -> Decimal:
-    m = Decimal(cfg.multiplier)
-    return floor_tick(v - (2 * cfg.fee_per_package_side + hurdle(p0, cfg)) / m)
+    return money.limit_price(v, fee_side(cfg), hurdle(p0, cfg), cfg.multiplier)
 
 
 def always_buy_limit(a0: Decimal, cfg: DeskConfig = DeskConfig()) -> Decimal:
-    return floor_tick(a0 * cfg.always_buy_limit_multiplier)
+    return money.always_buy_limit(a0, cfg.always_buy_limit_multiplier)
 
 
 def package_cost(L: Decimal, cfg: DeskConfig = DeskConfig()) -> Decimal:
-    return cfg.multiplier * L + cfg.fee_per_package_side
+    return money.package_cost_at_limit(L, fee_side(cfg), cfg.multiplier)
 
 
 def quantity(L: Decimal, cash_avail: Decimal, cfg: DeskConfig = DeskConfig()) -> int:
-    if L <= 0:
-        return 0
-    unit = package_cost(L, cfg)
-    budget = min(cfg.position_cap_usd, cash_avail)
-    by_budget = int((budget / unit).to_integral_value(rounding=ROUND_FLOOR)) if budget > 0 else 0
-    by_target = max(1, int((cfg.target_premium_usd / unit).to_integral_value(rounding=ROUND_FLOOR)))
-    return max(0, min(by_budget, by_target))
+    return money.size_quantity(L, fee_side(cfg), cfg.target_premium_usd, cfg.position_cap_usd, cash_avail,
+                               cfg.multiplier)
 
 
 def reservation(q: int, L: Decimal, cfg: DeskConfig = DeskConfig()) -> Decimal:
-    return q * package_cost(L, cfg)
+    return money.reservation_usd(q, L, fee_side(cfg), cfg.multiplier)
 
 
 def fill_release(q: int, L: Decimal, a_fill: Decimal, cfg: DeskConfig = DeskConfig()) -> Decimal:
-    """Reservation released on a fill at A < L: q M (L - A)."""
-    return q * cfg.multiplier * (L - a_fill) if a_fill < L else Decimal(0)
+    """Reservation released on a fill at A < L: reservation at L minus entry cost at A."""
+    if a_fill >= L:
+        return Decimal(0)
+    return reservation(q, L, cfg) - money.entry_cost_usd(q, a_fill, fee_side(cfg), cfg.multiplier)
 
 
 @dataclass(frozen=True)
@@ -61,17 +63,19 @@ class Sizing:
     limit: Decimal | None
     quantity: int
     reservation: Decimal
-    reason: str | None             # NON_POSITIVE_LIMIT / UNAFFORDABLE / None
-    flags: tuple[str, ...] = ()
+    reason: object | None          # NON_POSITIVE_LIMIT / UNAFFORDABLE / None
+    flags: tuple = ()
     hurdle: Decimal | None = None
 
 
-def size(L: Decimal, a0: Decimal, cash_avail: Decimal, cfg: DeskConfig = DeskConfig(),
+def size(L: Decimal, a0: Decimal, cash_avail: Decimal | None = None, cfg: DeskConfig = DeskConfig(),
          h: Decimal | None = None) -> Sizing:
-    if L <= 0:
-        return Sizing(L, 0, Decimal(0), R.NON_POSITIVE_LIMIT, hurdle=h)
-    q = quantity(L, cash_avail, cfg)
+    """Proposed sizing. cash_avail defaults to C_pos (AGENTS.md: the governor re-sizes with real cash)."""
+    cash = cfg.position_cap_usd if cash_avail is None else cash_avail
     flags = (R.ASK_ABOVE_LIMIT_AT_T0,) if a0 > L else ()
+    if L <= 0:
+        return Sizing(L, 0, Decimal(0), R.NON_POSITIVE_LIMIT, flags, h)
+    q = quantity(L, cash, cfg)
     if q == 0:
         return Sizing(L, 0, Decimal(0), R.UNAFFORDABLE, flags, h)
     return Sizing(L, q, reservation(q, L, cfg), None, flags, h)

@@ -1,6 +1,7 @@
 """python -m desk.policy {decide,features}
 
-  decide   --event NXPI-2025-10-27 --policy THROUGH [--models auto|pit|frozen] [--cash 50000] [--json]
+  decide   --event NXPI-2025Q3 --policy THROUGH [--models auto|pit|frozen|none] [--cash 5000] [--json]
+           (legacy ids such as NXPI-2025-10-27 are accepted via $LAKE_ROOT/calendar/event_id_map.parquet)
   features --partition train          writes $LAKE_ROOT/policy/opportunities_<partition>.parquet
 """
 from __future__ import annotations
@@ -22,21 +23,23 @@ def _print_human(rec: dict) -> None:
         print(f"  spot {sel['spot']}")
         if sel["legs"]:
             c, p = sel["legs"]
-            print(f"  expiry {sel['expiry']}  strike {c['strike']}  call {c['raw_symbol']!r} ({c['instrument_id']})"
+            print(f"  expiry {c['expiration']}  strike {c['strike']}  call {c['raw_symbol']!r} ({c['instrument_id']})"
                   f"  put {p['raw_symbol']!r} ({p['instrument_id']})")
             print(f"  A0 {sel['a0']}  B0 {sel['b0']}  P0 {sel['p0']}  s0 {sel['s0']}  funded_ok {sel['funded_eligible']}")
-        if sel["skipped"]:
-            print(f"  skipped strikes: {sel['skipped']}")
+    if rec["skipped_strikes"]:
+        print(f"  skipped strikes: {rec['skipped_strikes']}")
     f = rec["features"]
     print(f"  IM0 {f['im0']}  hist_move {f['hist_move']} (n={f['hist_n']})  ratio {f['ratio']}")
     s = rec["snapshot"]
     if s:
         print(f"  snapshot_id {s['snapshot_id']}")
     print(f"  models: {rec['model_note']}")
-    print(f"  {'arm':<11} {'V':>12} {'L':>9} {'q':>3} {'reserve':>10}  reason / flags")
+    r = rec["research"]
+    print(f"  research {r['status']}  G1 {r['g1']}  vetoes {r['vetoes']}  cost {r['cost_usd']}")
+    print(f"  {'account':<20} {'action':<6} {'V':>12} {'L':>9} {'q':>3}  reason / flags")
     for a in rec["arms"]:
-        print(f"  {a['arm']:<11} {str(a['V'] or '-'):>12} {str(a['L'] or '-'):>9} {a['q']:>3} "
-              f"{str(a['reservation']):>10}  {a['reason'] or 'PROPOSED'} {a['flags'] or ''}")
+        print(f"  {a['account_id']:<20} {a['action']:<6} {str(a['V'] or '-'):>12} {str(a['L'] or '-'):>9} "
+              f"{a['q']:>3}  {a['reason'] or 'PROPOSED'} {a['flags'] or ''}")
     cmp_ = rec["comparators"]["PREMIUM_ONLY"]
     if cmp_:
         print(f"  comparator PREMIUM_ONLY V {cmp_['V']} {cmp_['flags']} {cmp_['reason'] or ''}")
@@ -84,15 +87,14 @@ def main(argv=None) -> int:
             print("partition=test is sealed (G4); pass --allow-sealed only inside the sealed run", file=sys.stderr)
             return 2
         from collections import Counter
-        from desk.policy.config import lake_root, partition_members
-        from desk.policy.run import decide_event
-        from desk.policy.snapshot import load_events, load_moves
-        events, moves = load_events(), load_moves()
-        ev = events[events["partition"].isin(partition_members(a.partition))]
+        from desk.policy.config import lake_root
+        from desk.policy.run import decide_event, load_events
+        from desk.policy.snapshot import load_moves
+        events, moves = load_events((a.partition,)), load_moves()
         out = a.out or str(lake_root() / "policy" / f"decisions_{a.partition}_{a.run_id}.jsonl")
         tally = Counter()
         with open(out, "w") as fh:
-            for eid in ev.sort_values("S")["event_id"]:
+            for eid in [e.event_id for e in sorted(events, key=lambda e: (e.planned_s, e.event_id))]:
                 for pol in ("RUNUP", "THROUGH"):
                     rec = decide_event(eid, pol, lake, run_id=a.run_id, mode=a.mode, models=a.models, cfg=cfg,
                                        events=events, moves=moves)

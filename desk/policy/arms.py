@@ -1,148 +1,148 @@
-"""The five arms (7.4-7.7): CASH, ALWAYS_BUY, PRICE_ONLY, CHALLENGER, RESEARCH.
+"""The five funded arms (7.4-7.7): CASH, ALWAYS_BUY, PRICE_ONLY, CHALLENGER, RESEARCH -> contract ArmDecisions.
 
-Policy PROPOSES TradeIntents; the governor (Workstream B, A8) authorizes, downsizes or denies.
-This module must not import desk.execution (14.5).
+Policy PROPOSES; the governor (Workstream B, A8) authorizes, re-sizes with real cash or denies. Proposed q uses
+size_quantity(..., cash_avail=C_pos) unless the caller passes per-account cash. L, H, q, ALWAYS_BUY L and the
+fee come from desk.contracts.money via desk.policy.limits. This module must not import desk.execution (14.5).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from decimal import Decimal
 
-from desk.contracts.types import DecisionSnapshot, TradeIntent
+from desk.contracts.canonical import intent_id as _intent_id
+from desk.contracts.enums import FUNDED_ARMS, Action, Arm, Flag, ResearchStatus, Side
+from desk.contracts.types import ArmDecision, DecisionSnapshot, TradeIntent, account_id_for
 from desk.models.pricing import PredictResult, predict_all
 from desk.policy import reasons as R
-from desk.policy.canonical import sha256_hex
 from desk.policy.config import DeskConfig
-from desk.policy.limits import Sizing, always_buy_limit, hurdle, limit_price, size
+from desk.policy.limits import always_buy_limit, limit_price, size
 from desk.policy.snapshot import Opportunity, make_snapshot
 
-ARMS = ("CASH", "ALWAYS_BUY", "PRICE_ONLY", "CHALLENGER", "RESEARCH")
+ARMS = tuple(a.value for a in FUNDED_ARMS)
 FORECAST_ARMS = ("PRICE_ONLY", "CHALLENGER", "RESEARCH")
 
 
 @dataclass(frozen=True)
 class ResearchInputs:
-    status: str = "NOT_RUN"                 # COMPLETE, RESEARCH_LATE, SOURCE_UNAVAILABLE, NOT_RUN, ...
+    status: str = ResearchStatus.NOT_RUN.value   # COMPLETE, RESEARCH_LATE, SOURCE_UNAVAILABLE, NOT_RUN, ...
     g1: Decimal | None = None
-    vetoes: tuple[str, ...] = ()            # SCHEDULE_REVISED, TIMING_UNRESOLVED, INJECTION_SUSPECT
+    vetoes: tuple[str, ...] = ()                 # SCHEDULE_REVISED, TIMING_UNRESOLVED, INJECTION_SUSPECT
     evidence_ids: tuple[str, ...] = ()
+    cost_usd: Decimal = Decimal("0")
 
 
-@dataclass(frozen=True)
-class ArmDecision:
-    arm: str
-    account_id: str
-    value: Decimal | None                   # V (forecast arms) or None
-    limit: Decimal | None
-    quantity: int
-    reservation: Decimal
-    reason: str | None                      # primary terminal reason; None -> intent proposed
-    flags: tuple[str, ...]
-    model_id: str | None
-    intent: TradeIntent | None
-    detail: dict = field(default_factory=dict)
+def _flags(*groups) -> tuple[Flag, ...]:
+    """Union of A0 Flag members, sorted by value (internal-only codes are dropped)."""
+    out = set()
+    for g in groups:
+        for f in g or ():
+            try:
+                out.add(Flag(str(f)))
+            except ValueError:
+                continue
+    return tuple(sorted(out, key=lambda f: f.value))
 
 
-def account_id_for(arm: str, policy: str) -> str:
-    return f"{policy}:{arm}"
-
-
-def intent_id(run_id: str, account_id: str, event_id: str, policy: str, leg_ids: tuple[int, int], kind: str = "ENTRY") -> str:
-    return sha256_hex([run_id, account_id, event_id, policy, list(leg_ids), kind])
-
-
-def _research_effective(res: ResearchInputs) -> tuple[Decimal | None, tuple[str, ...], str | None]:
+def _research_effective(res: ResearchInputs) -> tuple[Decimal | None, tuple, object | None]:
     """(g1 to use, flags, veto reason). RESEARCH_LATE / injection drop the feature; schedule vetoes block."""
     flags, g1 = [], res.g1
-    if res.status != "COMPLETE":
+    if res.status != ResearchStatus.COMPLETE.value:
         g1 = None
-        if res.status in (R.RESEARCH_LATE, R.SOURCE_UNAVAILABLE):
-            flags.append(res.status)
+        if res.status in (Flag.RESEARCH_LATE.value, Flag.SOURCE_UNAVAILABLE.value):
+            flags.append(Flag(res.status))
     veto = None
     for v in res.vetoes:
-        if v in (R.INJECTION_SUSPECT,):
+        if v == Flag.INJECTION_SUSPECT.value:
             g1 = None
-            flags.append(R.INJECTION_SUSPECT)
+            flags.append(Flag.INJECTION_SUSPECT)
         elif v in R.VETO_REASON_MAP and veto is None:
             veto = R.VETO_REASON_MAP[v]
     return g1, tuple(flags), veto
 
 
-def decide(opp: Opportunity, bundle: dict[str, dict] | None, *, run_id: str, mode: str,
-           research: ResearchInputs = ResearchInputs(), cash_avail: dict[str, Decimal] | Decimal | None = None,
-           cfg: DeskConfig = DeskConfig(), check_label_cutoff: bool = True
-           ) -> tuple[DecisionSnapshot | None, list[ArmDecision], dict[str, PredictResult]]:
-    """Returns (snapshot or None if no package, per-arm decisions, raw predictions incl. PREMIUM_ONLY)."""
+def trade_intent(d: ArmDecision, opp: Opportunity, snap: DecisionSnapshot, run_id: str) -> TradeIntent | None:
+    """The ENTRY intent an ArmDecision proposes (the replay engine builds its own; used by the CLI/tests)."""
+    if d.action != Action.BUY or snap is None:
+        return None
+    legs = [lg.instrument_id for lg in snap.legs]
+    return TradeIntent(intent_id=_intent_id(run_id, d.account_id, opp.event_id, opp.policy, legs, "ENTRY"),
+                       account_id=d.account_id, snapshot_id=snap.snapshot_id, side=Side.BUY,
+                       quantity=d.proposed_quantity, limit=d.limit, expires_at=opp.window.entry_deadline)
 
+
+def _pass(policy, arm: str, reason, flags=(), v=None, limit=None, model_id=None) -> ArmDecision:
+    return ArmDecision(account_id=account_id_for(policy, Arm(arm)), arm=Arm(arm), action=Action.PASS, v=v,
+                       limit=limit, proposed_quantity=0, primary_reason=R.to_primary(reason), flags=_flags(flags),
+                       model_id=model_id)
+
+
+def decide(opp: Opportunity, bundle: dict[str, dict] | None, *, run_id: str, mode,
+           research: ResearchInputs = ResearchInputs(), cash_avail: dict | Decimal | None = None,
+           cfg: DeskConfig = DeskConfig(), check_label_cutoff: bool = True,
+           preds: dict[str, PredictResult] | None = None,
+           ) -> tuple[DecisionSnapshot | None, list[ArmDecision], dict[str, PredictResult]]:
+    """Returns (snapshot or None, the five ArmDecisions, raw predictions incl. the PREMIUM_ONLY comparator).
+
+    `preds` overrides the bundle (injected forecasts, e.g. WF-0). cash_avail None -> C_pos for every account.
+    """
     def cash_for(acct):
-        if cash_avail is None:
-            return cfg.starting_equity_usd
         if isinstance(cash_avail, dict):
-            return cash_avail.get(acct, cfg.starting_equity_usd)
-        return cash_avail
+            return cash_avail.get(acct, cfg.position_cap_usd)
+        return cfg.position_cap_usd if cash_avail is None else cash_avail
 
     pol = opp.policy
-    out: list[ArmDecision] = []
-    if not opp.priced:
-        for arm in ARMS:
-            reason = R.CASH_ACCOUNT if arm == "CASH" else opp.reason
-            out.append(ArmDecision(arm, account_id_for(arm, pol), None, None, 0, Decimal(0), reason, opp.flags,
-                                   None, None))
-        return None, out, {}
-
     sel = opp.selection
+    if not opp.priced:
+        return None, [_pass(pol, a, R.CASH_ACCOUNT if a == "CASH" else opp.reason) for a in ARMS], {}
+
     g1, rflags, veto = _research_effective(research)
-    preds: dict[str, PredictResult] = {}
-    if bundle is not None:
-        preds = predict_all(bundle, sel.p0, opp.im0, opp.ratio, g1, opp.window.t0 if check_label_cutoff else None)
-    forecasts, model_ids = {}, {}
-    for arm in FORECAST_ARMS:
-        pr = preds.get(arm)
-        if pr is None:
-            forecasts[arm] = {"unsupported": R.INSUFFICIENT_SUPPORT}
-            continue
-        forecasts[arm] = str(pr.value) if pr.value is not None else {"unsupported": pr.reason}
-        model_ids[arm] = pr.model_id
-    snap = make_snapshot(opp, run_id=run_id, mode=mode, research_status=research.status,
-                         evidence_ids=research.evidence_ids, forecasts=forecasts, model_ids=model_ids)
-    legs = (sel.legs[0].instrument_id, sel.legs[1].instrument_id)
-    h = hurdle(sel.p0, cfg)
+    if preds is None:
+        preds = {}
+        if bundle is not None:
+            preds = predict_all(bundle, sel.p0, opp.im0, opp.ratio, g1,
+                                opp.window.t0 if check_label_cutoff else None)
+    snap = None
+    if opp.snapshot_allowed:
+        forecasts, model_ids = {}, {}
+        for arm in FORECAST_ARMS:
+            pr = preds.get(arm)
+            if pr is None:
+                forecasts[arm] = R.INSUFFICIENT_SUPPORT.value
+                continue
+            forecasts[arm] = pr.value if pr.value is not None else R.to_primary(pr.reason or R.UNSUPPORTED).value
+            model_ids[arm] = pr.model_id
+        snap = make_snapshot(opp, run_id=run_id, mode=mode, research_status=research.status,
+                             evidence_ids=research.evidence_ids, forecasts=forecasts, model_ids=model_ids)
+    if opp.reason:   # EXCESS_SPREAD / NO_ADVANCE_SCHEDULE: priced for labels/diagnostics, never funded
+        return snap, [_pass(pol, a, R.CASH_ACCOUNT if a == "CASH" else opp.reason) for a in ARMS], preds
 
-    def propose(arm, L, value, model_id, extra_flags=(), detail=None):
-        acct = account_id_for(arm, pol)
-        flags = tuple(opp.flags) + tuple(extra_flags)
-        if opp.reason:   # EXCESS_SPREAD or timing reason: priced for labels/diagnostics, never funded
-            return ArmDecision(arm, acct, value, L, 0, Decimal(0), opp.reason, flags, model_id, None, detail or {})
-        sz: Sizing = size(L, sel.a0, cash_for(acct), cfg, h)
-        flags = flags + sz.flags
+    def propose(arm, L, value, model_id, extra_flags=()):
+        acct = account_id_for(pol, Arm(arm))
+        sz = size(L, sel.a0, cash_for(acct), cfg)
         if sz.reason:
-            return ArmDecision(arm, acct, value, L, 0, Decimal(0), sz.reason, flags, model_id, None, detail or {})
-        ti = TradeIntent(intent_id=intent_id(run_id, acct, opp.event_id, pol, legs), account_id=acct,
-                         snapshot_id=snap.snapshot_id, side="BUY", quantity=sz.quantity, limit=L,
-                         expires_at=opp.window.entry_deadline)   # inclusive: frames ending in (t0, expires_at]
-        return ArmDecision(arm, acct, value, L, sz.quantity, sz.reservation, None, flags, model_id, ti, detail or {})
+            return _pass(pol, arm, sz.reason, tuple(extra_flags) + sz.flags, v=value, limit=L, model_id=model_id)
+        return ArmDecision(account_id=acct, arm=Arm(arm), action=Action.BUY, v=value, limit=L,
+                           proposed_quantity=sz.quantity, primary_reason=None,
+                           flags=_flags(extra_flags, sz.flags), model_id=model_id)
 
+    out: list[ArmDecision] = []
     for arm in ARMS:
         if arm == "CASH":
-            out.append(ArmDecision(arm, account_id_for(arm, pol), None, None, 0, Decimal(0), R.CASH_ACCOUNT,
-                                   opp.flags, None, None))
+            out.append(_pass(pol, arm, R.CASH_ACCOUNT))
         elif arm == "ALWAYS_BUY":
             out.append(propose(arm, always_buy_limit(sel.a0, cfg), None, None))
         else:
             pr = preds.get(arm)
             extra = tuple(pr.flags) if pr else ()
             if arm == "RESEARCH":
-                extra = tuple(sorted(set(extra) | set(rflags)))
+                extra = extra + rflags
                 if veto:
-                    out.append(ArmDecision(arm, account_id_for(arm, pol), pr.value if pr else None, None, 0,
-                                           Decimal(0), veto, tuple(opp.flags) + extra,
-                                           pr.model_id if pr else None, None))
+                    out.append(_pass(pol, arm, veto, extra, v=pr.value if pr else None,
+                                     model_id=pr.model_id if pr else None))
                     continue
             if pr is None or pr.value is None:
-                reason = (pr.reason if pr else None) or R.INSUFFICIENT_SUPPORT
-                out.append(ArmDecision(arm, account_id_for(arm, pol), None, None, 0, Decimal(0), reason,
-                                       tuple(opp.flags) + extra, pr.model_id if pr else None, None))
+                out.append(_pass(pol, arm, (pr.reason if pr else None) or R.INSUFFICIENT_SUPPORT, extra,
+                                 model_id=pr.model_id if pr else None))
                 continue
-            L = limit_price(pr.value, sel.p0, cfg)
-            out.append(propose(arm, L, pr.value, pr.model_id, extra, pr.detail))
+            out.append(propose(arm, limit_price(pr.value, sel.p0, cfg), pr.value, pr.model_id, extra))
     return snap, out, preds

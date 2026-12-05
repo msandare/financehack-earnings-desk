@@ -71,12 +71,13 @@ class PolicyWindow:
     flags: tuple[str, ...] = ()
 
 
-def policy_window(policy: str, S: date, N: date, S_minus_3: date | None, cfg: DeskConfig = DeskConfig()) -> PolicyWindow:
+def policy_window(policy, S: date, N: date, S_minus_3: date | None, cfg: DeskConfig = DeskConfig()) -> PolicyWindow:
+    policy = str(policy)
     if policy == "RUNUP":
         if S_minus_3 is None:
             raise ValueError("RUNUP needs S_minus_3")
         dsess, xsess = S_minus_3, S
-        t0 = et_instant(dsess, cfg.entry_time)
+        t0 = et_instant(dsess, cfg.runup_entry_time)
         u = et_instant(xsess, cfg.runup_exit_time)
         window_sessions = sessions_between(S_minus_3, S)
     elif policy == "THROUGH":
