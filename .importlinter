@@ -80,3 +80,5 @@ source_modules =
 forbidden_modules =
     pymongo
     databento
+; Direct imports only: reaching the SDK through its designated adapter (desk.lake, desk.state) is the intended path.
+allow_indirect_imports = True
