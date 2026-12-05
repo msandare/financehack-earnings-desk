@@ -1,0 +1,8 @@
+[project]
+name = "desk"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["pandas", "numpy", "scipy", "pyarrow", "databento", "pydantic", "exchange_calendars", "pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

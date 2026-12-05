@@ -1,0 +1,12 @@
+# licensed / large data never committed (Databento OPRA license forbids redistribution)
+data_raw/
+*.dbn
+*.dbn.zst
+*.parquet
+lake/
+runs/
+.env
+*.key
+__pycache__/
+.pytest_cache/
+.venv/
