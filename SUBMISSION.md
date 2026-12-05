@@ -137,9 +137,10 @@ negative, and H4 rests on 4 sealed events. No claim of profitability is made.
 
 ## Limitations we state up front
 
-1. **Timing is INFERRED for every event, and INFERRED was made primary.** The TDD's frozen design made CONFIRMED
-   primary; this was a Human A decision on the event day, recorded in `config/hack.yaml` (four prior releases in the same session plus EDGAR/Yahoo agreement). No
-   dated advance notices were collected, so the CONFIRMED-only funnel is empty. INFERRED is the primary analysis.
+1. **Timing is INFERRED for every event, and INFERRED was made primary.** INFERRED means four prior releases in the
+   same session plus EDGAR/Yahoo agreement. No dated advance notices were collected, so the CONFIRMED-only funnel is
+   empty. The TDD's frozen design made CONFIRMED primary; promoting INFERRED was a Human A decision on the event day,
+   recorded in `config/hack.yaml`.
 2. **The sample is small:** 11 test events per policy, and 0 closed positions in the compared model arms.
 3. **The multiplier is inferred:** 100 when the option root equals the ticker. Adjusted contracts are excluded.
 4. **Carry-forward of minute quotes is provisional** until a cbbo-1s comparison confirms it.
