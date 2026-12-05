@@ -74,9 +74,21 @@ def _fixture_ids(args) -> list[str]:
     return ["WF-0"] if "fixture" in _partitions(args) else []
 
 
+def _calendar_events(partitions: list[str]) -> list[PlannedEvent]:
+    """Fallback when no decision store is configured: A1's calendar factory (planned, decision-side fields only)."""
+    try:
+        from desk.contracts.config import load_config
+        from desk.providers.events.calendar import load_calendar
+        evs = load_calendar(load_config()).events(list(partitions) or ["train", "validation", "test", "shared"])
+        return [e for e in evs if str(e.partition) in partitions or not partitions]
+    except Exception as exc:  # noqa: BLE001 - optional source
+        print(f"warning: calendar events unavailable: {exc}", file=sys.stderr)
+        return []
+
+
 def _decision_events(partitions: list[str]) -> list[PlannedEvent]:
     if not os.environ.get(DESK_DECISION_DB):
-        return []
+        return _calendar_events(partitions)
     try:
         from desk.state.docstore import SqliteDocStore
         repo = SqliteDocStore(os.environ[DESK_DECISION_DB])
@@ -151,6 +163,12 @@ def _run_forecasts(run_dir: Path) -> list[MoveForecast]:
             return out
         except Exception as exc:  # noqa: BLE001
             print(f"warning: move_forecasts.parquet unreadable ({exc})", file=sys.stderr)
+    try:   # fallback: A6's factory (forecasts are sealed decision-side records issued before t_f)
+        from desk.contracts.config import load_config
+        from desk.forecast.store import load_move_forecasts
+        return list(load_move_forecasts(load_config()))
+    except Exception as exc:  # noqa: BLE001
+        print(f"warning: no run forecasts and A6 factory unavailable ({exc})", file=sys.stderr)
     return []
 
 
