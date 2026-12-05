@@ -25,6 +25,8 @@ def _claim(text, **kw):
 
 @pytest.fixture
 def text():
+    pytest.importorskip("bs4")  # offline index-building dependency, absent in CI
+    pytest.importorskip("lxml")
     return normalize_html(f"<html><body><p>{TXN_Q3}</p></body></html>")
 
 

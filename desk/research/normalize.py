@@ -11,10 +11,6 @@ import re
 import unicodedata
 import warnings
 
-from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
-
-warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
-
 NORMALIZER_VERSION = "norm-v1"
 
 _WS = re.compile(r"\s+")
@@ -40,6 +36,10 @@ def normalize_text(s: str) -> str:
 
 
 def normalize_html(raw: bytes | str) -> str:
+    # bs4 + lxml are needed only to (re)build the document index offline on the data machine; they
+    # are not CI dependencies, so import lazily. The stored index keeps its hashes either way.
+    from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
+    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
     if isinstance(raw, bytes):
         raw = raw.decode("utf-8", errors="replace")
     soup = BeautifulSoup(raw, "lxml")
