@@ -106,4 +106,4 @@ def test_real_lake_factory_loads():
     got = load_move_forecasts(load_config())
     assert got and all(isinstance(f, MoveForecast) for f in got)
     assert {str(f.source) for f in got} <= {"AGENT", "HIST_BASELINE"}
-    assert len({(f.event_id, str(f.source)) for f in got}) == len(got)
+    assert len({(f.event_id, str(f.source), f.model_id) for f in got}) == len(got)

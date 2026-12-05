@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from . import agent as agent_mod
+from . import claude as claude_mod
 from . import gemini as gemini_mod
 from .baseline import BASELINE_MODEL_ID, BASELINE_PROMPT_HASH, BaselineInputs, HistBaseline
 from .config import UNIVERSE, ForecastConfig
@@ -28,6 +29,33 @@ def git_sha() -> str:
                                        text=True).strip()
     except Exception:  # noqa: BLE001
         return "unknown"
+
+
+def provider_cap(cfg: ForecastConfig, prov: str | None) -> float:
+    caps = {"gemini": gemini_mod.GEMINI_CAP_USD, "claude": claude_mod.CLAUDE_CAP_USD}
+    return min(cfg.max_spend_usd, caps[prov]) if prov in caps else cfg.max_spend_usd
+
+
+def merge_forecast_rows(path, new: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Merge, never replace: rows are keyed by (event_id, source, model_id). New rows win; existing rows with a
+    key not in ``new`` are kept (e.g. the other AGENT model's rows, or an agent row this run could not
+    re-forecast) as long as the event is in the current manifest (``new``'s events)."""
+    from pathlib import Path
+    p = Path(path)
+    if not p.exists():
+        return new, 0
+    old = pd.read_parquet(p)
+    key = ["event_id", "source", "model_id"]
+    if not set(key) <= set(old.columns):
+        return new, 0
+    have = set(map(tuple, new[key].astype(str).to_numpy()))
+    mask = np.array([tuple(k) not in have for k in old[key].astype(str).to_numpy()], dtype=bool)
+    keep = old[mask & old["event_id"].isin(set(new["event_id"])).to_numpy()]
+    keep = keep[keep["source"] != "HIST_BASELINE"]          # baseline is recomputed for every manifest event
+    if not len(keep):
+        return new, 0
+    merged = pd.concat([new, keep], ignore_index=True)
+    return merged.sort_values(["t_f_utc", "event_id", "source", "model_id"], kind="stable").reset_index(drop=True), int(len(keep))
 
 
 def baseline_payload(f: IssuedForecast, inp: BaselineInputs) -> dict:
@@ -115,12 +143,14 @@ def run_shared(cfg: ForecastConfig, dry_run: bool = False, agent: str = "auto", 
     # ---------------------------------------------------------------- agent
     agent_status = "NOT_REQUESTED"
     prov = agent_mod.choose_provider(provider) if agent != "off" else None
-    cap = min(cfg.max_spend_usd, gemini_mod.GEMINI_CAP_USD) if prov == "gemini" else cfg.max_spend_usd
+    cap = provider_cap(cfg, prov)
     spend = agent_mod.SpendTracker(cap)
     agent_results = {}
     agent_model_id, agent_prompt_hash = cfg.model_id, agent_mod.PROMPT_HASH
     if prov == "gemini":
         agent_model_id, agent_prompt_hash = gemini_mod.GEMINI_MODEL_ID, gemini_mod.PROMPT_HASH
+    elif prov == "claude":
+        agent_model_id, agent_prompt_hash = claude_mod.CLAUDE_MODEL_ID, gemini_mod.PROMPT_HASH
     if agent != "off":
         if dry_run:
             agent_status = "NOT_RUN_DRY_RUN"
@@ -137,13 +167,17 @@ def run_shared(cfg: ForecastConfig, dry_run: bool = False, agent: str = "auto", 
                 ip = im_payload(im)
                 tb = Toolbox(cfg, r.ticker, r.event_id, tf, store, bp, ip)
                 extra = json.dumps({"moves": store.content_hash()[:16], "manifest": den["manifest_sha256"][:16]})
+                if prov == "claude":
+                    return r.event_id, claude_mod.run_claude_agent(cfg, _ev_dict(r, tf, tf), tb, im.im_f, spend,
+                                                                   extra_input_hash=extra)
                 if prov == "gemini":
                     return r.event_id, gemini_mod.run_gemini_agent(cfg, _ev_dict(r, tf, tf), tb, im.im_f, spend,
                                                                    extra_input_hash=extra)
                 return r.event_id, agent_mod.run_agent(cfg, _ev_dict(r, tf, tf), tb, bp, ip, im.im_f, spend,
                                                        extra_input_hash=extra)
 
-            workers = min(cfg.max_concurrency, gemini_mod.MAX_CONCURRENCY) if prov == "gemini" else cfg.max_concurrency
+            workers = {"gemini": gemini_mod.MAX_CONCURRENCY, "claude": claude_mod.MAX_CONCURRENCY}.get(prov, cfg.max_concurrency)
+            workers = min(workers, 4)
             with ThreadPoolExecutor(max_workers=workers) as ex:
                 for eid, res in ex.map(one, list(rows.itertuples())):
                     agent_results[eid] = res
@@ -189,7 +223,10 @@ def run_shared(cfg: ForecastConfig, dry_run: bool = False, agent: str = "auto", 
             "im_f_available": n_im, "counts": counts, "tau": tau, "shadow_counts": selection_counts(shadow)}
     if not dry_run:
         cfg.out_dir.mkdir(parents=True, exist_ok=True)
-        df.to_parquet(cfg.out_dir / "move_forecasts.parquet", index=False)
+        merged, n_kept = merge_forecast_rows(cfg.out_dir / "move_forecasts.parquet", df)
+        card["merge"] = {"rows_written": int(len(merged)), "kept_other_rows": n_kept}
+        log(f"[merge] kept {n_kept} existing rows of other AGENT models / events not re-forecast; wrote {len(merged)}")
+        merged.to_parquet(cfg.out_dir / "move_forecasts.parquet", index=False)
         bm.to_parquet(cfg.out_dir / "benchmarks_im_f.parquet", index=False)
         shadow.to_parquet(cfg.out_dir / "shadow_inputs.parquet", index=False)
         train_df.to_parquet(cfg.out_dir / "shadow_tau_train_rows.parquet", index=False)

@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from . import agent as agent_mod
+from . import claude as claude_mod
 from . import gemini as gemini_mod
 from .baseline import HistBaseline
 from .config import PROSPECTIVE_EVENTS, ForecastConfig
@@ -46,10 +47,15 @@ def _prospective_rows(cfg: ForecastConfig, event_ids: list[str] | None) -> list[
     return rows
 
 
+def seal_name(event_id: str, source: str, model_id: str | None = None) -> str:
+    """HIST_BASELINE -> <event>__HIST_BASELINE.json; AGENT -> <event>__AGENT_<model_id>.json (one file per model)."""
+    return f"{event_id}__{source}.json" if str(source) != "AGENT" else f"{event_id}__AGENT_{model_id}.json"
+
+
 def seal(cfg: ForecastConfig, f: IssuedForecast, force: bool = False) -> dict:
     d = cfg.out_dir / "prospective"
     d.mkdir(parents=True, exist_ok=True)
-    path = d / f"{f.event_id}__{f.source}.json"
+    path = d / seal_name(f.event_id, str(f.source), f.model_id)
     if path.exists() and not force:
         body = path.read_text()
         return {"path": str(path), "sha256": sha256_hex(body), "status": "ALREADY_SEALED"}
@@ -95,8 +101,8 @@ def relabel_sealed(cfg: ForecastConfig, legacy_event_id: str, event_id: str, sou
     return {"path": str(new), "sha256": h, "status": "RELABELED", "relabel_of": old_sha}
 
 
-def _sealed(cfg: ForecastConfig, event_id: str, source: str) -> dict | None:
-    path = cfg.out_dir / "prospective" / f"{event_id}__{source}.json"
+def _sealed(cfg: ForecastConfig, event_id: str, source: str, model_id: str | None = None) -> dict | None:
+    path = cfg.out_dir / "prospective" / seal_name(event_id, source, model_id)
     if not path.exists():
         return None
     return {"path": str(path), "sha256": sha256_hex(path.read_text()), "status": "ALREADY_SEALED"}
@@ -112,7 +118,9 @@ def seal_prospective(cfg: ForecastConfig, event_ids: list[str] | None = None, ag
     hb = HistBaseline(store)
     out = []
     prov = agent_mod.choose_provider(provider) if agent != "off" else None
-    cap = min(cfg.max_spend_usd, gemini_mod.GEMINI_CAP_USD) if prov == "gemini" else cfg.max_spend_usd
+    from .runner import provider_cap
+    cap = provider_cap(cfg, prov)
+    agent_model = {"gemini": gemini_mod.GEMINI_MODEL_ID, "claude": claude_mod.CLAUDE_MODEL_ID}.get(prov, cfg.model_id)
     spend = agent_mod.SpendTracker(cap)
     sources = ("HIST_BASELINE",) + (("AGENT",) if agent != "off" else ())
     for r in _prospective_rows(cfg, event_ids):
@@ -120,8 +128,9 @@ def seal_prospective(cfg: ForecastConfig, event_ids: list[str] | None = None, ag
         for src in sources:
             done = None
             if not dry_run and not force:
-                done = _sealed(cfg, r["event_id"], src) or relabel_sealed(cfg, r["legacy_event_id"], r["event_id"],
-                                                                          src, now=now)
+                done = _sealed(cfg, r["event_id"], src, agent_model if src == "AGENT" else None)
+                if done is None and src == "HIST_BASELINE":
+                    done = relabel_sealed(cfg, r["legacy_event_id"], r["event_id"], src, now=now)
             if done is not None:
                 log(f"[prospective] {r['event_id']} {src} sha256={done['sha256'][:16]} {done['status']}")
                 out.append({"event_id": r["event_id"], "source": src, **done})
@@ -141,7 +150,12 @@ def seal_prospective(cfg: ForecastConfig, event_ids: list[str] | None = None, ag
             ev = {**r, "cutoff": issued_at.isoformat(), "issued_at": issued_at,
                   "horizon_note": (f"PROSPECTIVE: issued {horizon_h:.0f} hours before the normal t_f (15:30 ET on S={r['S']}); "
                                    "the stock's moves between now and close(S) are not yet known and are not part of m.")}
-            if prov == "gemini":
+            queries = (f"{r['ticker']} earnings preview {r['release_date']}",
+                       f"{r['ticker']} quarterly results expectations guidance analysts")
+            if prov == "claude":
+                res = claude_mod.run_claude_agent(cfg, ev, tb, None, spend, prospective_queries=queries,
+                                                  extra_input_hash=store.content_hash()[:16])
+            elif prov == "gemini":
                 queries = (f"{r['ticker']} earnings preview {r['release_date']}",
                            f"{r['ticker']} quarterly results expectations guidance analysts")
                 res = gemini_mod.run_gemini_agent(cfg, ev, tb, None, spend, prospective_queries=queries,

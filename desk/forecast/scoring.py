@@ -186,3 +186,44 @@ def wis_by_source(forecasts, moves: Mapping[str, Decimal]) -> dict:
         out["paired_diff"] = (sum((a[e] - b[e] for e in common), Decimal(0)) / len(common)).normalize()
     out["n"] = {src: len(v) for src, v in per.items()}
     return out
+
+
+# ------------------------------------------------------------------ per-model comparison (two AGENT models + baseline)
+def model_key_frame(forecasts: pd.DataFrame) -> pd.DataFrame:
+    """Rows keyed by model: HIST_BASELINE for the baseline, model_id for AGENT rows (source stays AGENT)."""
+    fc = forecasts.copy()
+    fc["source"] = np.where(fc["source"] == "HIST_BASELINE", "HIST_BASELINE", fc["model_id"].astype(str))
+    return fc
+
+
+def model_comparison(forecasts: pd.DataFrame, outcomes: pd.DataFrame, baseline: str = "HIST_BASELINE",
+                     **boot_kw) -> dict:
+    """Per model: n, mean WIS, median |y - Q0.5|, coverage 50/80 (OK forecasts with an outcome); paired WIS
+    differences (model - baseline on the model's events; every pair of AGENT models on their common events),
+    event-cluster bootstrap by release date."""
+    sc = per_event_scores(model_key_frame(forecasts), outcomes)
+    if not len(sc):
+        return {"summary": [], "paired": [], "n_scored_rows": 0}
+    summ = summarize(sc)
+    models = [m for m in summ["source"] if m != baseline]
+    paired = [paired_difference(sc, m, baseline, **boot_kw) for m in models]
+    for i, a in enumerate(models):
+        for b in models[i + 1:]:
+            paired.append(paired_difference(sc, a, b, **boot_kw))
+    return {"summary": summ.to_dict(orient="records"), "paired": paired, "n_scored_rows": int(len(sc)),
+            "per_event": sc.to_dict(orient="records")}
+
+
+def comparison_markdown(rep: dict, title: str = "Move-forecast model comparison (shared manifest)") -> str:
+    f = lambda x, d=4: "n/a" if x is None or (isinstance(x, float) and not np.isfinite(x)) else f"{x:.{d}f}"  # noqa: E731
+    lines = [f"# {title}", "", "WIS = weighted interval score (K=2, 50/80% intervals + median); lower is better.", "",
+             "| model | n | mean WIS | median AE(Q0.5) | coverage 50% | coverage 80% |", "|---|---|---|---|---|---|"]
+    for s in rep["summary"]:
+        lines.append(f"| {s['source']} | {s['n']} | {f(s['mean_wis'])} | {f(s['median_ae_q50'])} | "
+                     f"{f(s['coverage50'], 2)} | {f(s['coverage80'], 2)} |")
+    lines += ["", "Paired WIS differences (a - b, negative = a better), event-cluster bootstrap by release date:", "",
+              "| a | b | n events | clusters | mean diff | 80% interval |", "|---|---|---|---|---|---|"]
+    for p in rep["paired"]:
+        lines.append(f"| {p['a']} | {p['b']} | {p['n']} | {p['n_clusters']} | {f(p['mean'], 5)} | "
+                     f"[{f(p['lo'], 5)}, {f(p['hi'], 5)}] |")
+    return "\n".join(lines) + "\n"

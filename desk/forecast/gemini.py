@@ -56,7 +56,8 @@ PROMPT_HASH = "sha256:" + _h({"system": SYSTEM_PROMPT, "output": OUTPUT_SCHEMA, 
 
 def load_key_files() -> None:
     """NOT FOR DEPLOYMENT: copy ~/.gemini_key / ~/.youcom_key into the process env if unset (values never printed)."""
-    for var, fname in (("GEMINI_API_KEY", ".gemini_key"), ("YDC_API_KEY", ".youcom_key")):
+    for var, fname in (("GEMINI_API_KEY", ".gemini_key"), ("YDC_API_KEY", ".youcom_key"),
+                       ("ANTHROPIC_API_KEY", ".anthropic_key")):
         if os.environ.get(var):
             continue
         p = Path.home() / fname
