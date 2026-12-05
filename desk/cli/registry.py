@@ -141,6 +141,41 @@ COMMANDS: tuple[Command, ...] = (
             (_run(), Arg(("--out",), {"default": None, "help": "output directory (default: <run>/inspector)"})),
             handler="desk.cli.commands:ui_build", needs_run=True,
             example="python -m desk ui build --run last"),
+    # MongoDB Atlas (22.3): qualification and loading a finished run for the inspector / demo
+    Command("mongo check", "desk.state.mongo_check:cli", "A7",
+            "Qualify MongoDB Atlas (Q37, Q45, Q46) with the MONGODB_URI_* variables; prints variable names only.",
+            (Arg(("--no-q45",), {"action": "store_true", "help": "skip the Vector Search check"}),
+             Arg(("--no-q46",), {"action": "store_true", "help": "skip the change-stream check"}),
+             Arg(("--index-timeout",), {"type": float, "default": 240.0, "metavar": "S",
+                                        "help": "seconds to wait for the vector index (default: %(default)s)"}),
+             Arg(("--server-timeout-ms",), {"type": int, "default": 15_000, "metavar": "MS",
+                                            "help": "server selection timeout per URI (default: %(default)s)"})),
+            example="python -m desk mongo check"),
+    Command("mongo load", "desk.state.mongo_load:cli", "A7",
+            "Load a finished run into Atlas: decision (MONGODB_URI_DECISION), evaluator and public "
+            "(MONGODB_URI_EVAL) phases; --evidence indexes public documents. Idempotent; prints no URIs.",
+            (Arg(("--run",), {"default": None, "metavar": "ID|last",
+                              "help": "run id, run directory, or 'last' (default: last; with --evidence alone no "
+                                      "run is loaded)"}),
+             Arg(("--pace",), {"type": float, "default": 0.0, "metavar": "S",
+                               "help": "seconds to sleep after each new journal event, for a live change stream "
+                                       "(default: %(default)s)"}),
+             Arg(("--phases",), {"default": "decision,evaluator,public", "metavar": "P[,P]",
+                                 "help": "phases to run (default: %(default)s)"}),
+             Arg(("--scope",), {"default": None, "help": "journal scope (default: the run id)"}),
+             Arg(("--public-dir",), {"default": None, "metavar": "DIR",
+                                     "help": "public export directory (default: <run>/public from "
+                                             "`desk export --public`)"}),
+             Arg(("--labels",), {"default": None, "metavar": "PATH",
+                                 "help": "outcome-export labels JSONL (default: <run>/outcome/labels.jsonl)"}),
+             Arg(("--evidence",), {"default": None, "metavar": "DIR",
+                                   "help": "index *.htm/*.txt documents with a sibling _meta.json "
+                                           "(acceptance_datetime) into evidence_chunks"}),
+             Arg(("--issuer",), {"default": None,
+                                 "help": "issuer for --evidence documents whose _meta.json has none"}),
+             Arg(("--dims",), {"type": int, "default": None,
+                               "help": "demo embedding dimensions for --evidence (default: 256)"})),
+            example="python -m desk mongo load --run last --pace 0.2"),
 )
 
 BY_NAME: dict[str, Command] = {c.name: c for c in COMMANDS}

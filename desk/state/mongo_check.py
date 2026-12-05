@@ -551,5 +551,21 @@ def main(argv: list[str] | None = None) -> int:
     return 0 if res["ok"] else 1
 
 
+def cli(args: Any, cfg: Any) -> int:
+    """`desk mongo check` (desk.cli registry target): main() with the CLI's loaded config and options."""
+    missing = [n for n in URI_VARS if not os.environ.get(n)]
+    if missing:
+        print("not set: " + ", ".join(missing))
+    res = qualify(cfg, run_q45=not getattr(args, "no_q45", False), run_q46=not getattr(args, "no_q46", False),
+                  index_timeout_s=float(getattr(args, "index_timeout", 240.0)),
+                  server_timeout_ms=int(getattr(args, "server_timeout_ms", 15_000)))
+    print(format_table(res))
+    if not res["ran"]:
+        print("nothing ran: set the MONGODB_URI_* variables (see section 22.9)")
+        return 2
+    print("RESULT: " + ("PASS" if res["ok"] else "FAIL"))
+    return 0 if res["ok"] else 1
+
+
 if __name__ == "__main__":
     sys.exit(main())

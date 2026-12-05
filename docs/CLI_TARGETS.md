@@ -34,6 +34,8 @@ write `run.json` with `desk.cli.runcard.write_run_card(...)`. Never put env-var 
 | `python -m desk stress --run last --set default` | `desk.evaluation.cli:stress` | A9 | `--run`, `--set`, `--config` |
 | `python -m desk export --run last --public` | `desk.evaluation.cli:export` | A9 | `--run`, `--public`, `--config` |
 | `python -m desk ui build --run last` | `ui.inspector:build_inspector` (via A10 handler `desk.cli.commands:ui_build`) | A11 | `--run`, `--out`, `--config` |
+| `python -m desk mongo check` | `desk.state.mongo_check:cli` | A7 | `--no-q45`, `--no-q46`, `--index-timeout`, `--server-timeout-ms`, `--config` |
+| `python -m desk mongo load --run last --pace 0.2` | `desk.state.mongo_load:cli` | A7 | `--run`, `--pace`, `--phases`, `--scope`, `--public-dir`, `--labels`, `--evidence`, `--issuer`, `--dims`, `--config` |
 
 ## Notes per owner
 
