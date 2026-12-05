@@ -44,10 +44,13 @@ replay, and reports honestly whether it has an edge, no edge, or not enough evid
 - **Research arm:** +USD 2,575.20 (+5.15% economic ROI) from one fill (WMT-2027Q2). The stress set removes it, so the
   verdict is INCONCLUSIVE (1 closed position).
 - **Verdicts:**
-  - H2 (run-up always-buy vs cash): **_TBD after re-score_** (event-level diagnostic −3.52 to −1.25 pp).
+  - H2 (run-up always-buy vs cash): **NO ECONOMICALLY MEANINGFUL EDGE**. −2.35 pp of equity; the 80% interval of the
+    event-level diagnostic is −3.52 to −1.25 pp, entirely below δ = 0.5 pp (5 closed positions, 10 release-date
+    clusters).
   - H3 (challenger vs price-only): **INCONCLUSIVE**; neither arm closed a position.
-  - H4 (agent vs baseline forecasts): **EVIDENCE on 4 sealed events**. The 4 rows mix models (3 Claude, 1 Gemini);
-    see the 40-event table below.
+  - H4 (agent vs baseline forecasts): **EVIDENCE on 4 sealed test events** (paired WIS −0.0045, 80% interval
+    −0.0062 to −0.0028). The sealed agent series mixes models, so the 40-event per-model table below is the
+    cleaner comparison.
   - H5: **NOT PROMOTED** (by construction on the event day).
 - **Move forecasts on the 40-event shared manifest** (Oct–Nov 2026, all after the models' stated cutoff;
   event-cluster bootstrap, 80% interval):
@@ -56,12 +59,20 @@ replay, and reports honestly whether it has an edge, no edge, or not enough evid
   |---|---|---|---|---|
   | HIST_BASELINE | 40 | 0.0320 | — | — |
   | Claude Opus 5.5 | 40 | 0.0299 | −0.00214 [−0.00394, −0.00032] | evidence (upper bound < 0) |
-  | Gemini 3.8 Flash | 16 | 0.0217 | −0.00265 [−0.00474, −0.00100] | evidence on 16 events only |
+  | Gemini 3.8 Flash | 40 | 0.0302 | −0.00176 [−0.00289, −0.00063] | evidence (upper bound < 0) |
 
-  On the 16 events both models answered, Claude scores slightly better than Gemini (−0.00095). Claude's 80%
-  intervals covered only 68% of outcomes, so they are too narrow.
-- **Sealed prospective forecasts** (scored after release): Broadcom (Dec 9) and Costco (Dec 10), committed with
-  sha256 hashes in `desk/forecast/sealed/HASHES.txt`.
+  Claude vs Gemini on the same 40 events: −0.00038 [−0.00132, +0.00059], so no difference is detected. Both
+  agents' 80% intervals are too narrow (68% and 72% coverage, against 80% for the baseline). 40 events from 25
+  release dates is a small sample.
+- **Sealed prospective forecasts** (issued Dec 5 before the events; scored after release, never pooled):
+
+  | Event | Median move: baseline / Claude / Gemini | sha256 (baseline / Claude / Gemini) |
+  |---|---|---|
+  | Broadcom, Dec 9 | 8.4% / 7.5% / 8.7% | `31a0e87c…` / `5066fcbe…` / `1d41c568…` |
+  | Costco, Dec 10 | 2.66% / 2.3% / 2.25% | `58dbcaf4…` / `7ca7a651…` / `82d14e6c…` |
+
+  Full hashes are in `desk/forecast/sealed/HASHES.txt`. Gemini's web results were re-queried about 20 minutes
+  after Claude's; this is flagged (`YOUCOM_REQUERIED`), and the prompt and other evidence were identical.
 
 With 11 events per policy, INCONCLUSIVE and INCOMPLETE are the honest outcomes. No claim of profitability is made.
 
@@ -100,7 +111,7 @@ With 11 events per policy, INCONCLUSIVE and INCOMPLETE are the honest outcomes. 
 | Tool | How it was used |
 |---|---|
 | Claude (Opus 5.5 via Claude Code) | Move-forecast agent on all 40 cohort events and both prospective forecasts (USD 2.27); also the coding, review and QA agents that built the repository |
-| Google Gemini 3.8 Flash | Move-forecast agent on 16 of 40 cohort events (free-tier quota; billing enabled afterwards) |
+| Google Gemini 3.8 Flash | Move-forecast agent on all 40 cohort events and both prospective forecasts (16 on the free tier, 24 after billing was enabled; same frozen prompt and evidence as Claude) |
 | You.com Search API | Live news for the two prospective forecasts only (off for historical events by design, to avoid leaking the future) |
 | MongoDB Atlas | **Built and qualified, not used in the official run (SQLite).** The qualification passed against a live Atlas cluster: journals identical to SQLite, decision user refused reading outcomes, viewer refused writing, Vector Search pre-filtered by availability time, change stream to a read-only viewer (`results/mongo_qualification.txt`) |
 | Databento OPRA (cbbo-1m, definitions) | Every option quote, fill and exit; raw rows never committed or exported |
@@ -115,8 +126,8 @@ With 11 events per policy, INCONCLUSIVE and INCOMPLETE are the honest outcomes. 
 3. **The multiplier is inferred:** 100 when the option root equals the ticker. Adjusted contracts are excluded.
 4. **Carry-forward of minute quotes is provisional** until a cbbo-1s comparison confirms it.
 5. **Research ran deterministically** in the sealed run (no LLM-extracted claims), and research cost is USD 0.
-6. **Model and prompt hashes are null in the test seal.** The frozen model bundle hashes are recorded in the run log
-   only.
+6. **Model and prompt hashes are null in the test seal.** The frozen model bundle and forecast prompt hashes are
+   recorded separately in `results/historical-test-20261205T175452Z/frozen_hashes.txt`.
 7. **The no-tools leak-canary prompts are designed but not implemented.** Contamination is handled by evaluating
    only events after the models' stated cutoffs, plus the cutoff tests above.
 8. **Exit legs are matched by OCC symbol,** because OPRA instrument ids change daily.
