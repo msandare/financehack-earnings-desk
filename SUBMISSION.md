@@ -1,11 +1,16 @@
 # Autonomous Earnings-Options Desk
 
 **Team:** N00bs4EquitiesOPtions · Mike Sandare, Alex Olive · FinanceHack, December 5, 2026
-**Repo:** https://github.com/msandare/financehack-earnings-desk · **Website:** https://msandare.github.io/financehack-earnings-desk/
+**Repo:** https://github.com/msandare/financehack-earnings-desk · **Website:** https://msandare.github.io/financehack-earnings-desk/ · **Narrated overview video (2:59):** https://msandare.github.io/financehack-earnings-desk/assets/demo.mp4
 **Official run:** `results/historical-test-20261205T175452Z/` · **Walkthrough video:** on the website (75 s) · **Screenshots:** `docs/screens/`
 
-An autonomous agent desk that trades US equity earnings straddles on a deterministic, point-in-time historical
-replay, and reports honestly whether it has an edge, no edge, or not enough evidence.
+An experiment: can a rudimentary desk of AI agents, built in one day without deep options expertise, find trading
+alpha in US equity earnings straddles? The desk trades on a deterministic, point-in-time historical replay and
+reports each result as edge, no edge, or not enough evidence.
+
+**Outcome:** the experiment did not find evidence of alpha; the null hypothesis was not rejected for any trading
+hypothesis. The forecasting agents were modestly more accurate than a historical baseline on 40 events, but that did
+not translate into trades. We treat this as a first iteration to improve (see "Next steps").
 
 ## What it does
 
@@ -106,9 +111,9 @@ no-effect reading each hypothesis must beat.
   re-issued baseline record differed.
 
 With 11 events per policy, most comparisons are INCONCLUSIVE or INCOMPLETE; the one decisive trading verdict (H2) is
-negative, and H4 rests on 4 sealed events. No claim of profitability is made.
+negative, and the sealed H4 rests on 4 events. No claim of profitability is made.
 
-## Why you can trust the numbers
+## Controls on the results
 
 - **Point-in-time:** every source carries the earliest instant it could have been seen. Cutoff tests
   (`tests/research/test_cutoff.py`, Q07) prove that a document available one second after the cutoff is invisible;
@@ -156,7 +161,7 @@ negative, and H4 rests on 4 sealed events. No claim of profitability is made.
 | SEC EDGAR, Yahoo Finance, Finnhub, EarningsWatcher (CC BY 4.0) | Release timing, daily closes, dated news, implied-move cross-check |
 | Python 3.12, uv, pandas, PyArrow, exchange-calendars, SQLite, import-linter, pytest, GitHub Actions, headless Chrome, ffmpeg | Core stack, CI, site and video |
 
-## Limitations we state up front
+## Limitations
 
 1. **Timing is INFERRED for every event, and INFERRED was made primary.** INFERRED means four prior releases in the
    same session plus EDGAR/Yahoo agreement. No dated advance notices were collected, so the CONFIRMED-only funnel is
@@ -171,6 +176,14 @@ negative, and H4 rests on 4 sealed events. No claim of profitability is made.
 7. **The no-tools leak-canary prompts are designed but not implemented.** Contamination is handled by evaluating
    only events after the models' stated cutoffs, plus the cutoff tests above.
 8. **Exit legs are matched by OCC symbol,** because OPRA instrument ids change daily.
+
+## Next steps (this is a first iteration)
+
+- More data: extend history to 2013 so the test has hundreds of events instead of 11 per policy.
+- Forward evidence: score the sealed Broadcom (Dec 9) and Costco (Dec 10) forecasts; run forward-shadow decisions.
+- Broker paper trading (Alpaca or Tradier options paper) to compare simulated and real paper fills.
+- Complete H5 criteria 2 and 3 (exit-value error with the agent feature; shadow selection accounts with quotes).
+- Pricing: a term-structure estimate of the event move instead of the straddle-to-spot approximation.
 
 ## Run it
 
