@@ -99,3 +99,26 @@ def test_past_releases_only_labels_resolved_before_cutoff():
     rel = {r["release_date"]: r for r in t.past_releases("TXN")}
     assert rel["2025-07-22"]["move_abs"] == 0.13
     assert rel["2025-10-21"]["move_abs"] is None
+
+
+def test_news_timestamp_rule_benzinga_txn_example():
+    """A6 finding: Benzinga 'Texas Instruments Q3 EPS $2.62 Beats' is stamped 16:02 'UTC' on 2026-10-21 but the
+    release was 20:01 UTC. Corrected available_at must be after the release and after t0 (15:45 ET = 19:45 UTC)."""
+    from desk.research.index import news_available_at
+    at, basis = news_available_at("Benzinga", 1792598536)
+    assert at == pd.Timestamp("2026-10-21T20:02:16Z") and basis == "PROVIDER_PUBLISH_TIME_ET_CORRECTED"
+    assert at > pd.Timestamp("2026-10-21T19:45:00Z")
+    # EST period: +5 h
+    assert news_available_at("Benzinga", int(pd.Timestamp("2026-01-27T16:00:00Z").timestamp()))[0] == \
+        pd.Timestamp("2026-01-27T21:00:00Z")
+    assert news_available_at("Yahoo", 1792616160)[0] == pd.Timestamp("2026-10-21T20:56:00Z")
+    assert news_available_at("ChartMill", 1792664941)[0] == pd.Timestamp("2026-10-22T10:29:01Z") + pd.Timedelta(hours=5)
+
+
+def test_benzinga_outcome_story_not_visible_before_release():
+    from desk.research.index import news_available_at
+    at, _ = news_available_at("Benzinga", 1792598536)
+    s = build_store([("news-bz", "TXN", "news", at.isoformat(),
+                      "Texas Instruments Q3 EPS $2.62 Beats $2.41 Estimate | sales beat")])
+    t = ResearchTools(s, pd.Timestamp("2026-10-21T19:45:00Z"))
+    assert t.search_news("Texas Instruments EPS beats", "TXN").items == []

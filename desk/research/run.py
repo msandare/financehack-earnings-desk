@@ -22,7 +22,7 @@ from .claims import Claim, period_label
 from .config import POLICY_SESSION_COLUMN, RESEARCH_START_ET, UNIVERSE, ResearchPaths
 from .extract import (EXTRACTOR_ID, FeatureResult, extract_d1, extract_d2, extract_d3, extract_g1, extract_p1,
                       extract_t1, prior_regular_release)
-from .index import build_index, write_index
+from .index import NEWS_TIME_RULE_DOC, build_index, write_index
 from .store import DocumentStore
 from .tools import ResearchTools, ToolError
 from .vetoes import VETO_EFFECT, research_vetoes
@@ -221,7 +221,10 @@ def run(partition: str = "all", reindex: bool = False, use_llm: bool = True, pat
         generated_at=datetime.now(timezone.utc).isoformat(), code_commit=_git_commit(),
         extractor=EXTRACTOR_ID, llm_enabled=bool(use_llm and llm.enabled()), model_id=llm.MODEL_ID if llm.enabled() else None,
         prompt_hash=llm.PROMPT_HASH, document_index_hash=docs_hash, n_documents=int(len(store._meta)),
-        research_start_et=RESEARCH_START_ET, policies=list(policies), n_events=int(len(events)), n_jobs=len(jobs),
+        research_start_et=RESEARCH_START_ET, news_availability_rule=NEWS_TIME_RULE_DOC,
+        availability_rules={"edgar": "available_at = EDGAR acceptance_datetime (RECONSTRUCTED; conservative)",
+                            "documents": "available_at <= t_r", "news": "available_at < t_r (strict)",
+                            "labels": "resolved move available_at (N close) <= t_r"}, policies=list(policies), n_events=int(len(events)), n_jobs=len(jobs),
         jobs=jobs,
     )
     (out / f"context_manifest_{partition}.json").write_text(json.dumps(manifest, default=str, indent=1, sort_keys=True))

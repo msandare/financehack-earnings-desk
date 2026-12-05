@@ -71,3 +71,16 @@ def test_syndicated_story_one_evidence_family():
     s = build_store([(f"news-{i}", "NXPI", "news", f"2025-10-2{i}T12:00:00Z", head) for i in range(5)])
     r = ResearchTools(s, CUT).search_news("customer order", "NXPI")
     assert len(r.items) == 1 and r.items[0].doc_id == "news-0"  # earliest copy kept
+
+
+def test_d1_sales_disclosure():
+    from desk.research.extract import extract_d1
+    nov = ("SYNTHETIC FIXTURE. Costco Wholesale Corporation reports November sales results. Costco today reported net "
+           "sales of $26.5 billion for the retail month of November, the four weeks ended November 30, 2025. Net sales "
+           "for the first 12 weeks were $66.0 billion.")
+    s = build_store([("m1", "COST", "monthly_sales_release", "2025-12-03T21:15:00Z", nov)])
+    d1, claims = extract_d1(ResearchTools(s, pd.Timestamp("2025-12-11T14:30:00Z")), "COST",
+                            pd.Timestamp("2025-09-25T20:15:00Z"))
+    assert (d1.value, d1.status) == (1, "OBSERVED") and claims[0].verbatim_span.lower().startswith("net sales for the first 12")
+    d1, _ = extract_d1(ResearchTools(s, pd.Timestamp("2025-12-03T14:30:00Z")), "COST", pd.Timestamp("2025-09-25T20:15:00Z"))
+    assert (d1.value, d1.status) == (0, NO_MATCH)

@@ -344,8 +344,10 @@ def extract_t1(tools: ResearchTools, issuer: str, release_date: date | None,
 # ---------------------------------------------------------------------------------------------------
 # D1, D3 (displayed only), D2 and P1 placeholders
 # ---------------------------------------------------------------------------------------------------
-_SALES_DISCLOSURE_RX = re.compile(r"(twelve|sixteen|seventeen|thirteen|fourteen)[- ]week|net sales for the (quarter|\w+[- ]weeks?)"
-                                  r"|(quarter|weeks)[^.|]{0,40}net sales (of|were|increased)", re.I)
+# Full fiscal quarter disclosed: a quarter-length or quarter-end cumulative sales figure (COST: 12/16-week
+# quarters; cumulative 12/24/36/52/53 weeks ends on a quarter boundary).
+_SALES_DISCLOSURE_RX = re.compile(r"(net sales|sales) (for|of) the (twelve|sixteen|seventeen|thirteen|first (12|24|36|52|53))[- ]weeks?"
+                                  r"|(twelve|sixteen)[- ]week (period|quarter)[^.|]{0,60}net sales", re.I)
 _UPDATE_RX = re.compile(r"(preliminary|pre-announce|updates?|reaffirms?|raises|lowers|cuts|withdraws)\s+(its\s+)?"
                         r"(fiscal\s+\w+\s+)?(quarter\w*\s+)?(guidance|outlook|forecast|results)", re.I)
 
@@ -371,8 +373,10 @@ def extract_d1(tools: ResearchTools, issuer: str, prior_release_at: pd.Timestamp
         if m and "sales" in h.text.lower():
             claims.append(_short_claim(h.doc_id, issuer, h.content_hash, h.text, m.start(), m.end(),
                                        "SALES_DISCLOSURE", "1", h.available_at))
-    v = 1 if claims else 0
-    return FeatureResult("D1", v, "OBSERVED", "displayed only", [c.claim_id for c in claims]), claims
+    if claims:
+        return FeatureResult("D1", 1, "OBSERVED", "displayed only", [c.claim_id for c in claims]), claims
+    return FeatureResult("D1", 0, NO_MATCH, "displayed only; no quarter sales disclosure found in archive "
+                         "(COST monthly sales releases are mostly not filed on EDGAR)"), claims
 
 
 def extract_d3(tools: ResearchTools, issuer: str, prior_release_at: pd.Timestamp | None) -> tuple[FeatureResult, list[Claim]]:

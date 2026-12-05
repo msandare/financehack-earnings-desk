@@ -22,7 +22,32 @@ DOC_COLUMNS = [
     "doc_id", "issuer", "kind", "available_at", "availability_basis", "timestamp_precision",
     "source_url", "original_hash", "content_hash", "path", "filing_date", "accession", "items",
     "exhibit_type", "filename", "title", "n_chars", "family_id", "news_source", "normalizer_version",
+    "provider_time_raw",
 ]
+
+# Finnhub `datetime` is not UTC for every source (A6 finding, verified on TXN/WMT/AMD/DAL Oct-Nov 2026):
+# Benzinga stamps US/Eastern wall-clock as if it were UTC. Rule (shared with desk/forecast):
+#   Benzinga -> reinterpret the stamp as America/New_York local time (= +4 h EDT, +5 h EST)
+#   Yahoo    -> +0 (verified UTC)
+#   other    -> +5 h (unverified; conservative upper bound on the ET-as-UTC error)
+NEWS_TIME_RULE = {
+    "Benzinga": "ET_WALLCLOCK_AS_UTC",
+    "Yahoo": "UTC",
+}
+NEWS_UNVERIFIED_DELAY = pd.Timedelta(hours=5)
+NEWS_TIME_RULE_DOC = ("Finnhub datetime: Benzinga reinterpreted as America/New_York wall-clock (+4h EDT/+5h EST); "
+                      "Yahoo as UTC (+0); all other sources +5h conservative")
+
+
+def news_available_at(source: str | None, unix_ts: int) -> tuple[pd.Timestamp, str]:
+    raw = pd.Timestamp(int(unix_ts), unit="s")  # naive wall-clock as stamped
+    rule = NEWS_TIME_RULE.get(source or "")
+    if rule == "UTC":
+        return raw.tz_localize("UTC"), "PROVIDER_PUBLISH_TIME_UTC"
+    if rule == "ET_WALLCLOCK_AS_UTC":
+        return (raw.tz_localize("America/New_York", ambiguous=False, nonexistent="shift_forward").tz_convert("UTC"),
+                "PROVIDER_PUBLISH_TIME_ET_CORRECTED")
+    return raw.tz_localize("UTC") + NEWS_UNVERIFIED_DELAY, "PROVIDER_PUBLISH_TIME_UNVERIFIED_PLUS5H"
 
 _DOC_RE = re.compile(
     r"&lt;TYPE&gt;([^\n<]+)\n&lt;SEQUENCE&gt;(\d+)\n&lt;FILENAME&gt;([^\n<]+)(?:\n&lt;DESCRIPTION&gt;([^\n<]*))?"
@@ -34,7 +59,7 @@ _REGULAR_RESULTS_RE = re.compile(
 _ADVANCE_NOTICE_RE = re.compile(
     r"(will|to) (report|release|announce|host)[^.]{0,160}(results|conference call|earnings)", re.I
 )
-_MONTHLY_SALES_RE = re.compile(r"net sales[^.]{0,120}(weeks|month)[^.]{0,40}ended", re.I)
+_MONTHLY_SALES_RE = re.compile(r"net sales of \$[\d.,]+ (billion|million) for the (retail month|[\w-]+ weeks?)", re.I)
 
 
 @dataclass
@@ -125,7 +150,7 @@ def index_edgar(paths: ResearchPaths, issuers=UNIVERSE) -> list[IndexedDoc]:
                     content_hash=content_hash, path=str(f), filing_date=meta.get("filing_date"),
                     accession=acc, items=items, exhibit_type=ty, filename=f.name, title=_title(text),
                     n_chars=len(text), family_id=content_hash, news_source=None,
-                    normalizer_version=NORMALIZER_VERSION,
+                    normalizer_version=NORMALIZER_VERSION, provider_time_raw=None,
                 )
                 docs.append(IndexedDoc(row, text))
     return docs
@@ -156,10 +181,11 @@ def index_news(paths: ResearchPaths, issuers=UNIVERSE) -> list[IndexedDoc]:
             summary = normalize_text(art.get("summary") or "")
             text = (headline + " | " + summary).strip(" |")
             raw = json.dumps(art, sort_keys=True).encode()
+            avail, basis = news_available_at(art.get("source"), art["datetime"])
             row = dict(
                 doc_id=f"news-{issuer.lower()}-{nid}", issuer=issuer, kind="news",
-                available_at=pd.Timestamp(int(art["datetime"]), unit="s", tz="UTC"),
-                availability_basis="PROVIDER_PUBLISH_TIME", timestamp_precision="second",
+                available_at=avail, provider_time_raw=int(art["datetime"]),
+                availability_basis=basis, timestamp_precision="second",
                 source_url=art.get("url", ""), original_hash=sha256_bytes(raw), content_hash=sha256_text(text),
                 path=f"{f}#id={nid}", filing_date=None, accession=None, items=None, exhibit_type=None,
                 filename=f.name, title=headline[:200], n_chars=len(text), family_id=_headline_family(headline),
