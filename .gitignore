@@ -17,3 +17,10 @@ data/*
 !fixtures/**/*.parquet
 dist/
 build/
+
+# Workstream A: licensed/raw data never committed
+data_raw/
+*.dbn
+*.dbn.zst
+/lake/
+*.key

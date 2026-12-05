@@ -11,3 +11,7 @@ uv run python -m desk replay --fixtures all --mode fixture
 ```
 
 Historical simulation only; no real orders exist in any code path.
+
+## Workstream A (A1–A6)
+Data, calendar, research, models, policies and move forecasts. Data inventory and caveats: `docs/DATA.md`
+(data files are not committed; `data/MANIFEST.sha256` lists checksums relative to `DESK_DATA_ROOT`).
