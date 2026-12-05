@@ -41,8 +41,13 @@ def opportunities_path(partition: str = "train") -> Path:
 
 def load_training_rows(policy: str, decision_cutoff: datetime, *, labels: pd.DataFrame | None = None,
                        feats: pd.DataFrame | None = None, research: pd.DataFrame | None = None,
-                       events: pd.DataFrame | None = None, partitions=("train",)) -> tuple[list[TrainingRow], dict]:
-    """Rows of `policy` whose label_available_at is strictly before decision_cutoff, Train partition only."""
+                       events: pd.DataFrame | None = None, partitions=("train", "dev"),
+                       max_spread: Decimal | None = Decimal("0.08")) -> tuple[list[TrainingRow], dict]:
+    """Rows of `policy` whose label_available_at is strictly before decision_cutoff, Train partition only.
+
+    Labels with 0.08 < s0 <= 0.25 are recorded for measuring the spread filter (7.1) but are NOT used to fit
+    funded models (max_spread=None disables this exclusion for the filter-effect analysis).
+    """
     if labels is None:
         labels = pd.read_parquet(labels_path())
     if feats is None:
@@ -54,7 +59,7 @@ def load_training_rows(policy: str, decision_cutoff: datetime, *, labels: pd.Dat
         ep = lake_root() / "calendar" / "events.parquet"
         events = pd.read_parquet(ep) if ep.exists() else None
     audit = {"labels_in": 0, "refused_not_before_cutoff": 0, "refused_partition": 0, "missing_features": 0,
-             "missing_y": 0}
+             "missing_y": 0, "excluded_spread_above_funded": 0}
     lab = labels[labels["policy"] == policy]
     audit["labels_in"] = int(len(lab))
     if events is not None and "partition" in events.columns:
@@ -77,8 +82,12 @@ def load_training_rows(policy: str, decision_cutoff: datetime, *, labels: pd.Dat
             audit["missing_features"] += 1
             continue
         fr = f.loc[r.event_id]
+        if max_spread is not None and fr.get("s0") is not None and not pd.isna(fr.get("s0")) \
+                and Decimal(str(fr["s0"])) > max_spread:
+            audit["excluded_spread_above_funded"] += 1
+            continue
         t0 = _utc(fr["t0"])
-        g1 = g1_from_frame(research, r.event_id, t0) if research is not None else None
+        g1 = g1_from_frame(research, r.event_id, t0, policy) if research is not None else None
         label_id = getattr(r, "label_id", None) or sha256_hex([r.event_id, policy, str(y), str(r.label_available_at)])[:16]
         im0 = Decimal(fr["im0"]) if fr["im0"] is not None and not pd.isna(fr["im0"]) else None
         rho = Decimal(fr["ratio"]) if fr["ratio"] is not None and not pd.isna(fr["ratio"]) else None
@@ -165,7 +174,7 @@ def train(partition: str = "train", dry_run: bool = True, cfg: DeskConfig = Desk
     report = {"partition": partition, "label_cutoff_exclusive": cutoff.isoformat(), "dry_run": dry_run,
               "config": cfg.as_dict(), "policies": {}}
     for pol in POLICIES:
-        rows, audit = load_training_rows(pol, cutoff, **frames)
+        rows, audit = load_training_rows(pol, cutoff, max_spread=cfg.funded_max_spread, **frames)
         bundle = fit_all(rows, pol, cfg)
         entry = {"audit": audit, "support": support_summary(bundle)}
         if not dry_run:

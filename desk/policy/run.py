@@ -11,7 +11,7 @@ import pandas as pd
 from desk.models.features import g1_from_frame
 from desk.policy.arms import ArmDecision, ResearchInputs, decide
 from desk.policy.canonical import to_jsonable
-from desk.policy.config import DeskConfig, lake_root
+from desk.policy.config import DeskConfig, lake_root, partition_members
 from desk.policy.snapshot import POLICIES, build_opportunity, event_row, load_events, load_moves, opportunity_record
 
 
@@ -24,7 +24,7 @@ def build_opportunities(partition: str, lake, cfg: DeskConfig = DeskConfig(), ev
     """
     events = load_events() if events is None else events
     moves = load_moves() if moves is None else moves
-    ev = events[events["partition"] == partition] if partition != "all" else events
+    ev = events[events["partition"].isin(partition_members(partition))] if partition != "all" else events
     recs = []
     for e in ev.to_dict("records"):
         for pol in POLICIES:
@@ -42,32 +42,39 @@ def build_opportunities(partition: str, lake, cfg: DeskConfig = DeskConfig(), ev
     return df
 
 
-def research_inputs(event_id: str, t0: datetime, research: pd.DataFrame | None = None) -> ResearchInputs:
+def _as_tuple(v) -> tuple:
+    if v is None:
+        return ()
+    if isinstance(v, str):
+        return tuple(x.strip() for x in v.replace(";", ",").split(",") if x.strip())
+    if hasattr(v, "__iter__"):
+        return tuple(str(x) for x in v)
+    try:
+        if pd.isna(v):
+            return ()
+    except (TypeError, ValueError):
+        pass
+    return (str(v),)
+
+
+def research_inputs(event_id: str, t0: datetime, research: pd.DataFrame | None = None,
+                    policy: str | None = None) -> ResearchInputs:
+    """A3 research row for (event, policy): status, G1 (OBSERVED only), veto codes, evidence ids."""
     if research is None:
         rp = lake_root() / "research" / "features.parquet"
         if not rp.exists():
             return ResearchInputs(status="NOT_RUN")
         research = pd.read_parquet(rp)
     r = research[research["event_id"] == event_id]
+    if policy is not None and "policy" in r.columns:
+        r = r[r["policy"] == policy]
     if len(r) == 0:
         return ResearchInputs(status="NOT_RUN")
     row = r.iloc[-1].to_dict()
     status = str(row.get("research_status") or "COMPLETE")
-    g1 = g1_from_frame(research, event_id, t0)
-    vetoes = row.get("vetoes")
-    if isinstance(vetoes, str):
-        vetoes = tuple(v for v in vetoes.replace(";", ",").split(",") if v)
-    elif vetoes is None or (not isinstance(vetoes, (list, tuple)) and pd.isna(vetoes)):
-        vetoes = ()
-    else:
-        vetoes = tuple(vetoes)
-    ev_ids = row.get("evidence_ids")
-    if isinstance(ev_ids, str):
-        ev_ids = tuple(x for x in ev_ids.split(",") if x)
-    elif ev_ids is None or (not isinstance(ev_ids, (list, tuple)) and pd.isna(ev_ids)):
-        ev_ids = ()
-    else:
-        ev_ids = tuple(ev_ids)
+    g1 = g1_from_frame(r, event_id, t0, policy)
+    vetoes = _as_tuple(row.get("veto_codes", row.get("vetoes")))
+    ev_ids = _as_tuple(row.get("evidence_ids"))
     return ResearchInputs(status=status, g1=g1, vetoes=vetoes, evidence_ids=tuple(sorted(ev_ids)))
 
 
@@ -85,7 +92,7 @@ def model_bundle(policy: str, t0: datetime, partition: str | None, how: str = "a
         return b, ("frozen artifacts" if b else "no FROZEN_<policy>.json; run python -m desk.models train")
     if not labels_path().exists() or not opportunities_path("train").exists():
         return None, f"pit: missing {labels_path()} or {opportunities_path('train')}"
-    rows, audit = load_training_rows(policy, t0)
+    rows, audit = load_training_rows(policy, t0, max_spread=cfg.funded_max_spread)
     return fit_all(rows, policy, cfg), f"pit refit on {len(rows)} Train labels available before t0; audit={audit}"
 
 
@@ -122,6 +129,6 @@ def decide_event(event_id: str, policy: str, lake, *, run_id: str = "adhoc", mod
     ev = event_row(events, event_id)
     opp = build_opportunity(ev, policy, lake, moves, cfg, require_timing=True)
     bundle, note = model_bundle(policy, opp.window.t0, opp.partition, models, cfg)
-    res = research_inputs(event_id, opp.window.t0)
+    res = research_inputs(event_id, opp.window.t0, policy=policy)
     snap, arms, preds = decide(opp, bundle, run_id=run_id, mode=mode, research=res, cash_avail=cash, cfg=cfg)
     return decision_record(snap, arms, preds, opp, note)

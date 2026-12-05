@@ -17,7 +17,8 @@ def _print_report(rep: dict) -> None:
     for pol, e in rep["policies"].items():
         s, a = e["support"], e["audit"]
         print(f"\n[{pol}] labels_in={a['labels_in']} refused_not_before_cutoff={a['refused_not_before_cutoff']} "
-              f"refused_partition={a['refused_partition']} missing_features={a['missing_features']}")
+              f"refused_partition={a['refused_partition']} missing_features={a['missing_features']} "
+              f"excluded_spread>0.08={a['excluded_spread_above_funded']}")
         b = s["PRICE_ONLY"]
         print(f"  PRICE_ONLY   n={b['n_events']} g={b['g']} retained={b['retained']} supported={b['supported']} "
               f"y_trim={b['y_trim']} mean={b['y_mean']} median={b['y_median']}")

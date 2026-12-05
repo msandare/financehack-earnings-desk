@@ -15,7 +15,15 @@ LAKE_ROOT_DEFAULT = "/local/home/oliaalex/desk_lake"
 
 
 def lake_root() -> Path:
-    return Path(os.environ.get("LAKE_ROOT", LAKE_ROOT_DEFAULT))
+    return Path(os.environ.get("DESK_LAKE_ROOT") or os.environ.get("LAKE_ROOT") or LAKE_ROOT_DEFAULT)
+
+
+# Development cases are inside Train (3.5); the calendar labels them partition="dev".
+PARTITION_GROUPS = {"train": ("train", "dev")}
+
+
+def partition_members(partition: str) -> tuple[str, ...]:
+    return PARTITION_GROUPS.get(partition, (partition,))
 
 
 @dataclass(frozen=True)

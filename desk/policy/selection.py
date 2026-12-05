@@ -114,18 +114,33 @@ def select_contracts(lake, ticker: str, t0: datetime, n_date: date, cfg: DeskCon
         return Selection(R.NO_SPOT, t0, spot=spot)
     spot_mid = spot.mid
 
+    t0_date = t0.astimezone(ET).date()
     chain = lake.chain_at(ticker, t0)
-    if chain is None or len(chain) == 0:
+    chain = pd.DataFrame(columns=["instrument_id"]) if chain is None else chain
+    # Strike universe = listed definitions received <= t0 (the A2 chain only holds contracts with admissible
+    # quotes, so a nearest strike with a bad quote would otherwise vanish instead of being recorded as skipped).
+    try:
+        defs = lake.definitions(ticker, t0_date)
+    except Exception:
+        defs = None
+    if defs is not None and len(defs) and {"instrument_id", "strike", "right", "expiration", "multiplier"} <= set(defs.columns):
+        if "ts_recv_ns" in defs.columns:
+            defs = defs[defs["ts_recv_ns"] <= int(pd.Timestamp(t0).value)]
+        if "security_update_action" in defs.columns:
+            defs = defs[defs["security_update_action"] != "D"]
+        keep = ["instrument_id", "raw_symbol", "right", "strike", "expiration", "multiplier"]
+        q = chain[[c for c in ("instrument_id", "bid", "ask", "bid_sz", "ask_sz") if c in chain.columns]]
+        chain = defs[keep].drop_duplicates("instrument_id", keep="last").merge(q, on="instrument_id", how="left")
+    if len(chain) == 0:
         return Selection(R.NO_DEFINITION, t0, spot=spot)
     chain = chain.copy()
     chain["right"] = chain["right"].astype(str).str.upper().str[0]
     chain["_exp"] = chain["expiration"].map(_to_date)
     chain["_K"] = chain["strike"].map(D)
-    std = chain[chain["multiplier"].astype(int) == 100]
+    std = chain[pd.to_numeric(chain["multiplier"], errors="coerce") == 100]
     if len(std) == 0:
         return Selection(R.NONSTANDARD_DELIVERABLE, t0, spot=spot)
 
-    t0_date = t0.astimezone(ET).date()
     max_exp = t0_date + timedelta(days=cfg.max_days_to_expiry)
     exps = sorted({e for e in std["_exp"] if e > n_date and e <= max_exp})
     if not exps:

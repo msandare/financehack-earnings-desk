@@ -31,12 +31,28 @@ def _utc(x):
     return (t.tz_localize("UTC") if t.tzinfo is None else t.tz_convert("UTC")).to_pydatetime()
 
 
+def _ids_on(lake, ticker: str, symbols: tuple[str, str], day) -> tuple[int, int] | None:
+    """Provider instrument_ids are reassigned per session day: re-map the t0 legs by raw_symbol (padding kept)."""
+    out = []
+    for sym in symbols:
+        if hasattr(lake, "instrument_for_symbol"):
+            iid = lake.instrument_for_symbol(ticker, sym, day)
+        else:
+            d = lake.definitions(ticker, day)
+            hit = d[d["raw_symbol"] == sym] if len(d) else d
+            iid = int(hit["instrument_id"].iloc[-1]) if len(hit) else None
+        if iid is None:
+            return None
+        out.append(int(iid))
+    return out[0], out[1]
+
+
 def build_train_labels(lake, opportunities: pd.DataFrame, partition: str = "train", cfg: DeskConfig = DeskConfig(),
                        write: bool = True) -> pd.DataFrame:
     if partition != "train":
         raise ValueError("PROVISIONAL labels are TRAIN only; validation/test labels come from A9 after sealing")
     warnings.warn("PROVISIONAL labels (A4 stand-in for A9) are being generated", stacklevel=2)
-    opp = opportunities[(opportunities["partition"] == "train") & opportunities["call_id"].notna()]
+    opp = opportunities[opportunities["partition"].isin(("train", "dev")) & opportunities["call_id"].notna()]
     rows = []
     for o in opp.to_dict("records"):
         s0 = Decimal(str(o["s0"]))
@@ -54,9 +70,12 @@ def build_train_labels(lake, opportunities: pd.DataFrame, partition: str = "trai
                 a_fill = pq.ask
                 break
         b_exit, exit_frame = None, None
-        for k in range(1, MAX_EXIT_FRAMES + 1):
+        u_day = pd.Timestamp(u).tz_convert("America/New_York").date()
+        t0_day = pd.Timestamp(t0).tz_convert("America/New_York").date()
+        ids = (cid, pid) if u_day == t0_day else _ids_on(lake, o["ticker"], (o["call_symbol"], o["put_symbol"]), u_day)
+        for k in range(1, MAX_EXIT_FRAMES + 1 if ids else 1):
             fe = u + timedelta(minutes=k)
-            pq = lake.package_quote(o["ticker"], cid, pid, fe)
+            pq = lake.package_quote(o["ticker"], ids[0], ids[1], fe)
             if pq is not None and pq.bid is not None:
                 b_exit, exit_frame = pq.bid, fe
                 break

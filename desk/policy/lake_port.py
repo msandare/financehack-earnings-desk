@@ -41,8 +41,27 @@ class _ModuleAdapter:
     def spot_at(self, ticker, ts_utc):
         return self._m.spot_at(ticker, ts_utc)
 
+    def instrument_for_symbol(self, ticker, raw_symbol, day):
+        return self._m.instrument_for_symbol(ticker, raw_symbol, day)
+
+
+def _bridge_extra_src() -> None:
+    """Dev-only bridge before merge: DESK_EXTRA_SRC=<other worktree> makes its desk.lake/providers importable."""
+    import importlib
+    import os
+    from pathlib import Path
+    src = os.environ.get("DESK_EXTRA_SRC")
+    if not src:
+        return
+    for pkg in ("desk", "desk.providers", "desk.providers.events", "desk.providers.market"):
+        mod = importlib.import_module(pkg)
+        extra = str(Path(src, *pkg.split(".")))
+        if Path(extra).is_dir() and extra not in list(mod.__path__):
+            mod.__path__.append(extra)
+
 
 def get_lake():
+    _bridge_extra_src()
     try:
         import desk.lake as lk  # A2
     except ImportError as e:

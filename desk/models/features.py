@@ -50,6 +50,8 @@ def hist_move(moves: pd.DataFrame | None, ticker: str, t0: datetime, k: int = 8,
         return None, 0, ()
     avail = pd.to_datetime(m["available_at"], utc=True)
     m = m[(avail < _utc(t0)) & m["move_abs"].notna()]
+    if "status" in m.columns:
+        m = m[m["status"].fillna("OK") == "OK"]
     if "data_quality_flags" in m.columns:
         m = m[~m["data_quality_flags"].astype(str).str.contains("CORPORATE_ACTION", na=False)]
     m = m.sort_values("release_date", ascending=False).head(k)
@@ -67,24 +69,36 @@ def ratio(hist: Decimal | None, im0: Decimal | None) -> Decimal | None:
     return q12(hist / im0)
 
 
-def load_g1(path, event_id: str, cutoff: datetime | None = None) -> Decimal | None:
+def load_g1(path, event_id: str, cutoff: datetime | None = None, policy: str | None = None) -> Decimal | None:
     """G1 for one event from research/features.parquet; None if absent/UNKNOWN or not available by cutoff."""
     try:
         df = pd.read_parquet(path)
     except Exception:
         return None
-    return g1_from_frame(df, event_id, cutoff)
+    return g1_from_frame(df, event_id, cutoff, policy)
 
 
-def g1_from_frame(df: pd.DataFrame | None, event_id: str, cutoff: datetime | None = None) -> Decimal | None:
+def g1_from_frame(df: pd.DataFrame | None, event_id: str, cutoff: datetime | None = None,
+                  policy: str | None = None) -> Decimal | None:
+    """G1 for (event, policy) from A3's research/features.parquet.
+
+    Unknown / unobserved G1 (G1_status != OBSERVED, e.g. COST) -> None. Availability: the row's research cutoff
+    (cutoff_utc, 09:30 ET on the decision session) or available_at must be strictly before `cutoff`.
+    """
     if df is None or len(df) == 0:
         return None
     col = "G1" if "G1" in df.columns else ("g1" if "g1" in df.columns else None)
     if col is None:
         return None
     r = df[df["event_id"] == event_id]
-    if cutoff is not None and "available_at" in r.columns:
-        r = r[pd.to_datetime(r["available_at"], utc=True) < _utc(cutoff)]
+    if policy is not None and "policy" in r.columns:
+        r = r[r["policy"] == policy]
+    if "G1_status" in r.columns:
+        r = r[r["G1_status"].astype(str) == "OBSERVED"]
+    if cutoff is not None:
+        for c in ("available_at", "cutoff_utc"):
+            if c in r.columns:
+                r = r[pd.to_datetime(r[c], utc=True) < _utc(cutoff)]
     if len(r) == 0:
         return None
     return q12(_dec(r.iloc[-1][col]))
