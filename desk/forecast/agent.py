@@ -56,14 +56,15 @@ def agent_available() -> bool:
 
 
 def choose_provider(provider: str = "auto") -> str | None:
-    """'anthropic' | 'gemini' | None (no key). auto prefers Anthropic when its key is set."""
+    """'claude' (urllib, shared evidence bundle) | 'anthropic' (SDK tool loop) | 'gemini' | None (no key).
+    auto prefers claude when ANTHROPIC_API_KEY is set (the SDK cannot connect on the demo machine)."""
     from .gemini import gemini_available
-    if provider == "anthropic":
-        return "anthropic" if agent_available() else None
+    if provider in ("anthropic", "claude"):
+        return provider if agent_available() else None
     if provider == "gemini":
         return "gemini" if gemini_available() else None
     if agent_available():
-        return "anthropic"
+        return "claude"
     return "gemini" if gemini_available() else None
 
 

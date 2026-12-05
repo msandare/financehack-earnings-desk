@@ -34,7 +34,7 @@ def main(argv=None) -> int:
     r.add_argument("--cohort", default="shared", choices=["shared"])
     r.add_argument("--dry-run", action="store_true", help="no writes, no LLM calls; print plan and baseline")
     r.add_argument("--agent", default="auto", choices=["auto", "off"])
-    r.add_argument("--provider", default="auto", choices=["auto", "anthropic", "gemini"])
+    r.add_argument("--provider", default="auto", choices=["auto", "claude", "anthropic", "gemini"])
     r.add_argument("--moves-source", default="auto", choices=["auto", "lake", "earningswatcher"])
     r.add_argument("--max-usd", type=float, default=None)
     r.add_argument("--concurrency", type=int, default=None)
@@ -43,7 +43,7 @@ def main(argv=None) -> int:
     s = sub.add_parser("seal-prospective", help="seal AVGO / COST prospective forecasts")
     s.add_argument("--events", default="AVGO-2026Q4,COST-2027Q1")
     s.add_argument("--agent", default="auto", choices=["auto", "off"])
-    s.add_argument("--provider", default="auto", choices=["auto", "anthropic", "gemini"])
+    s.add_argument("--provider", default="auto", choices=["auto", "claude", "anthropic", "gemini"])
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("--force", action="store_true", help="re-issue (keeps the superseded file)")
     s.add_argument("--max-usd", type=float, default=None)
@@ -81,7 +81,9 @@ def main(argv=None) -> int:
     if a.cmd == "score":
         import pandas as pd
 
-        from .scoring import score_report
+        from desk.contracts.config import load_config
+
+        from .scoring import comparison_markdown, model_comparison, score_report
         fc = pd.read_parquet(a.forecasts or cfg.out_dir / "move_forecasts.parquet")
         if a.outcomes:
             oc = pd.read_parquet(a.outcomes)
@@ -89,11 +91,23 @@ def main(argv=None) -> int:
             oc = pd.read_parquet(cfg.lake_root / "calendar" / "resolved_moves.parquet")
             oc = oc[oc["status"] == "OK"] if "status" in oc.columns else oc
         oc = oc[oc["event_id"].isin(set(fc["event_id"]))][["event_id", "move_abs", "release_date"]]
-        rep = score_report(fc, oc)
-        rep["n_outcomes"] = int(len(oc))
-        out = cfg.out_dir / "forecast_scores.json"
-        out.write_text(json.dumps(rep, indent=1, default=str) + "\n")
-        print(json.dumps(rep, indent=1, default=str))
+        ev = load_config().evaluation
+        boot = {"resamples": ev.resamples, "seed": ev.seed, "interval": float(ev.interval)}
+        base = fc[fc["source"] == "HIST_BASELINE"]
+        agents = fc[fc["source"] == "AGENT"]
+        rep = {"n_outcomes": int(len(oc)), "bootstrap": boot, "by_model": {}}
+        for mid, g in agents.groupby("model_id"):   # 8.4 report per AGENT model (when-answered + deployable)
+            rep["by_model"][str(mid)] = score_report(pd.concat([base, g], ignore_index=True), oc, **boot)
+        if not len(agents):
+            rep["by_model"]["HIST_BASELINE"] = score_report(base, oc, **boot)
+        (cfg.out_dir / "forecast_scores.json").write_text(json.dumps(rep, indent=1, default=str) + "\n")
+        cmp_ = model_comparison(fc, oc, **boot)
+        cmp_.update({"n_outcomes": int(len(oc)), "bootstrap": boot,
+                     "forecasts_file": str(a.forecasts or cfg.out_dir / "move_forecasts.parquet")})
+        (cfg.out_dir / "model_comparison.json").write_text(json.dumps(cmp_, indent=1, default=str) + "\n")
+        md = comparison_markdown(cmp_)
+        (cfg.out_dir / "model_comparison.md").write_text(md)
+        print(md)
         return 0
     return 2
 
