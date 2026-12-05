@@ -128,8 +128,13 @@ def labels_build(args, cfg) -> int:
         except (ImportError, AttributeError, FileNotFoundError) as exc:
             return _err(f"historical label sources unavailable ({exc}); pass --fixture or wire A2 sources")
     n = store_labels(repo, labels)
-    released = release_labels(labels, partitions=("train",), path=_a(args, "released_path"))
-    print(f"labels: {n} stored; released Train labels -> {released}")
+    # Release from everything in the outcome store, not just this call's labels: building test labels must
+    # never overwrite the released Train file with an empty Train set.
+    from desk.evaluation.labels import load_labels
+    all_labels = load_labels(repo)
+    n_train = sum(1 for lab in all_labels if str(lab.partition) == "train")
+    released = release_labels(all_labels, partitions=("train",), path=_a(args, "released_path"))
+    print(f"labels: {n} stored this call; released {n_train} Train labels (all stored) -> {released}")
     return 0
 
 
