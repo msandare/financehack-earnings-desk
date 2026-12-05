@@ -54,6 +54,14 @@ def main(argv=None) -> int:
     d.add_argument("--cash", default=None)
     d.add_argument("--config", default=None)
     d.add_argument("--json", action="store_true")
+    da = sub.add_parser("decide-all", help="decision records for every event x policy of a partition (JSONL)")
+    da.add_argument("--partition", required=True)
+    da.add_argument("--models", default="auto", choices=["auto", "pit", "frozen", "none"])
+    da.add_argument("--run-id", default="adhoc")
+    da.add_argument("--mode", default="HISTORICAL")
+    da.add_argument("--config", default=None)
+    da.add_argument("--out", default=None)
+    da.add_argument("--allow-sealed", action="store_true", help="required for partition=test (G4 sealed run only)")
     f = sub.add_parser("features")
     f.add_argument("--partition", default="train")
     f.add_argument("--config", default=None)
@@ -70,6 +78,30 @@ def main(argv=None) -> int:
             print(json.dumps(rec, indent=2, sort_keys=True))
         else:
             _print_human(rec)
+        return 0
+    if a.cmd == "decide-all":
+        if a.partition == "test" and not a.allow_sealed:
+            print("partition=test is sealed (G4); pass --allow-sealed only inside the sealed run", file=sys.stderr)
+            return 2
+        from collections import Counter
+        from desk.policy.config import lake_root, partition_members
+        from desk.policy.run import decide_event
+        from desk.policy.snapshot import load_events, load_moves
+        events, moves = load_events(), load_moves()
+        ev = events[events["partition"].isin(partition_members(a.partition))]
+        out = a.out or str(lake_root() / "policy" / f"decisions_{a.partition}_{a.run_id}.jsonl")
+        tally = Counter()
+        with open(out, "w") as fh:
+            for eid in ev.sort_values("S")["event_id"]:
+                for pol in ("RUNUP", "THROUGH"):
+                    rec = decide_event(eid, pol, lake, run_id=a.run_id, mode=a.mode, models=a.models, cfg=cfg,
+                                       events=events, moves=moves)
+                    fh.write(json.dumps(rec, sort_keys=True) + "\n")
+                    for arm in rec["arms"]:
+                        tally[(pol, arm["arm"], arm["reason"] or "PROPOSED")] += 1
+        for k in sorted(tally):
+            print(f"{k[0]:<8} {k[1]:<11} {k[2]:<22} {tally[k]}")
+        print(f"wrote {out}")
         return 0
     if a.cmd == "features":
         from desk.policy.run import build_opportunities

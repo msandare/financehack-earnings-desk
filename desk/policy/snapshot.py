@@ -102,7 +102,9 @@ def build_opportunity(ev: dict, policy: str, lake, moves: pd.DataFrame | None, c
 def make_snapshot(opp: Opportunity, *, run_id: str, mode: str, research_status: str,
                   evidence_ids: tuple[str, ...], forecasts: dict, model_ids: dict) -> DecisionSnapshot:
     sel = opp.selection
-    tc = opp.timing_class if opp.timing_class in ("CONFIRMED", "INFERRED") else "CONFIRMED"
+    if opp.timing_class not in ("CONFIRMED", "INFERRED"):
+        raise ValueError(f"{opp.event_id}: no snapshot without CONFIRMED/INFERRED timing (got {opp.timing_class})")
+    tc = opp.timing_class
     fields = dict(run_id=run_id, mode=mode, event_id=opp.event_id, policy=opp.policy, t0=opp.window.t0,
                   legs=sel.legs, spot_mid=sel.spot.mid, a0=sel.a0, b0=sel.b0, p0=sel.p0, im0=opp.im0,
                   hist_move=opp.hist_move, ratio=opp.ratio, timing_class=tc, research_status=research_status,

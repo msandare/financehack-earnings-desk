@@ -119,8 +119,7 @@ def decide(opp: Opportunity, bundle: dict[str, dict] | None, *, run_id: str, mod
             return ArmDecision(arm, acct, value, L, 0, Decimal(0), sz.reason, flags, model_id, None, detail or {})
         ti = TradeIntent(intent_id=intent_id(run_id, acct, opp.event_id, pol, legs), account_id=acct,
                          snapshot_id=snap.snapshot_id, side="BUY", quantity=sz.quantity, limit=L,
-                         expires_at=opp.window.entry_deadline,
-                         expires_at_note="frames ending in (t0, expires_at], deadline inclusive; no entry after 15:50 ET")
+                         expires_at=opp.window.entry_deadline)   # inclusive: frames ending in (t0, expires_at]
         return ArmDecision(arm, acct, value, L, sz.quantity, sz.reservation, None, flags, model_id, ti, detail or {})
 
     for arm in ARMS:
