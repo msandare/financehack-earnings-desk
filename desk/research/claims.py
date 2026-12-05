@@ -8,11 +8,9 @@ from __future__ import annotations
 
 import hashlib
 import re
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, fields, replace
 from decimal import Decimal, InvalidOperation
-from typing import Literal
-
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Any, Literal, get_args
 
 from .normalize import sha256_text
 
@@ -29,17 +27,78 @@ METRIC_UNIT: dict[str, str] = {
 NUMERIC_METRICS = {"REVENUE_GUIDANCE", "REVENUE_GROWTH_GUIDANCE", "COMP_SALES_GUIDANCE", "EPS_GUIDANCE"}
 
 
-class Claim(BaseModel):
-    model_config = ConfigDict(frozen=True)
+CLAIM_STATUSES = frozenset(get_args(ClaimStatus))
+METRICS = frozenset(get_args(Metric))
+UNITS = frozenset(get_args(Unit))
 
-    claim_id: str = ""
+
+def _req_str(name: str, v: Any) -> str:
+    if not isinstance(v, str):
+        raise ValueError(f"Claim.{name}: expected str, got {type(v).__name__}")
+    return v
+
+
+def _opt_str(name: str, v: Any) -> str | None:
+    return None if v is None else _req_str(name, v)
+
+
+def _as_int(name: str, v: Any, *, optional: bool = False, ge: int | None = None) -> int | None:
+    if v is None:
+        if optional:
+            return None
+        raise ValueError(f"Claim.{name}: required")
+    if isinstance(v, bool):
+        raise ValueError(f"Claim.{name}: bool is not an int")
+    if isinstance(v, int):
+        out = int(v)
+    else:
+        try:  # numpy ints / integral floats (parquet round-trips) are accepted, like lax pydantic
+            f = float(v)
+        except (TypeError, ValueError) as e:
+            raise ValueError(f"Claim.{name}: expected int, got {v!r}") from e
+        if not f.is_integer():
+            raise ValueError(f"Claim.{name}: expected int, got {v!r}")
+        out = int(f)
+    if ge is not None and out < ge:
+        raise ValueError(f"Claim.{name}: must be >= {ge}, got {out}")
+    return out
+
+
+def _as_dec(name: str, v: Any) -> Decimal | None:
+    if v is None:
+        return None
+    if isinstance(v, bool):
+        raise ValueError(f"Claim.{name}: bool is not a number")
+    try:
+        d = v if isinstance(v, Decimal) else Decimal(str(v).strip())
+    except (InvalidOperation, ValueError) as e:
+        raise ValueError(f"Claim.{name}: not a decimal: {v!r}") from e
+    if not d.is_finite():
+        raise ValueError(f"Claim.{name}: not finite: {v!r}")
+    return d
+
+
+def _member(name: str, v: Any, allowed: frozenset) -> str:
+    if v not in allowed:
+        raise ValueError(f"Claim.{name}: {v!r} not in {sorted(allowed)}")
+    return v
+
+
+@dataclass(frozen=True)
+class Claim:
+    """A cited claim (spec 9.2). Frozen dataclass; every field is validated in ``__post_init__``.
+
+    Invalid input raises ValueError. ``model_copy`` / ``model_dump`` keep the call sites written against
+    the earlier pydantic model working (copies are re-validated)."""
     source_version_id: str
     content_hash: str
-    span_start: int = Field(ge=0)
-    span_end: int = Field(ge=0)
+    span_start: int
+    span_end: int
     verbatim_span: str
     issuer: str
     metric: Metric
+    available_at: str
+    claim_id: str = ""
     period_label: str | None = None        # canonical "Q4 2025" / "Q3 FY2026"
     fiscal_quarter: int | None = None
     fiscal_year: int | None = None
@@ -50,13 +109,41 @@ class Claim(BaseModel):
     value: str | None = None               # non-numeric claims (e.g. "AMC", "16:30")
     unit: Unit = "NONE"
     status: ClaimStatus = "OBSERVED"
-    available_at: str
     extractor: str = "deterministic-v1"
+
+    def __post_init__(self) -> None:
+        def put(k: str, v: Any) -> None:
+            object.__setattr__(self, k, v)
+        for k in ("claim_id", "source_version_id", "content_hash", "verbatim_span", "issuer", "available_at",
+                  "extractor"):
+            put(k, _req_str(k, getattr(self, k)))
+        for k in ("period_label", "period_start", "period_end", "value"):
+            put(k, _opt_str(k, getattr(self, k)))
+        put("span_start", _as_int("span_start", self.span_start, ge=0))
+        put("span_end", _as_int("span_end", self.span_end, ge=0))
+        put("fiscal_quarter", _as_int("fiscal_quarter", self.fiscal_quarter, optional=True))
+        put("fiscal_year", _as_int("fiscal_year", self.fiscal_year, optional=True))
+        put("low", _as_dec("low", self.low))
+        put("high", _as_dec("high", self.high))
+        _member("metric", self.metric, METRICS)
+        _member("unit", self.unit, UNITS)
+        _member("status", self.status, CLAIM_STATUSES)
+
+    # ---------------------------------------------------------------- compatibility helpers
+    def model_copy(self, update: dict | None = None) -> "Claim":
+        return replace(self, **(update or {}))
+
+    def model_dump(self) -> dict:
+        return asdict(self)
 
     def with_id(self) -> "Claim":
         key = "|".join([self.source_version_id, self.content_hash, str(self.span_start), str(self.span_end),
                         self.metric, str(self.period_label), str(self.low), str(self.high), str(self.value)])
-        return self.model_copy(update={"claim_id": "clm-" + hashlib.sha256(key.encode()).hexdigest()[:12]})
+        return replace(self, claim_id="clm-" + hashlib.sha256(key.encode()).hexdigest()[:12])
+
+
+CLAIM_FIELDS: tuple[str, ...] = tuple(f.name for f in fields(Claim))
+Claim.model_fields = {n: None for n in CLAIM_FIELDS}  # type: ignore[attr-defined]  # pydantic-style lookup
 
 
 # ---------------------------------------------------------------------------------------------------

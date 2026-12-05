@@ -125,3 +125,47 @@ def test_g1_extraction_cited_and_validated(issuer, text, expected, metric, perio
     doc = t.get_document(f"src-{issuer}")
     assert doc.text[best.span_start:best.span_end] == best.verbatim_span
     assert validate_claim(best, doc.text, doc.content_hash).ok
+
+
+# ---------------------------------------------------------------- dataclass validators (no pydantic)
+def test_claim_validators_reject_bad_input(text):
+    with pytest.raises(ValueError):
+        _claim(text, span_start=-1)
+    with pytest.raises(ValueError):
+        _claim(text, metric="NOT_A_METRIC")
+    with pytest.raises(ValueError):
+        _claim(text, unit="EUR")
+    with pytest.raises(ValueError):
+        _claim(text, status="MAYBE")
+    with pytest.raises(ValueError):
+        _claim(text, low="abc")
+    with pytest.raises(ValueError):
+        _claim(text, fiscal_quarter=4.5)
+    with pytest.raises(TypeError):
+        Claim(source_version_id="src")  # required fields missing
+    with pytest.raises(ValueError):
+        _claim(text).model_copy(update={"span_end": -3})  # copies are re-validated
+
+
+def test_claim_coercion_and_frozen(text):
+    c = _claim(text, low="4.22e9", high=4580000000, fiscal_quarter=4.0)
+    assert c.low == Decimal("4.22e9") and c.high == Decimal("4580000000") and c.fiscal_quarter == 4
+    assert validate_claim(c, text, sha256_text(text), 4, 2025).ok
+    with pytest.raises(AttributeError):
+        c.status = "REJECTED"  # type: ignore[misc]
+    d = c.model_dump()
+    assert d["low"] == Decimal("4.22e9") and set(d) == set(Claim.model_fields)
+    assert c.with_id().claim_id.startswith("clm-") and c.with_id() == c.with_id()
+
+
+def test_no_pydantic_or_scipy_imports():
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parents[2] / "desk" / "research"
+    for p in root.glob("*.py"):
+        src = p.read_text()
+        for line in src.splitlines():
+            st = line.strip()
+            assert not st.startswith(("import pydantic", "from pydantic", "import scipy", "from scipy")), p.name
+            # anthropic only lazily (indented, inside functions)
+            if line.startswith(("import anthropic", "from anthropic")):
+                raise AssertionError(f"top-level anthropic import in {p.name}")
