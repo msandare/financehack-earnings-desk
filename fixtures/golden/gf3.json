@@ -1,0 +1,210 @@
+{
+ "actual_releases": [],
+ "config_overrides": {},
+ "daily_closes": [],
+ "events": [],
+ "expected": {
+  "accounts": {
+   "THROUGH:CHALLENGER": {
+    "cash_path_cents": [
+     5000000,
+     4636580,
+     4896300,
+     5025160
+    ],
+    "entry_cost_cents": 363420,
+    "exit_proceeds_cents": [
+     259720,
+     128860
+    ],
+    "fees_cents": 840,
+    "final_cash_cents": 5025160,
+    "final_reserved_cents": 0,
+    "nav_complete": true,
+    "realized_pnl_cents": 25160,
+    "rows": {
+     "GFD-E1": "FILLED_CLOSED"
+    },
+    "trading_pnl_cents": 25160
+   }
+  }
+ },
+ "fixture_id": "GF-3",
+ "leg_quotes": [
+  {
+   "ask": "6.1",
+   "ask_size": 50,
+   "bid": "5.9",
+   "bid_size": 50,
+   "frame_end": "2025-05-05T19:45:00.000000Z",
+   "instrument_id": 103,
+   "record_ts": "2025-05-05T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6",
+   "ask_size": 50,
+   "bid": "5.8",
+   "bid_size": 50,
+   "frame_end": "2025-05-05T19:45:00.000000Z",
+   "instrument_id": 203,
+   "record_ts": "2025-05-05T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.1",
+   "ask_size": 50,
+   "bid": "5.9",
+   "bid_size": 50,
+   "frame_end": "2025-05-05T19:46:00.000000Z",
+   "instrument_id": 103,
+   "record_ts": "2025-05-05T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6",
+   "ask_size": 50,
+   "bid": "5.8",
+   "bid_size": 50,
+   "frame_end": "2025-05-05T19:46:00.000000Z",
+   "instrument_id": 203,
+   "record_ts": "2025-05-05T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "7.2",
+   "ask_size": 50,
+   "bid": "7",
+   "bid_size": 2,
+   "frame_end": "2025-05-06T14:01:00.000000Z",
+   "instrument_id": 103,
+   "record_ts": "2025-05-06T14:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.2",
+   "ask_size": 50,
+   "bid": "6",
+   "bid_size": 2,
+   "frame_end": "2025-05-06T14:01:00.000000Z",
+   "instrument_id": 203,
+   "record_ts": "2025-05-06T14:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "7.1",
+   "ask_size": 50,
+   "bid": "6.9",
+   "bid_size": 50,
+   "frame_end": "2025-05-06T14:02:00.000000Z",
+   "instrument_id": 103,
+   "record_ts": "2025-05-06T14:02:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.2",
+   "ask_size": 50,
+   "bid": "6",
+   "bid_size": 50,
+   "frame_end": "2025-05-06T14:02:00.000000Z",
+   "instrument_id": 203,
+   "record_ts": "2025-05-06T14:02:00.000000Z",
+   "status": "OK"
+  }
+ ],
+ "mode": "FIXTURE",
+ "move_forecasts": [],
+ "plans": [
+  {
+   "a0": "12.1",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:CHALLENGER",
+     "action": "BUY",
+     "arm": "CHALLENGER",
+     "flags": [],
+     "limit": "12.1",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 3,
+     "v": null
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "GFD-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "GFD",
+   "legs": [
+    {
+     "expiration": "2025-05-09",
+     "instrument_id": 103,
+     "multiplier": 100,
+     "raw_symbol": "GFD   250509C00050000",
+     "right": "C",
+     "strike": "50"
+    },
+    {
+     "expiration": "2025-05-09",
+     "instrument_id": 203,
+     "multiplier": 100,
+     "raw_symbol": "GFD   250509P00050000",
+     "right": "P",
+     "strike": "50"
+    }
+   ],
+   "p0": "11.9",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "0",
+   "run_id": "fixture-gf3",
+   "s0": "0.03361344537815126050420168067",
+   "schedule_refresh_at": "2025-05-05T19:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "12.1",
+    "b0": "11.7",
+    "event_id": "GFD-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.238",
+    "legs": [
+     {
+      "expiration": "2025-05-09",
+      "instrument_id": 103,
+      "multiplier": 100,
+      "raw_symbol": "GFD   250509C00050000",
+      "right": "C",
+      "strike": "50"
+     },
+     {
+      "expiration": "2025-05-09",
+      "instrument_id": 203,
+      "multiplier": 100,
+      "raw_symbol": "GFD   250509P00050000",
+      "right": "P",
+      "strike": "50"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "11.9",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "fixture-gf3",
+    "snapshot_id": "8a2f1f1cdac5f8b783abcdbb4b21c0b8285dc20efbab07fee81bfeb9c8574216",
+    "spot_mid": "50",
+    "t0": "2025-05-05T19:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-05-05T19:45:00.000000Z",
+   "u": "2025-05-06T14:00:00.000000Z"
+  }
+ ],
+ "run_id": "fixture-gf3",
+ "synthetic": true
+}

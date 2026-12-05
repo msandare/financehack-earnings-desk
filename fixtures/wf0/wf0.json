@@ -1,0 +1,861 @@
+{
+ "actual_releases": [
+  {
+   "actual_class": "AMC",
+   "actual_n": "2025-10-28",
+   "actual_r": "2025-10-27T20:10:00.000000Z",
+   "event_id": "WFZ-2025Q3"
+  }
+ ],
+ "config_overrides": {},
+ "daily_closes": [
+  {
+   "close": "102.50",
+   "issuer": "WFZ",
+   "session": "2025-10-27"
+  },
+  {
+   "close": "108.65",
+   "issuer": "WFZ",
+   "session": "2025-10-28"
+  }
+ ],
+ "events": [
+  {
+   "event_id": "WFZ-2025Q3",
+   "fiscal_period": "Q3 2025",
+   "issuer": "WFZ",
+   "notice_available_at": "2025-10-06T12:00:00.000000Z",
+   "notice_id": "src-wfz-notice-2025q3",
+   "partition": "fixture",
+   "planned_class": "AMC",
+   "planned_n": "2025-10-28",
+   "planned_s": "2025-10-27",
+   "release_date": "2025-10-27",
+   "runup_s_minus_3": "2025-10-22",
+   "session_flags": [
+    "SYNTHETIC"
+   ],
+   "timing_class": "CONFIRMED",
+   "unsupported_policies": []
+  }
+ ],
+ "expected": {
+  "accounts": {
+   "THROUGH:ALWAYS_BUY": {
+    "economic_roi_pct": "0.5176",
+    "final_cash_cents": 5025880,
+    "final_reserved_cents": 0,
+    "flags": [],
+    "journal": [
+     {
+      "cash_after": 5000000,
+      "cash_delta_cents": 5000000,
+      "fee_cents": 0,
+      "kind": "OPEN_ACCOUNT",
+      "price": null,
+      "quantity": 0,
+      "reserved_after": 0,
+      "reserved_delta_cents": 0,
+      "ts": "2025-10-27T00:00:00.000000Z"
+     },
+     {
+      "cash_after": 5000000,
+      "cash_delta_cents": 0,
+      "fee_cents": 0,
+      "kind": "RESERVE",
+      "price": null,
+      "quantity": 4,
+      "reserved_after": 340960,
+      "reserved_delta_cents": 340960,
+      "ts": "2025-10-27T19:45:00.000000Z"
+     },
+     {
+      "cash_after": 4663440,
+      "cash_delta_cents": -336560,
+      "fee_cents": 560,
+      "kind": "ENTRY_FILL",
+      "price": "8.40",
+      "quantity": 4,
+      "reserved_after": 4400,
+      "reserved_delta_cents": -336560,
+      "ts": "2025-10-27T19:46:00.000000Z"
+     },
+     {
+      "cash_after": 4663440,
+      "cash_delta_cents": 0,
+      "fee_cents": 0,
+      "kind": "RELEASE",
+      "price": null,
+      "quantity": 0,
+      "reserved_after": 0,
+      "reserved_delta_cents": -4400,
+      "ts": "2025-10-27T19:46:00.000000Z"
+     },
+     {
+      "cash_after": 4663440,
+      "cash_delta_cents": 0,
+      "fee_cents": 0,
+      "kind": "EXIT_RESERVE",
+      "price": null,
+      "quantity": 4,
+      "reserved_after": 0,
+      "reserved_delta_cents": 0,
+      "ts": "2025-10-28T14:00:00.000000Z"
+     },
+     {
+      "cash_after": 4936020,
+      "cash_delta_cents": 272580,
+      "fee_cents": 420,
+      "kind": "EXIT_FILL",
+      "price": "9.10",
+      "quantity": 3,
+      "reserved_after": 0,
+      "reserved_delta_cents": 0,
+      "ts": "2025-10-28T14:01:00.000000Z"
+     },
+     {
+      "cash_after": 5025880,
+      "cash_delta_cents": 89860,
+      "fee_cents": 140,
+      "kind": "EXIT_FILL",
+      "price": "9.00",
+      "quantity": 1,
+      "reserved_after": 0,
+      "reserved_delta_cents": 0,
+      "ts": "2025-10-28T14:02:00.000000Z"
+     }
+    ],
+    "nav_complete": true,
+    "primary_reason": "FILLED_CLOSED",
+    "realized_pnl_cents": 25880,
+    "trading_roi_pct": "0.5176"
+   },
+   "THROUGH:CASH": {
+    "economic_roi_pct": "0",
+    "final_cash_cents": 5000000,
+    "final_reserved_cents": 0,
+    "flags": [],
+    "journal": [
+     {
+      "cash_after": 5000000,
+      "cash_delta_cents": 5000000,
+      "fee_cents": 0,
+      "kind": "OPEN_ACCOUNT",
+      "price": null,
+      "quantity": 0,
+      "reserved_after": 0,
+      "reserved_delta_cents": 0,
+      "ts": "2025-10-27T00:00:00.000000Z"
+     }
+    ],
+    "nav_complete": true,
+    "primary_reason": "CASH_ACCOUNT",
+    "realized_pnl_cents": 0,
+    "trading_roi_pct": "0"
+   },
+   "THROUGH:CHALLENGER": {
+    "economic_roi_pct": "0.5976",
+    "final_cash_cents": 5029880,
+    "final_reserved_cents": 0,
+    "flags": [
+     "ASK_ABOVE_LIMIT_AT_T0"
+    ],
+    "journal": [
+     {
+      "cash_after": 5000000,
+      "cash_delta_cents": 5000000,
+      "fee_cents": 0,
+      "kind": "OPEN_ACCOUNT",
+      "price": null,
+      "quantity": 0,
+      "reserved_after": 0,
+      "reserved_delta_cents": 0,
+      "ts": "2025-10-27T00:00:00.000000Z"
+     },
+     {
+      "cash_after": 5000000,
+      "cash_delta_cents": 0,
+      "fee_cents": 0,
+      "kind": "RESERVE",
+      "price": null,
+      "quantity": 4,
+      "reserved_after": 333360,
+      "reserved_delta_cents": 333360,
+      "ts": "2025-10-27T19:45:00.000000Z"
+     },
+     {
+      "cash_after": 4667440,
+      "cash_delta_cents": -332560,
+      "fee_cents": 560,
+      "kind": "ENTRY_FILL",
+      "price": "8.30",
+      "quantity": 4,
+      "reserved_after": 800,
+      "reserved_delta_cents": -332560,
+      "ts": "2025-10-27T19:47:00.000000Z"
+     },
+     {
+      "cash_after": 4667440,
+      "cash_delta_cents": 0,
+      "fee_cents": 0,
+      "kind": "RELEASE",
+      "price": null,
+      "quantity": 0,
+      "reserved_after": 0,
+      "reserved_delta_cents": -800,
+      "ts": "2025-10-27T19:47:00.000000Z"
+     },
+     {
+      "cash_after": 4667440,
+      "cash_delta_cents": 0,
+      "fee_cents": 0,
+      "kind": "EXIT_RESERVE",
+      "price": null,
+      "quantity": 4,
+      "reserved_after": 0,
+      "reserved_delta_cents": 0,
+      "ts": "2025-10-28T14:00:00.000000Z"
+     },
+     {
+      "cash_after": 4940020,
+      "cash_delta_cents": 272580,
+      "fee_cents": 420,
+      "kind": "EXIT_FILL",
+      "price": "9.10",
+      "quantity": 3,
+      "reserved_after": 0,
+      "reserved_delta_cents": 0,
+      "ts": "2025-10-28T14:01:00.000000Z"
+     },
+     {
+      "cash_after": 5029880,
+      "cash_delta_cents": 89860,
+      "fee_cents": 140,
+      "kind": "EXIT_FILL",
+      "price": "9.00",
+      "quantity": 1,
+      "reserved_after": 0,
+      "reserved_delta_cents": 0,
+      "ts": "2025-10-28T14:02:00.000000Z"
+     }
+    ],
+    "nav_complete": true,
+    "primary_reason": "FILLED_CLOSED",
+    "realized_pnl_cents": 29880,
+    "trading_roi_pct": "0.5976"
+   },
+   "THROUGH:PRICE_ONLY": {
+    "economic_roi_pct": "0",
+    "final_cash_cents": 5000000,
+    "final_reserved_cents": 0,
+    "flags": [
+     "ASK_ABOVE_LIMIT_AT_T0"
+    ],
+    "journal": [
+     {
+      "cash_after": 5000000,
+      "cash_delta_cents": 5000000,
+      "fee_cents": 0,
+      "kind": "OPEN_ACCOUNT",
+      "price": null,
+      "quantity": 0,
+      "reserved_after": 0,
+      "reserved_delta_cents": 0,
+      "ts": "2025-10-27T00:00:00.000000Z"
+     },
+     {
+      "cash_after": 5000000,
+      "cash_delta_cents": 0,
+      "fee_cents": 0,
+      "kind": "RESERVE",
+      "price": null,
+      "quantity": 4,
+      "reserved_after": 329360,
+      "reserved_delta_cents": 329360,
+      "ts": "2025-10-27T19:45:00.000000Z"
+     },
+     {
+      "cash_after": 5000000,
+      "cash_delta_cents": 0,
+      "fee_cents": 0,
+      "kind": "RELEASE",
+      "price": null,
+      "quantity": 0,
+      "reserved_after": 0,
+      "reserved_delta_cents": -329360,
+      "ts": "2025-10-27T19:47:00.000000Z"
+     }
+    ],
+    "nav_complete": true,
+    "primary_reason": "LIMIT_EXPIRED",
+    "realized_pnl_cents": 0,
+    "trading_roi_pct": "0"
+   },
+   "THROUGH:RESEARCH": {
+    "economic_roi_pct": "0.5968",
+    "final_cash_cents": 5029880,
+    "final_reserved_cents": 0,
+    "flags": [
+     "ASK_ABOVE_LIMIT_AT_T0",
+     "NO_FEATURE_SUPPORT"
+    ],
+    "journal": [
+     {
+      "cash_after": 5000000,
+      "cash_delta_cents": 5000000,
+      "fee_cents": 0,
+      "kind": "OPEN_ACCOUNT",
+      "price": null,
+      "quantity": 0,
+      "reserved_after": 0,
+      "reserved_delta_cents": 0,
+      "ts": "2025-10-27T00:00:00.000000Z"
+     },
+     {
+      "cash_after": 5000000,
+      "cash_delta_cents": 0,
+      "fee_cents": 0,
+      "kind": "RESERVE",
+      "price": null,
+      "quantity": 4,
+      "reserved_after": 333360,
+      "reserved_delta_cents": 333360,
+      "ts": "2025-10-27T19:45:00.000000Z"
+     },
+     {
+      "cash_after": 4667440,
+      "cash_delta_cents": -332560,
+      "fee_cents": 560,
+      "kind": "ENTRY_FILL",
+      "price": "8.30",
+      "quantity": 4,
+      "reserved_after": 800,
+      "reserved_delta_cents": -332560,
+      "ts": "2025-10-27T19:47:00.000000Z"
+     },
+     {
+      "cash_after": 4667440,
+      "cash_delta_cents": 0,
+      "fee_cents": 0,
+      "kind": "RELEASE",
+      "price": null,
+      "quantity": 0,
+      "reserved_after": 0,
+      "reserved_delta_cents": -800,
+      "ts": "2025-10-27T19:47:00.000000Z"
+     },
+     {
+      "cash_after": 4667440,
+      "cash_delta_cents": 0,
+      "fee_cents": 0,
+      "kind": "EXIT_RESERVE",
+      "price": null,
+      "quantity": 4,
+      "reserved_after": 0,
+      "reserved_delta_cents": 0,
+      "ts": "2025-10-28T14:00:00.000000Z"
+     },
+     {
+      "cash_after": 4940020,
+      "cash_delta_cents": 272580,
+      "fee_cents": 420,
+      "kind": "EXIT_FILL",
+      "price": "9.10",
+      "quantity": 3,
+      "reserved_after": 0,
+      "reserved_delta_cents": 0,
+      "ts": "2025-10-28T14:01:00.000000Z"
+     },
+     {
+      "cash_after": 5029880,
+      "cash_delta_cents": 89860,
+      "fee_cents": 140,
+      "kind": "EXIT_FILL",
+      "price": "9.00",
+      "quantity": 1,
+      "reserved_after": 0,
+      "reserved_delta_cents": 0,
+      "ts": "2025-10-28T14:02:00.000000Z"
+     }
+    ],
+    "nav_complete": true,
+    "primary_reason": "FILLED_CLOSED",
+    "realized_pnl_cents": 29880,
+    "trading_roi_pct": "0.5976"
+   }
+  },
+  "benchmark_strike": "100",
+  "execution_strike": "105",
+  "exit_fills": {
+   "frames": [
+    "2025-10-28T14:01:00.000000Z",
+    "2025-10-28T14:02:00.000000Z"
+   ],
+   "prices": [
+    "9.10",
+    "9.00"
+   ],
+   "quantities": [
+    3,
+    1
+   ]
+  },
+  "funnel_through": {
+   "affordable": 1,
+   "definitions_standard": 1,
+   "expected_releases": 1,
+   "matched_t0_frame": 1,
+   "model_supported": 1,
+   "schedule_recovered": 1,
+   "session_supported": 1,
+   "spread_ok": 1,
+   "timing_confirmed_or_inferred": 1
+  },
+  "im_f": "0.06298828125",
+  "incremental_roi_pp": {
+   "CHALLENGER_minus_PRICE_ONLY": "0.5976",
+   "RESEARCH_minus_CHALLENGER": "-0.0008"
+  },
+  "labels": [
+   {
+    "b_exit": "9.10",
+    "event_id": "WFZ-2025Q3",
+    "exit_frame_end": "2025-10-28T14:01:00.000000Z",
+    "m": "0.06",
+    "m_available_at": "2025-10-28T20:00:00.000000Z",
+    "p0": "8.175",
+    "policy": "THROUGH",
+    "y": "1.1131498471",
+    "y_available_at": "2025-10-28T14:01:00.000000Z"
+   }
+  ],
+  "r_pkg": {
+   "THROUGH:ALWAYS_BUY": "0.0798668885",
+   "THROUGH:CHALLENGER": "0.0928554246"
+  },
+  "realized_split_cents": {
+   "THROUGH:ALWAYS_BUY": [
+    20160,
+    5720
+   ],
+   "THROUGH:CHALLENGER": [
+    23160,
+    6720
+   ]
+  },
+  "timestamps": {
+   "entry_deadline": "2025-10-27T19:47:00.000000Z",
+   "m_available_at": "2025-10-28T20:00:00.000000Z",
+   "schedule_refresh": "2025-10-27T19:44:00.000000Z",
+   "t0": "2025-10-27T19:45:00.000000Z",
+   "t_f": "2025-10-27T19:30:00.000000Z",
+   "t_r": "2025-10-27T13:30:00.000000Z",
+   "u": "2025-10-28T14:00:00.000000Z",
+   "y_available_at": "2025-10-28T14:01:00.000000Z"
+  },
+  "wis": {
+   "AGENT": "0.0109",
+   "HIST_BASELINE": "0.01178",
+   "paired_diff": "-0.00088"
+  }
+ },
+ "fixture_id": "WF-0",
+ "leg_quotes": [
+  {
+   "ask": "4.6",
+   "ask_size": 20,
+   "bid": "4.4",
+   "bid_size": 20,
+   "frame_end": "2025-10-27T19:30:00.000000Z",
+   "instrument_id": 9003,
+   "record_ts": "2025-10-27T19:30:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2",
+   "ask_size": 20,
+   "bid": "1.9",
+   "bid_size": 20,
+   "frame_end": "2025-10-27T19:30:00.000000Z",
+   "instrument_id": 9004,
+   "record_ts": "2025-10-27T19:30:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "3.1",
+   "ask_size": 20,
+   "bid": "2.95",
+   "bid_size": 20,
+   "frame_end": "2025-10-27T19:45:00.000000Z",
+   "instrument_id": 9001,
+   "record_ts": "2025-10-27T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "5.25",
+   "ask_size": 20,
+   "bid": "5.05",
+   "bid_size": 20,
+   "frame_end": "2025-10-27T19:45:00.000000Z",
+   "instrument_id": 9002,
+   "record_ts": "2025-10-27T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "3.15",
+   "ask_size": 10,
+   "bid": "3",
+   "bid_size": 10,
+   "frame_end": "2025-10-27T19:46:00.000000Z",
+   "instrument_id": 9001,
+   "record_ts": "2025-10-27T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "5.25",
+   "ask_size": 8,
+   "bid": "5.05",
+   "bid_size": 8,
+   "frame_end": "2025-10-27T19:46:00.000000Z",
+   "instrument_id": 9002,
+   "record_ts": "2025-10-27T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "3.05",
+   "ask_size": 6,
+   "bid": "2.9",
+   "bid_size": 6,
+   "frame_end": "2025-10-27T19:47:00.000000Z",
+   "instrument_id": 9001,
+   "record_ts": "2025-10-27T19:47:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "5.25",
+   "ask_size": 5,
+   "bid": "5.1",
+   "bid_size": 5,
+   "frame_end": "2025-10-27T19:47:00.000000Z",
+   "instrument_id": 9002,
+   "record_ts": "2025-10-27T19:47:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "3",
+   "ask_size": 10,
+   "bid": "2.9",
+   "bid_size": 10,
+   "frame_end": "2025-10-27T19:48:00.000000Z",
+   "instrument_id": 9001,
+   "record_ts": "2025-10-27T19:48:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "5.2",
+   "ask_size": 10,
+   "bid": "5.1",
+   "bid_size": 10,
+   "frame_end": "2025-10-27T19:48:00.000000Z",
+   "instrument_id": 9002,
+   "record_ts": "2025-10-27T19:48:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.2",
+   "ask_size": 3,
+   "bid": "6",
+   "bid_size": 3,
+   "frame_end": "2025-10-28T14:01:00.000000Z",
+   "instrument_id": 9001,
+   "record_ts": "2025-10-28T14:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "3.3",
+   "ask_size": 10,
+   "bid": "3.1",
+   "bid_size": 10,
+   "frame_end": "2025-10-28T14:01:00.000000Z",
+   "instrument_id": 9002,
+   "record_ts": "2025-10-28T14:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.1",
+   "ask_size": 5,
+   "bid": "5.9",
+   "bid_size": 5,
+   "frame_end": "2025-10-28T14:02:00.000000Z",
+   "instrument_id": 9001,
+   "record_ts": "2025-10-28T14:02:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "3.3",
+   "ask_size": 10,
+   "bid": "3.1",
+   "bid_size": 10,
+   "frame_end": "2025-10-28T14:02:00.000000Z",
+   "instrument_id": 9002,
+   "record_ts": "2025-10-28T14:02:00.000000Z",
+   "status": "OK"
+  }
+ ],
+ "legs": {
+  "benchmark": [
+   {
+    "expiration": "2025-10-31",
+    "instrument_id": 9003,
+    "multiplier": 100,
+    "raw_symbol": "WFZ   251031C00100000",
+    "right": "C",
+    "strike": "100"
+   },
+   {
+    "expiration": "2025-10-31",
+    "instrument_id": 9004,
+    "multiplier": 100,
+    "raw_symbol": "WFZ   251031P00100000",
+    "right": "P",
+    "strike": "100"
+   }
+  ],
+  "execution": [
+   {
+    "expiration": "2025-10-31",
+    "instrument_id": 9001,
+    "multiplier": 100,
+    "raw_symbol": "WFZ   251031C00105000",
+    "right": "C",
+    "strike": "105"
+   },
+   {
+    "expiration": "2025-10-31",
+    "instrument_id": 9002,
+    "multiplier": 100,
+    "raw_symbol": "WFZ   251031P00105000",
+    "right": "P",
+    "strike": "105"
+   }
+  ]
+ },
+ "mode": "FIXTURE",
+ "move_forecasts": [
+  {
+   "contamination": "NONE",
+   "cost_usd": "0.05",
+   "event_id": "WFZ-2025Q3",
+   "evidence_ids": [],
+   "forecast_id": "fc-wf0-agent",
+   "im_f": "0.06298828125",
+   "issued_at": "2025-10-27T19:30:00.000000Z",
+   "model_id": "fixture",
+   "p_exceed": null,
+   "prompt_hash": "fixture",
+   "quantiles": {
+    "0.10": "0.01",
+    "0.25": "0.025",
+    "0.50": "0.045",
+    "0.75": "0.07",
+    "0.90": "0.095"
+   },
+   "source": "AGENT",
+   "status": "OK"
+  },
+  {
+   "contamination": "NONE",
+   "cost_usd": "0",
+   "event_id": "WFZ-2025Q3",
+   "evidence_ids": [],
+   "forecast_id": "fc-wf0-hist",
+   "im_f": "0.06298828125",
+   "issued_at": "2025-10-27T19:30:00.000000Z",
+   "model_id": "fixture",
+   "p_exceed": null,
+   "prompt_hash": "fixture",
+   "quantiles": {
+    "0.10": "0.008",
+    "0.25": "0.02",
+    "0.50": "0.04",
+    "0.75": "0.065",
+    "0.90": "0.09"
+   },
+   "source": "HIST_BASELINE",
+   "status": "OK"
+  }
+ ],
+ "notice": {
+  "available_at": "2025-10-06T12:00:00.000000Z",
+  "issuer": "WFZ",
+  "notice_id": "src-wfz-notice-2025q3",
+  "planned_class": "AMC",
+  "synthetic": true,
+  "text": "WFZ will report third-quarter 2025 results after the close of normal trading on Monday, October 27, 2025."
+ },
+ "plans": [
+  {
+   "a0": "8.35",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:CASH",
+     "action": "PASS",
+     "arm": "CASH",
+     "flags": [],
+     "limit": null,
+     "model_id": null,
+     "primary_reason": "CASH_ACCOUNT",
+     "proposed_quantity": 0,
+     "v": null
+    },
+    {
+     "account_id": "THROUGH:ALWAYS_BUY",
+     "action": "BUY",
+     "arm": "ALWAYS_BUY",
+     "flags": [],
+     "limit": "8.51",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 4,
+     "v": null
+    },
+    {
+     "account_id": "THROUGH:PRICE_ONLY",
+     "action": "BUY",
+     "arm": "PRICE_ONLY",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "limit": "8.22",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 4,
+     "v": "8.5"
+    },
+    {
+     "account_id": "THROUGH:CHALLENGER",
+     "action": "BUY",
+     "arm": "CHALLENGER",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "limit": "8.32",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 4,
+     "v": "8.6"
+    },
+    {
+     "account_id": "THROUGH:RESEARCH",
+     "action": "BUY",
+     "arm": "RESEARCH",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0",
+      "NO_FEATURE_SUPPORT"
+     ],
+     "limit": "8.32",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 4,
+     "v": "8.6"
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "WFZ-2025Q3",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "WFZ",
+   "legs": [
+    {
+     "expiration": "2025-10-31",
+     "instrument_id": 9001,
+     "multiplier": 100,
+     "raw_symbol": "WFZ   251031C00105000",
+     "right": "C",
+     "strike": "105"
+    },
+    {
+     "expiration": "2025-10-31",
+     "instrument_id": 9002,
+     "multiplier": 100,
+     "raw_symbol": "WFZ   251031P00105000",
+     "right": "P",
+     "strike": "105"
+    }
+   ],
+   "p0": "8.175",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "0.4",
+   "run_id": "fixture-wf0",
+   "s0": "0.04281345565749235474006116208",
+   "schedule_refresh_at": "2025-10-27T19:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "8.35",
+    "b0": "8",
+    "event_id": "WFZ-2025Q3",
+    "evidence_ids": [],
+    "forecasts": {
+     "CHALLENGER": "8.6",
+     "PRICE_ONLY": "8.5",
+     "RESEARCH": "8.6"
+    },
+    "hist_move": "0.09",
+    "im0": "0.07967836257309941520467836257",
+    "legs": [
+     {
+      "expiration": "2025-10-31",
+      "instrument_id": 9001,
+      "multiplier": 100,
+      "raw_symbol": "WFZ   251031C00105000",
+      "right": "C",
+      "strike": "105"
+     },
+     {
+      "expiration": "2025-10-31",
+      "instrument_id": 9002,
+      "multiplier": 100,
+      "raw_symbol": "WFZ   251031P00105000",
+      "right": "P",
+      "strike": "105"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {
+     "CHALLENGER": "m-challenger-wf0",
+     "PRICE_ONLY": "m-price-only-wf0",
+     "RESEARCH": "m-challenger-wf0"
+    },
+    "p0": "8.175",
+    "policy": "THROUGH",
+    "ratio": "1.129541284403669724770642202",
+    "research_status": "COMPLETE",
+    "run_id": "fixture-wf0",
+    "snapshot_id": "5834276b5ae89e1558dc56401863231553cdc663d2198307b761dbc49e4834a9",
+    "spot_mid": "102.6",
+    "t0": "2025-10-27T19:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-10-27T19:45:00.000000Z",
+   "u": "2025-10-28T14:00:00.000000Z"
+  }
+ ],
+ "run_id": "fixture-wf0",
+ "spot": [
+  {
+   "issuer": "WFZ",
+   "mid": "102.40",
+   "ts": "2025-10-27T19:30:00.000000Z"
+  },
+  {
+   "issuer": "WFZ",
+   "mid": "102.60",
+   "ts": "2025-10-27T19:45:00.000000Z"
+  }
+ ],
+ "synthetic": true
+}

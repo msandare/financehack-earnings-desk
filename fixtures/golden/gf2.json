@@ -1,0 +1,186 @@
+{
+ "actual_releases": [],
+ "config_overrides": {},
+ "daily_closes": [],
+ "events": [],
+ "expected": {
+  "accounts": {
+   "THROUGH:RESEARCH": {
+    "cash_path_cents": [
+     5000000,
+     4649860,
+     4997720
+    ],
+    "economic_pnl_cents": -2580,
+    "economic_roi_pct": "-0.0516",
+    "final_cash_cents": 4997720,
+    "final_reserved_cents": 0,
+    "nav_complete": true,
+    "realized_pnl_cents": -2280,
+    "rows": {
+     "GFC-E1": "FILLED_CLOSED"
+    },
+    "trading_pnl_cents": -2280,
+    "trading_roi_pct": "-0.0456"
+   }
+  }
+ },
+ "fixture_id": "GF-2",
+ "leg_quotes": [
+  {
+   "ask": "17.4",
+   "ask_size": 50,
+   "bid": "17.2",
+   "bid_size": 50,
+   "frame_end": "2025-04-07T19:45:00.000000Z",
+   "instrument_id": 103,
+   "record_ts": "2025-04-07T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.6",
+   "ask_size": 50,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-04-07T19:45:00.000000Z",
+   "instrument_id": 203,
+   "record_ts": "2025-04-07T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.4",
+   "ask_size": 50,
+   "bid": "17.2",
+   "bid_size": 50,
+   "frame_end": "2025-04-07T19:46:00.000000Z",
+   "instrument_id": 103,
+   "record_ts": "2025-04-07T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.6",
+   "ask_size": 50,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-04-07T19:46:00.000000Z",
+   "instrument_id": 203,
+   "record_ts": "2025-04-07T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "20.2",
+   "ask_size": 50,
+   "bid": "20",
+   "bid_size": 50,
+   "frame_end": "2025-04-08T14:01:00.000000Z",
+   "instrument_id": 103,
+   "record_ts": "2025-04-08T14:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "15",
+   "ask_size": 50,
+   "bid": "14.8",
+   "bid_size": 50,
+   "frame_end": "2025-04-08T14:01:00.000000Z",
+   "instrument_id": 203,
+   "record_ts": "2025-04-08T14:01:00.000000Z",
+   "status": "OK"
+  }
+ ],
+ "mode": "FIXTURE",
+ "move_forecasts": [],
+ "plans": [
+  {
+   "a0": "35",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:RESEARCH",
+     "action": "BUY",
+     "arm": "RESEARCH",
+     "flags": [],
+     "limit": "35",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 1,
+     "v": null
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "GFC-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "GFC",
+   "legs": [
+    {
+     "expiration": "2025-04-11",
+     "instrument_id": 103,
+     "multiplier": 100,
+     "raw_symbol": "GFC   250411C00050000",
+     "right": "C",
+     "strike": "50"
+    },
+    {
+     "expiration": "2025-04-11",
+     "instrument_id": 203,
+     "multiplier": 100,
+     "raw_symbol": "GFC   250411P00050000",
+     "right": "P",
+     "strike": "50"
+    }
+   ],
+   "p0": "34.8",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "3",
+   "run_id": "fixture-gf2",
+   "s0": "0.0114942528735632183908045977",
+   "schedule_refresh_at": "2025-04-07T19:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "35",
+    "b0": "34.6",
+    "event_id": "GFC-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.696",
+    "legs": [
+     {
+      "expiration": "2025-04-11",
+      "instrument_id": 103,
+      "multiplier": 100,
+      "raw_symbol": "GFC   250411C00050000",
+      "right": "C",
+      "strike": "50"
+     },
+     {
+      "expiration": "2025-04-11",
+      "instrument_id": 203,
+      "multiplier": 100,
+      "raw_symbol": "GFC   250411P00050000",
+      "right": "P",
+      "strike": "50"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "34.8",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "fixture-gf2",
+    "snapshot_id": "40ea83d8cfe01a6257848874f401299d0898290160d8a70a97ffe92fa12c2acf",
+    "spot_mid": "50",
+    "t0": "2025-04-07T19:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-04-07T19:45:00.000000Z",
+   "u": "2025-04-08T14:00:00.000000Z"
+  }
+ ],
+ "run_id": "fixture-gf2",
+ "synthetic": true
+}

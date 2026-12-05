@@ -1,12 +1,26 @@
-# licensed / large data never committed (Databento OPRA license forbids redistribution)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+runs/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+data/*
+!data/MANIFEST.sha256
+!data/README.md
+.env
+.env.*
+*.parquet
+!fixtures/**/*.parquet
+dist/
+build/
+
+# Workstream A: licensed/raw data never committed
 data_raw/
 *.dbn
 *.dbn.zst
-*.parquet
 /lake/
-runs/
-.env
 *.key
-__pycache__/
-.pytest_cache/
-.venv/
