@@ -6,6 +6,7 @@ DATA_ROOT = Path(os.environ.get("DESK_DATA_ROOT", "/local/home/oliaalex/options_
 LAKE_ROOT = Path(os.environ.get("DESK_LAKE_ROOT", "/local/home/oliaalex/desk_lake"))
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = REPO_ROOT / "data" / "MANIFEST.sha256"
+MANIFEST_EXTRA = Path(__file__).resolve().parent / "MANIFEST_extra.sha256"  # Saturday free downloads (Yahoo, EDGAR)
 
 
 def calendar_dir() -> Path:

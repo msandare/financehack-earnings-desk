@@ -7,18 +7,22 @@ from pathlib import Path
 
 
 def _verify(args) -> int:
-    from .paths import DATA_ROOT
+    from .paths import DATA_ROOT, MANIFEST_EXTRA
     from .verify import verify
 
-    res = verify(Path(args.manifest), Path(args.data_root) if args.data_root else DATA_ROOT)
-    print(f"manifest={args.manifest}")
-    print(f"entries={res.total} pass={res.passed} missing={len(res.missing)} mismatch={len(res.mismatched)}")
-    for r in res.missing[:20]:
-        print("  MISSING", r)
-    for r in res.mismatched[:20]:
-        print("  MISMATCH", r)
-    print("VERIFY", "PASS" if res.ok else "FAIL")
-    return 0 if res.ok else 1
+    manifests = [Path(args.manifest)] + ([] if args.no_extra or not MANIFEST_EXTRA.exists() else [MANIFEST_EXTRA])
+    all_ok = True
+    for m in manifests:
+        res = verify(m, Path(args.data_root) if args.data_root else DATA_ROOT)
+        print(f"manifest={m}")
+        print(f"  entries={res.total} pass={res.passed} missing={len(res.missing)} mismatch={len(res.mismatched)}")
+        for r in res.missing[:20]:
+            print("  MISSING", r)
+        for r in res.mismatched[:20]:
+            print("  MISMATCH", r)
+        all_ok &= res.ok
+    print("VERIFY", "PASS" if all_ok else "FAIL")
+    return 0 if all_ok else 1
 
 
 def _build(args) -> int:
@@ -47,6 +51,7 @@ def main(argv=None) -> int:
     v = sub.add_parser("verify")
     v.add_argument("--manifest", default=str(MANIFEST))
     v.add_argument("--data-root", default=None)
+    v.add_argument("--no-extra", action="store_true", help="skip desk/lake/MANIFEST_extra.sha256 (Saturday downloads)")
     v.set_defaults(fn=_verify)
     b = sub.add_parser("build", help="convert DBN files to Parquet partitions")
     b.add_argument("--tickers", nargs="*", default=None)
