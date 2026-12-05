@@ -47,7 +47,10 @@ def per_event_scores(forecasts: pd.DataFrame, outcomes: pd.DataFrame) -> pd.Data
     outcomes: event_id, move_abs (y), release_date. Only OK forecasts are scored here; see
     :func:`deployable_frame` for baseline substitution.
     """
-    df = forecasts.merge(outcomes[["event_id", "move_abs", "release_date"]], on="event_id", how="inner")
+    fc = forecasts.drop(columns=[c for c in ("move_abs", "release_date") if c in forecasts.columns])
+    oc = outcomes[["event_id", "move_abs", "release_date"]].copy()
+    oc["release_date"] = oc["release_date"].astype(str)
+    df = fc.merge(oc, on="event_id", how="inner")
     df = df[df["status"] == "OK"].copy()
     rows = []
     for r in df.itertuples():
@@ -87,6 +90,7 @@ def summarize(scores: pd.DataFrame) -> pd.DataFrame:
     g = scores.groupby("source")
     return pd.DataFrame({
         "n": g.size(), "mean_wis": g["wis"].mean(), "median_ae_q50": g["ae_median"].median(),
+        "mean_ae_q50": g["ae_median"].mean(), "median_im_f_ae": g["im_f_ae"].median(),
         "coverage50": g["cover50"].mean(), "coverage80": g["cover80"].mean(),
         "mean_width50": g["width50"].mean(), "mean_width80": g["width80"].mean(),
         "mean_im_f_ae": g["im_f_ae"].mean(), "n_brier": g["brier"].count(), "brier": g["brier"].mean(),
