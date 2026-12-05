@@ -64,7 +64,8 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "seal-prospective":
         from .prospective import seal_prospective
-        seal_prospective(cfg, [e.strip() for e in a.events.split(",") if e.strip()], agent=a.agent,
+        alias = {"AVGO-FY2026Q4": "AVGO-2026-12-09", "COST-FY2027Q1": "COST-2026-12-10"}  # 16.2 ids
+        seal_prospective(cfg, [alias.get(e.strip(), e.strip()) for e in a.events.split(",") if e.strip()], agent=a.agent,
                          dry_run=a.dry_run, force=a.force)
         return 0
     if a.cmd == "manifest":

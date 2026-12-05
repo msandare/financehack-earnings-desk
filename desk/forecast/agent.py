@@ -113,7 +113,7 @@ def run_agent(cfg: ForecastConfig, ev: dict, toolbox: Toolbox, baseline_payload:
     """Run (or replay from cache) one agent forecast. ``ev`` has event_id, ticker, release_date (iso),
     planned_class, S, N, cutoff (iso UTC) and issued_at (datetime)."""
     user_msg = event_message(ev, baseline_payload, im_payload)
-    input_hash = _h({"user": user_msg, "extra": extra_input_hash})
+    input_hash = _h({"user": user_msg, "extra": extra_input_hash, "extra_tools": sorted(toolbox.extra_tools)})
     key = _h({"event": ev["event_id"], "prompt_hash": PROMPT_HASH, "model_id": cfg.model_id, "inputs": input_hash})
     cfg.cache_dir.mkdir(parents=True, exist_ok=True)
     cpath = cfg.cache_dir / f"{ev['event_id']}__{key[:16]}.json"

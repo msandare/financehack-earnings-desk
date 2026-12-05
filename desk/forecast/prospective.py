@@ -22,6 +22,7 @@ from .data import MoveStore, load_events, session_s_n, t_f_for
 from .record import MoveForecast, canonical_json, sha256_hex
 from .runner import baseline_payload
 from .tools import Toolbox
+from .youcom import make_youcom_tools
 
 
 def _prospective_rows(cfg: ForecastConfig, event_ids: list[str] | None) -> list[dict]:
@@ -74,6 +75,7 @@ def seal_prospective(cfg: ForecastConfig, event_ids: list[str] | None = None, ag
             bp = baseline_payload(f, inp)
             ip = {"evidence_id": f"im_f:{r['event_id']}", "im_f": None, "status": "IM_F_MISSING:PROSPECTIVE_NO_QUOTES"}
             tb = Toolbox(cfg, r["ticker"], r["event_id"], issued_at, store, bp, ip)
+            tb.extra_tools = make_youcom_tools("prospective", tb.seen_ids, tb.log)
             ev = {**r, "cutoff": issued_at.isoformat(), "issued_at": issued_at,
                   "horizon_note": (f"PROSPECTIVE: issued {horizon_h:.0f} hours before the normal t_f (15:30 ET on S={r['S']}); "
                                    "the stock's moves between now and close(S) are not yet known and are not part of m.")}

@@ -12,7 +12,7 @@ import pandas as pd
 
 from . import agent as agent_mod
 from .baseline import BASELINE_MODEL_ID, BASELINE_PROMPT_HASH, BaselineInputs, HistBaseline
-from .config import ForecastConfig
+from .config import UNIVERSE, ForecastConfig
 from .data import MoveStore, load_events, t_f_for
 from .implied import ImpliedMove, implied_move_at
 from .manifest import build_shared_manifest, write_shared_manifest
@@ -67,7 +67,8 @@ def compute_benchmarks(cfg: ForecastConfig, rows: pd.DataFrame) -> dict[str, Imp
 def compute_tau(cfg: ForecastConfig, hb: HistBaseline) -> tuple[dict, pd.DataFrame]:
     """tau_med over Train rows of the execution manifest (six issuers, partition 'train')."""
     ev = load_events(cfg)
-    tr = ev[(ev["partition"] == "train") & (ev.get("universe", "six") == "six")].copy()
+    tr = ev[ev["partition"] == "train"]
+    tr = (tr[tr["universe"] == "six"] if "universe" in tr.columns else tr[tr["ticker"].isin(UNIVERSE)]).copy()
     if "through_supported" in tr.columns:
         tr = tr[tr["through_supported"].astype(bool)]
     tr["S"] = pd.to_datetime(tr["S"]).dt.date
