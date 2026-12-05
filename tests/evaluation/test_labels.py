@@ -109,6 +109,23 @@ def test_release_labels_train_only(tmp_path, wf0_labels):
     assert rows[0].y == train.y and rows[0].m == train.m
 
 
+def test_release_labels_merges_and_keeps_existing_train(tmp_path, wf0_labels):
+    """Regression: `labels build --partition test` after Train overwrote the released file with an empty set."""
+    path = tmp_path / "released.jsonl"
+    trn1 = replace(wf0_labels[0], event_id="TRN-1", partition=Partition.TRAIN)
+    trn2 = replace(wf0_labels[0], event_id="TRN-2", partition=Partition.TRAIN)
+    release_labels([trn1, trn2], partitions=("train",), path=path)
+    tst = replace(wf0_labels[0], event_id="TST-1", partition=Partition.TEST)
+    release_labels([tst], partitions=("train",), path=path)
+    rows = read_released_labels(path)
+    assert [r.event_id for r in rows] == ["TRN-1", "TRN-2"]
+    assert all(r.partition == Partition.TRAIN for r in rows)
+    trn1b = replace(trn1, y=D("0.5000000000"))   # current batch wins for keys it contains
+    release_labels([trn1b], path=path)
+    rows = {r.event_id: r for r in read_released_labels(path)}
+    assert set(rows) == {"TRN-1", "TRN-2"} and rows["TRN-1"].y == D("0.5000000000") and rows["TRN-2"].y == trn2.y
+
+
 def test_store_and_load_labels(wf0_labels):
     repo = FakeRepo()
     assert store_labels(repo, wf0_labels) == 1
