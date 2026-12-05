@@ -29,7 +29,7 @@ def main() -> int:
             sq, info = api.spot_at(e.ticker, k, with_info=True)
             spots.append(dict(event_id=e.event_id, ticker=e.ticker, instant=label, ts=k,
                               bid=None if sq is None else sq.bid, ask=None if sq is None else sq.ask,
-                              mid=None if sq is None else sq.mid, source="parity_cbbo1m",
+                              mid=None if sq is None else sq.mid, feed="parity_cbbo1m",
                               reason=None if sq is not None else ("NO_QUOTE_WINDOW" if not api.partition_exists(e.ticker, d) else "NO_SPOT"),
                               atm_strike=None if info is None else info["strike"],
                               atm_expiration=None if info is None else info["expiration"]))

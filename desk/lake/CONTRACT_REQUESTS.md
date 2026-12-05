@@ -60,7 +60,7 @@ Requests to A0 (owner of `desk/contracts`). Nothing in `desk/contracts` was edit
   forbids; flagged here for review.
 - **Spot (plan 6.3).** No Alpaca SIP quotes. `spot_at` = put-call parity on the ATM pair (nearest expiry after
   the session day, strike minimising |C_mid - P_mid|): mid = K + C_mid - P_mid, bid = K + C_bid - P_ask,
-  ask = K + C_ask - P_bid, `source='parity_cbbo1m'`. Ignores discounting/dividends/early exercise (about 0.1%
+  ask = K + C_ask - P_bid, `SpotQuote.feed='parity_cbbo1m'`. Ignores discounting/dividends/early exercise (about 0.1%
   at a one-week expiry). Spot is taken at the last minute boundary <= ts (age <= 60 s by construction).
 - **Daily bars.** Yahoo split-adjusted `Close` (not Alpaca SIP). Moves with a split in (S, N] -> CORPORATE_ACTION.
 - **cbbo-1s comparison (6.4) NOT RUN**: cbbo-1s not downloaded; `carryforward-check` runs internal-consistency
