@@ -112,9 +112,20 @@ The quantiles are of the absolute reaction move m = |close(N)/close(S) − 1|. A
 ids. The relabelled records point to them with `relabel_of`. Each forecast's horizon (99.7 h and 123.7 h for the
 baselines) is recorded. Neither has an IM_f, because no live quotes were captured.
 
-No Gemini prospective seal: the Claude seals' You.com response bodies were not persisted (only query, retrieval time
-and response sha256), so Gemini cannot be given the identical web evidence without re-querying, which would change
-the evidence. `youcom.py` now stores the parsed results with the forecast cache so future seals can be replayed.
+Gemini prospective seals (`*__AGENT_gemini-3.8-flash.json`, issued 2026-12-05 18:16:42 UTC):
+
+| Event | Source | Q0.10 | Q0.50 | Q0.90 | sha256 |
+|---|---|---|---|---|---|
+| AVGO-2026Q4 | AGENT gemini-3.8-flash (You.com news, re-queried) | 1.8% | 8.7% | 21.5% | `1d41c568290eaabe4af26d5611ccc9b6359f94d29c9f80b3790e374cb1d14792` |
+| COST-2027Q1 | AGENT gemini-3.8-flash (You.com news, re-queried) | 0.35% | 2.25% | 6.3% | `82d14e6c9ef509306fa479562d8b8a78ce80d4f1d08aa78d3717d419d6315dfc` |
+
+Caveat: the Gemini and Claude prospective forecasts did **not** see identical web evidence. The Claude seals' You.com
+response bodies were not persisted (only query, retrieval time and response sha256), so for Gemini the same two
+queries per event were re-sent about 21 minutes later (18:16 vs 17:55 UTC). Each Gemini record carries
+`YOUCOM_REQUERIED`, its own `YOUCOM_RESPONSE_SHA256=…@<time>` flags and the Claude retrievals as
+`YOUCOM_PRIOR_RESPONSE_SHA256=…@<time>`; the response hashes differ. The full parsed results of the re-query are now
+stored with the forecast cache (`youcom.py` persists them). All other evidence (EDGAR, news, prices, past moves,
+baseline) is the same cutoff-filtered bundle and prompt (`prompt_hash` identical).
 
 ## 6. Official-run numbers Workstream A can vouch for (from the sealed scorecard)
 

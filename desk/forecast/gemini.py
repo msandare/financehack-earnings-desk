@@ -180,7 +180,7 @@ def first_text(resp: dict) -> str | None:
 # ------------------------------------------------------------------------------------------- agent
 def run_gemini_agent(cfg: ForecastConfig, ev: dict, toolbox: Toolbox, im_f, spend: SpendTracker,
                      prospective_queries: tuple[str, ...] = (), extra_input_hash: str = "",
-                     call=call_interactions) -> AgentResult:
+                     call=call_interactions, extra_flags: tuple[str, ...] = ()) -> AgentResult:
     """One Gemini forecast (or a cache replay). ``ev`` as in agent.run_agent (cutoff iso, issued_at datetime)."""
     if _QUOTA["exhausted"]:       # do not spend You.com calls / build bundles for a call that cannot happen
         return AgentResult(None, "PROVIDER_ERROR:QUOTA_EXHAUSTED", False, 0.0, None)
@@ -200,7 +200,8 @@ def run_gemini_agent(cfg: ForecastConfig, ev: dict, toolbox: Toolbox, im_f, spen
     if cpath.exists():
         saved = json.loads(cpath.read_text())
         f = _to_forecast(gcfg, ev, saved["output"], False, im_f, contamination, saved["cost_usd"], seen,
-                         extra_flags=("CACHE_HIT", f"MODEL_RETURNED={saved.get('model_returned')}") + web_flags,
+                         extra_flags=("CACHE_HIT", f"MODEL_RETURNED={saved.get('model_returned')}") + web_flags
+                         + tuple(extra_flags),
                          prompt_hash=PROMPT_HASH)
         return AgentResult(f, None, True, 0.0, str(cpath), (saved["output"] or {}).get("rationale", ""))
     if not spend.allow(reserve=0.10):
@@ -226,7 +227,7 @@ def run_gemini_agent(cfg: ForecastConfig, ev: dict, toolbox: Toolbox, im_f, spen
              "usage": resp.get("usage"), "status": resp.get("status"), "latency_s": round(time.time() - t0, 1),
              "tool_log": toolbox.log, "created_at": datetime.now(timezone.utc).isoformat()}
     cpath.write_text(json.dumps(saved, indent=1, default=str))
-    flags = (f"MODEL_RETURNED={model_returned}",) + web_flags
+    flags = (f"MODEL_RETURNED={model_returned}",) + web_flags + tuple(extra_flags)
     if model_returned and model_returned != GEMINI_MODEL_ID:
         flags += ("MODEL_MISMATCH",)
     f = _to_forecast(gcfg, ev, output, False, im_f, contamination, cost, seen, extra_flags=flags,

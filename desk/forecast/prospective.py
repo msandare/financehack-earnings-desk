@@ -101,6 +101,20 @@ def relabel_sealed(cfg: ForecastConfig, legacy_event_id: str, event_id: str, sou
     return {"path": str(new), "sha256": h, "status": "RELABELED", "relabel_of": old_sha}
 
 
+def prior_youcom_retrievals(cfg: ForecastConfig, event_id: str) -> list[tuple[str, str]]:
+    """(response_sha256, retrieved_at) of You.com calls made for earlier AGENT seals of this event (other models)."""
+    out = []
+    for p in sorted(cfg.cache_dir.glob(f"{event_id}__*.json")):
+        try:
+            d = json.loads(p.read_text())
+        except ValueError:
+            continue
+        for x in d.get("tool_log") or []:
+            if x.get("tool") == "search_web" and x.get("response_sha256"):
+                out.append((x["response_sha256"], x["retrieved_at"]))
+    return sorted(set(out), key=lambda t: t[1])
+
+
 def _sealed(cfg: ForecastConfig, event_id: str, source: str, model_id: str | None = None) -> dict | None:
     path = cfg.out_dir / "prospective" / seal_name(event_id, source, model_id)
     if not path.exists():
@@ -156,10 +170,11 @@ def seal_prospective(cfg: ForecastConfig, event_ids: list[str] | None = None, ag
                 res = claude_mod.run_claude_agent(cfg, ev, tb, None, spend, prospective_queries=queries,
                                                   extra_input_hash=store.content_hash()[:16])
             elif prov == "gemini":
-                queries = (f"{r['ticker']} earnings preview {r['release_date']}",
-                           f"{r['ticker']} quarterly results expectations guidance analysts")
+                prior = prior_youcom_retrievals(cfg, r["event_id"])
+                xf = (("YOUCOM_REQUERIED",) + tuple(f"YOUCOM_PRIOR_RESPONSE_SHA256={h}@{t}" for h, t in prior)
+                      if prior else ())
                 res = gemini_mod.run_gemini_agent(cfg, ev, tb, None, spend, prospective_queries=queries,
-                                                  extra_input_hash=store.content_hash()[:16])
+                                                  extra_input_hash=store.content_hash()[:16], extra_flags=xf)
             else:
                 res = agent_mod.run_agent(cfg, ev, tb, bp, ip, None, spend, extra_input_hash=store.content_hash()[:16])
             if res.forecast is not None:
