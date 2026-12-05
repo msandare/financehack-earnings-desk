@@ -11,7 +11,7 @@ Checks (one row each, PASS / FAIL / SKIP / WARN; exit 1 on any FAIL, 2 if nothin
 - Q37-REPLAY: every fixture replayed into InMemoryJournal, SqliteJournal and a fresh scoped MongoJournal;
   identical engine journal hashes, identical stored events (canonical JSON), identical folded states, and a
   restart (new MongoJournal instance) that re-reads the same journal and answers DUPLICATE to every re-append.
-- Q37-AUTHZ: desk_decision_rw reading desk_outcome.labels is refused (OperationFailure code 13).
+- Q37-AUTHZ: desk_decision_rw reading desk_outcome.labels is refused (OperationFailure code 13, or AtlasError 8000 'not allowed to do action' on shared tiers).
 - Q46-INSERT: desk_viewer inserting into desk_public is refused (code 13).
 - Q46-STREAM (P1, WARN only): the viewer change stream sees journal appends made by the decision user.
 - Q45: on a temporary collection: vector index, one chunk 1 s before and one 1 s after the cutoff, only the
@@ -54,6 +54,7 @@ from desk.state.mongo_store import (
 )
 
 UNAUTHORIZED = 13
+ATLAS_ERROR = 8000  # shared/free tiers report authorization refusals as AtlasError 8000
 
 
 # --------------------------------------------------------------------------- redaction
@@ -279,7 +280,12 @@ def _client(name: str, pool: int, timeout_ms: int) -> Any:
 
 def _is_unauthorized(e: BaseException) -> bool:
     from pymongo.errors import OperationFailure
-    return isinstance(e, OperationFailure) and getattr(e, "code", None) == UNAUTHORIZED
+    if not isinstance(e, OperationFailure):
+        return False
+    code = getattr(e, "code", None)
+    if code == UNAUTHORIZED:
+        return True
+    return code == ATLAS_ERROR and "not allowed to do action" in str(e)
 
 
 def qualify(cfg: Any = None, *, clients: dict[str, Any] | None = None, run_q45: bool = True,

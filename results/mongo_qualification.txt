@@ -1,0 +1,13 @@
+MongoDB Atlas qualification qual-20261205T180742-4ad5515b
+ID                         STATUS  NOTE
+PING MONGODB_URI_DECISION  PASS    
+PING MONGODB_URI_EVAL      PASS    
+PING MONGODB_URI_VIEWER    PASS    
+Q37-CONTRACT               PASS    
+Q37-REPLAY                 PASS    WF-0=95879c8b9ed0, GF-1=e23d7850380c, GF-2=5ce94fb98338, GF-3=cb7f8e9d01d3
+Q37-AUTHZ                  PASS    refused: OperationFailure code=8000 AtlasError: user is not allowed to do action [find] on [desk_outcome.labels], full error: {'ok': 0, 'errmsg': 'user is not allowed to do action [find] on [desk_outcome.labe
+Q46-INSERT                 PASS    refused: OperationFailure code=8000 AtlasError: user is not allowed to do action [insert] on [desk_public.qual_qual_20261205T180742_4ad5515b_probe], full error: {'ok': 0, 'errmsg': 'user is not allowed to do 
+Q46-STREAM                 PASS    3 journal events streamed to the viewer
+Q45                        PASS    earlier chunk only; unfiltered search saw 2; mutant check: index evidence_vs lacks filter field 'available_at_ns'
+CLEANUP                    PASS    10 journal scopes, 3 temporary collections removed
+RESULT: PASS
