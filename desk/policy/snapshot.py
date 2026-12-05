@@ -49,7 +49,7 @@ def s_minus_3(S: date) -> date | None:
 def planned_event_from_row(r: dict) -> PlannedEvent:
     """Legacy events.parquet row (A1 pre-factory schema) -> PlannedEvent. Used only when load_calendar is absent."""
     part = str(r.get("partition") or "train")
-    part = {"dev": "train", "history": "train", "cohort": "shared"}.get(part, part)
+    part = {"dev": "train", "cohort": "shared"}.get(part, part)
     tc = str(r.get("timing_class") or "UNCONFIRMED")
     unsupported = []
     if r.get("runup_supported") is False:

@@ -1,6 +1,7 @@
 """python -m desk.models {train,provisional-labels}
 
   train --partition train --dry-run      print support counts and tau per policy (no files written)
+        [--allow-provisional]            opt in to the PROVISIONAL_A4 labels when A9's $DESK_RELEASED_LABELS is absent
   train --partition train                write frozen artifacts to $LAKE_ROOT/models (G3)
   provisional-labels                     PROVISIONAL A9 stand-in: TRAIN labels -> $LAKE_ROOT/labels/train_labels.parquet
 """
@@ -48,6 +49,8 @@ def main(argv=None) -> int:
     t.add_argument("--config", default=None)
     t.add_argument("--cutoff", default=None, help="ISO UTC; labels must be available strictly before it")
     t.add_argument("--json", action="store_true")
+    t.add_argument("--allow-provisional", action="store_true",
+                   help="use PROVISIONAL_A4 labels if A9's released labels are absent (sets DESK_ALLOW_PROVISIONAL_LABELS=1)")
     pl = sub.add_parser("provisional-labels")
     pl.add_argument("--partition", default="train")
     pl.add_argument("--config", default=None)
@@ -55,9 +58,17 @@ def main(argv=None) -> int:
     from desk.policy.config import load_config
     cfg = load_config(a.config)
     if a.cmd == "train":
-        from desk.models.train import train
+        import os
+        from desk.models.train import ALLOW_PROVISIONAL_ENV, LabelsUnavailable, labels_status, train
+        if a.allow_provisional:
+            os.environ[ALLOW_PROVISIONAL_ENV] = "1"
         cutoff = datetime.fromisoformat(a.cutoff) if a.cutoff else None
-        rep = train(a.partition, dry_run=a.dry_run, cfg=cfg, cutoff=cutoff)
+        try:
+            rep = train(a.partition, dry_run=a.dry_run, cfg=cfg, cutoff=cutoff)
+        except LabelsUnavailable as e:
+            print(f"train: {e}", file=sys.stderr)
+            print(f"train: label status {labels_status()}", file=sys.stderr)
+            return 2
         print(json.dumps(rep, indent=2, default=str) if a.json else "", end="")
         if not a.json:
             _print_report(rep)

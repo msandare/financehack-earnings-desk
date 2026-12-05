@@ -1,7 +1,11 @@
 """A4 trainer: Train-partition labels (released by A9) + t0 features -> frozen artifacts (7.8).
 
+Labels (4.5, AGENTS.md): read ONLY via desk.contracts.released.read_released_labels() from $DESK_RELEASED_LABELS
+(written by A9). If that file is absent, training stops and says so, unless the explicit opt-in
+DESK_ALLOW_PROVISIONAL_LABELS=1 is set: then the A4 stand-in $LAKE_ROOT/labels/train_labels.parquet
+(provenance PROVISIONAL_A4, Train only) is used with a loud warning, and every artifact records the provenance.
+
 Inputs
-  $LAKE_ROOT/labels/train_labels.parquet  event_id, policy, y, p0, b_exit, a_fill, label_available_at [, label_id]
   $LAKE_ROOT/policy/opportunities_train.parquet  (desk.policy features; t0 features only: p0, im0, ratio, ...)
   $LAKE_ROOT/research/features.parquet    event_id, G1 [, available_at]
   $LAKE_ROOT/calendar/events.parquet      partition
@@ -11,6 +15,9 @@ Outputs (non-dry-run)
 from __future__ import annotations
 
 import json
+import os
+import sys
+import warnings
 from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -31,8 +38,73 @@ def _utc(x) -> datetime:
     return t.to_pydatetime()
 
 
+ALLOW_PROVISIONAL_ENV = "DESK_ALLOW_PROVISIONAL_LABELS"
+PROVISIONAL_BANNER = ("!!! PROVISIONAL_A4 LABELS IN USE: A9's released-labels file ($DESK_RELEASED_LABELS) is absent; "
+                      "training on the A4 stand-in (Train only). Re-run when A9 publishes. !!!")
+
+
+class LabelsUnavailable(RuntimeError):
+    pass
+
+
 def labels_path() -> Path:
+    """PROVISIONAL A4 stand-in label file (fallback only)."""
     return lake_root() / "labels" / "train_labels.parquet"
+
+
+def released_path() -> Path | None:
+    from desk.contracts.env import DESK_RELEASED_LABELS
+    v = os.environ.get(DESK_RELEASED_LABELS)
+    return Path(v) if v else None
+
+
+def provisional_allowed() -> bool:
+    return os.environ.get(ALLOW_PROVISIONAL_ENV, "").strip().lower() in ("1", "true", "yes")
+
+
+def labels_status() -> dict:
+    rp = released_path()
+    return {"released_path": str(rp) if rp else None, "released_exists": bool(rp and rp.exists()),
+            "provisional_path": str(labels_path()), "provisional_exists": labels_path().exists(),
+            "provisional_allowed": provisional_allowed()}
+
+
+def load_label_frame() -> pd.DataFrame:
+    """Train labels as a frame: event_id, policy, partition, y, p0, s0, label_available_at, label_id, provenance.
+
+    Default and only normal path: A9's released labels (read_released_labels). Fallback only with the opt-in flag.
+    """
+    from desk.policy.event_ids import to_new
+    rp = released_path()
+    if rp is not None and rp.exists():
+        from desk.contracts.canonical import content_hash
+        from desk.contracts.released import read_released_labels
+        rows = read_released_labels(rp)
+        recs = [{"event_id": r.event_id, "policy": r.policy.value, "partition": r.partition.value,
+                 "y": None if r.y is None else str(r.y), "p0": None if r.p0 is None else str(r.p0),
+                 "s0": None if r.s0 is None else str(r.s0),
+                 "label_available_at": r.y_available_at, "flags": ",".join(f.value for f in r.flags),
+                 "label_id": content_hash(r)[:16], "provenance": "A9"} for r in rows]
+        cols = ["event_id", "policy", "partition", "y", "p0", "s0", "label_available_at", "flags", "label_id",
+                "provenance"]
+        df = pd.DataFrame(recs, columns=cols)
+        df["label_available_at"] = pd.to_datetime(df["label_available_at"], utc=True)
+        return df
+    where = f"{rp} does not exist" if rp else "DESK_RELEASED_LABELS is not set"
+    if not provisional_allowed():
+        raise LabelsUnavailable(f"A9 released labels unavailable ({where}). Training needs A9's file; to use the "
+                                f"PROVISIONAL_A4 stand-in explicitly set {ALLOW_PROVISIONAL_ENV}=1.")
+    if not labels_path().exists():
+        raise LabelsUnavailable(f"A9 released labels unavailable ({where}) and no provisional file at {labels_path()}")
+    warnings.warn(PROVISIONAL_BANNER, stacklevel=2)
+    print(PROVISIONAL_BANNER, file=sys.stderr)
+    df = pd.read_parquet(labels_path())
+    if "provenance" not in df.columns or (df["provenance"] != "PROVISIONAL_A4").any():
+        raise LabelsUnavailable(f"{labels_path()} is not a PROVISIONAL_A4 file; refusing")
+    df = df.copy()
+    df["event_id"] = df["event_id"].astype(str).map(to_new)
+    df["partition"] = "train"          # the provisional builder refuses every other partition
+    return df
 
 
 def opportunities_path(partition: str = "train") -> Path:
@@ -48,8 +120,9 @@ def load_training_rows(policy: str, decision_cutoff: datetime, *, labels: pd.Dat
     Labels with 0.08 < s0 <= 0.25 are recorded for measuring the spread filter (7.1) but are NOT used to fit
     funded models (max_spread=None disables this exclusion for the filter-effect analysis).
     """
+    from desk.policy.event_ids import to_new
     if labels is None:
-        labels = pd.read_parquet(labels_path())
+        labels = load_label_frame()
     if feats is None:
         feats = pd.read_parquet(opportunities_path("train"))
     if research is None:
@@ -63,7 +136,11 @@ def load_training_rows(policy: str, decision_cutoff: datetime, *, labels: pd.Dat
     lab = labels[labels["policy"] == policy]
     audit["labels_in"] = int(len(lab))
     audit["label_provenance"] = sorted(set(lab["provenance"].astype(str))) if "provenance" in lab.columns else ["A9"]
-    if events is not None and "partition" in events.columns:
+    if "partition" in lab.columns:       # released labels carry their partition: Train only
+        keep = lab["partition"].astype(str).isin(partitions)
+        audit["refused_partition"] = int((~keep).sum())
+        lab = lab[keep]
+    elif events is not None and "partition" in events.columns:
         part = dict(zip(events["event_id"], events["partition"]))
         keep = lab["event_id"].map(lambda e: part.get(e) in partitions)
         audit["refused_partition"] = int((~keep).sum())
@@ -72,10 +149,12 @@ def load_training_rows(policy: str, decision_cutoff: datetime, *, labels: pd.Dat
     ok = la < pd.Timestamp(_utc(decision_cutoff))   # strictly before the decision (4.6, 7.2)
     audit["refused_not_before_cutoff"] = int((~ok).sum())
     lab = lab[ok]
-    f = feats[feats["policy"] == policy].set_index("event_id")
+    f = feats[feats["policy"] == policy].copy()
+    f["event_id"] = f["event_id"].astype(str).map(to_new)
+    f = f.drop_duplicates("event_id", keep="last").set_index("event_id")
     rows = []
     for r in lab.itertuples(index=False):
-        y = _dec(r.y)
+        y = None if r.y is None or (isinstance(r.y, float) and pd.isna(r.y)) else Decimal(str(r.y))
         if y is None:
             audit["missing_y"] += 1
             continue
@@ -88,7 +167,7 @@ def load_training_rows(policy: str, decision_cutoff: datetime, *, labels: pd.Dat
             audit["excluded_spread_above_funded"] += 1
             continue
         t0 = _utc(fr["t0"])
-        g1 = g1_from_frame(research, r.event_id, t0, policy) if research is not None else None
+        g1 = _g1(research, r.event_id, t0, policy)
         label_id = getattr(r, "label_id", None) or sha256_hex([r.event_id, policy, str(y), str(r.label_available_at)])[:16]
         im0 = Decimal(fr["im0"]) if fr["im0"] is not None and not pd.isna(fr["im0"]) else None
         rho = Decimal(fr["ratio"]) if fr["ratio"] is not None and not pd.isna(fr["ratio"]) else None
@@ -96,6 +175,17 @@ def load_training_rows(policy: str, decision_cutoff: datetime, *, labels: pd.Dat
         rows.append(TrainingRow(r.event_id, policy, q12(y), p0, im0, rho, g1, str(label_id),
                                 _utc(r.label_available_at)))
     return rows, audit
+
+
+def _g1(research, event_id, t0, policy):
+    if research is None:
+        return None
+    from desk.policy.event_ids import aliases
+    ids = aliases(event_id)
+    m = research["event_id"].isin(ids)
+    if "legacy_event_id" in research.columns:
+        m = m | research["legacy_event_id"].isin(ids)
+    return g1_from_frame(research[m].assign(event_id=event_id), event_id, t0, policy)
 
 
 def default_cutoff(events: pd.DataFrame | None = None) -> datetime:
