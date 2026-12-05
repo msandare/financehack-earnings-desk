@@ -14,6 +14,7 @@ Carry-forward rules (6.4), for boundary k and a leg's most recent record r with 
  2. same definition interval: instrument_id must be defined on k's session day (ids are reassigned daily)
     and the definition received at or before k                else NO_DEFINITION
  3. r admissible: bid > 0, ask >= bid, bid_sz > 0, ask_sz > 0 (not crossed) else INADMISSIBLE_RECORD
+    (or ZERO_BID_LEG when the bid side is empty -- undefined/zero price with size 0 -- and the ask is valid)
  4. no known gap in (ts_recv(r), k): registered gap windows    else CF_GAP
 Only the most recent record is considered: an inadmissible last record is never replaced by an older one.
 """
@@ -154,7 +155,10 @@ def leg_quote(ticker: str, instrument_id: int, frame_end_utc, gaps=None, strict_
     if not (bounds[0] < rts <= bounds[1]):
         return LegQuote(instrument_id, k, reason="CF_CROSS_SESSION", **vals)
     if not _admissible(r["bid_px_nanos"], r["ask_px_nanos"], int(r["bid_sz"]), int(r["ask_sz"])):
-        return LegQuote(instrument_id, k, reason="INADMISSIBLE_RECORD", **vals)
+        no_bid = (pd.isna(r["bid_px_nanos"]) or r["bid_px_nanos"] == 0) and int(r["bid_sz"]) == 0
+        ask_ok = pd.notna(r["ask_px_nanos"]) and r["ask_px_nanos"] > 0 and int(r["ask_sz"]) > 0
+        # ZERO_BID_LEG: no bid (undefined/zero price, zero size) with a valid ask -> no modeled buyer (7.2, Q34)
+        return LegQuote(instrument_id, k, reason="ZERO_BID_LEG" if (no_bid and ask_ok) else "INADMISSIBLE_RECORD", **vals)
     if _gap_between(rts, kn, KNOWN_GAPS + list(gaps or []), strict_degraded):
         return LegQuote(instrument_id, k, reason="CF_GAP", **vals)
     return LegQuote(instrument_id, k, reason=None, **vals)

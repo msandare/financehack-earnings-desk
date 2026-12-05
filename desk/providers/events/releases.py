@@ -29,6 +29,8 @@ EDGAR_FILES = [
     "edgar/edgar_8k_202_calendar_2022-01-01_2026-12-04.csv",
     "edgar/extra/edgar_8k_202_calendar_2020-01-01_2021-12-31.csv",
     "edgar/extra/edgar_8k_202_calendar_2022-01-01_2026-12-04.csv",
+    # BlackRock re-domiciled in Oct 2024 (new CIK); pre-2024 releases sit under BlackRock Finance CIK 1364742
+    "edgar/extra/edgar_8k_202_calendar_BLK_cik1364742_2022-01-01_2026-12-04.csv",
 ]
 # Yahoo/EDGAR conflicts verified by hand (DATA.md): EDGAR 8-K 2.02 with EX-99.1 accepted after close
 VERIFIED_YAHOO_ERRORS = {
