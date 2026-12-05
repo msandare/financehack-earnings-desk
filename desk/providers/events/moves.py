@@ -17,16 +17,24 @@ import pandas as pd
 from desk.lake.api import _daily
 from desk.lake.paths import calendar_dir, spot_dir
 
+from .event_ids import assign_event_ids
 from .releases import resolve_all
 from .sessions import session_close, window_for_planned
 
 DATA_CUTOFF = date(2026, 12, 4)
 
 
+def _prospective_keys():
+    from .calendar import PROSPECTIVE
+
+    return [(tk, rd) for tk, rd, _, _ in PROSPECTIVE]
+
+
 def build_moves(rel: pd.DataFrame | None = None) -> pd.DataFrame:
     rel = resolve_all() if rel is None else rel
     ok = rel[rel["status"] == "OK"].sort_values(["ticker", "release_date"])
     px = _daily()
+    ids = assign_event_ids(list(zip(ok["ticker"], ok["release_date"])) + _prospective_keys())
     rows = []
     for r in ok.itertuples(index=False):
         w = window_for_planned(r.release_date, r.release_class)
@@ -43,7 +51,8 @@ def build_moves(rel: pd.DataFrame | None = None) -> pd.DataFrame:
             if (seg["Stock Splits"].fillna(0) != 0).any():
                 status = "CORPORATE_ACTION"
         move = abs(cN / cS - 1) if status == "OK" else None
-        rows.append(dict(event_id=f"{r.ticker}-{r.release_date:%Y-%m-%d}", ticker=r.ticker, release_date=r.release_date,
+        eid = ids[(r.ticker, r.release_date)]
+        rows.append(dict(event_id=eid["event_id"], legacy_event_id=eid["legacy_event_id"], ticker=r.ticker, release_date=r.release_date,
                          release_class=r.release_class, S=S, N=N, close_S=cS, close_N=cN, move_abs=move,
                          available_at=pd.Timestamp(session_close(N)), status=status,
                          source="yahoo_daily_close_split_adjusted", edgar_accession=r.accession))
