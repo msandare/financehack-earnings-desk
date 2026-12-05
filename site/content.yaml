@@ -48,16 +48,16 @@ sponsors:
       so retrieval cannot reach a passage published after the cutoff.
   - name: Archil
     key: archil
-    status: designed
+    status: used
     role: >-
-      Shared lake disk read by every agent (read-only mounts, checksum-verified at run start) and a separate
-      disk for the hidden QA oracle.
+      Holds the hidden QA oracle outside the repo (sha256-manifested); the Coder evaluator workspace reads it back and
+      scores it (8/8). The shared-lake disk stayed a design item.
   - name: Coder
     key: coder
-    status: designed
+    status: used
     role: >-
-      Isolated workspaces for coding agents; the evaluator gets its own workspace, the only one holding
-      outcome credentials.
+      Isolated evaluator workspace: the full suite and golden fixtures pass there, it holds no evaluator
+      credentials (Q41), and it scores the hidden QA set from Archil.
   - name: You.com
     key: youcom
     status: used
