@@ -3,7 +3,7 @@ data_raw/
 *.dbn
 *.dbn.zst
 *.parquet
-lake/
+/lake/
 runs/
 .env
 *.key
