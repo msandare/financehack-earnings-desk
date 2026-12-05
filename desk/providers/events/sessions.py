@@ -7,13 +7,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 from functools import lru_cache
-from zoneinfo import ZoneInfo
 
 import exchange_calendars as xcals
 import pandas as pd
 
-ET = ZoneInfo("America/New_York")
-UTC = ZoneInfo("UTC")
+from desk.contracts.clock import ET, UTC  # ET only via desk.contracts.clock
+
 OPEN_ET = time(9, 30)
 CLOSE_ET = time(16, 0)
 

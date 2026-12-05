@@ -25,7 +25,7 @@ from . import api
 from .convert import _read, file_list
 from .paths import DATA_ROOT
 
-CASES = {"NXPI-2025Q3": ("NXPI", "2025-10-27"), "TXN-2025Q3": ("TXN", "2025-10-21"), "COST-FY2025Q4": ("COST", "2025-09-25")}
+CASES = {"NXPI-2025Q3": ("NXPI", "2025-10-27"), "TXN-2025Q3": ("TXN", "2025-10-21"), "COST-2025Q4": ("COST", "2025-09-25")}
 
 
 def check_case(ticker: str, release: str) -> int:

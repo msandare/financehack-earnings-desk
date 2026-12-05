@@ -15,6 +15,7 @@ import pandas as pd
 
 from desk.lake.paths import DATA_ROOT, calendar_dir
 
+from .event_ids import FISCAL_PERIOD_APPROX, assign_event_ids
 from .releases import resolve_all
 from .sessions import ET, et_instant, session_close, window_for_planned
 
@@ -59,12 +60,16 @@ def _timing_class(prior_classes: list[str], cls: str) -> tuple[str, str]:
     return "UNCONFIRMED", f"prior-4 history rule fails ({len(last4)} prior: {','.join(last4) or 'none'})"
 
 
-def _row(ticker, rd, cls, partition, wpart, accession, accept_utc, basis, prior, notes, qkeys, universe):
+def _row(ticker, rd, cls, partition, wpart, accession, accept_utc, basis, prior, notes, qkeys, universe, ids):
     w = window_for_planned(rd, cls)
+    eid = ids[(ticker, rd)]
+    if eid["approx"]:
+        notes = "; ".join(x for x in (notes, f"{FISCAL_PERIOD_APPROX}: fiscal calendar unknown; quarter of release-25d") if x)
     tc, tc_basis = _timing_class(prior, cls)
     flags = [f"DEGRADED_{d:%Y-%m-%d}" for d in sorted(DEGRADED_DAYS) if d in (w.S_minus_3, w.S, w.N)]
     return dict(
-        event_id=f"{ticker}-{rd:%Y-%m-%d}", ticker=ticker, release_date=rd, planned_class=cls, timing_class=tc,
+        event_id=eid["event_id"], legacy_event_id=eid["legacy_event_id"], fiscal_period=eid["fiscal_period"],
+        fiscal_flags=FISCAL_PERIOD_APPROX if eid["approx"] else "", ticker=ticker, release_date=rd, planned_class=cls, timing_class=tc,
         S=w.S, N=w.N, S_minus_3=w.S_minus_3, partition=partition, window_partition=wpart, universe=universe,
         early_close_flag=w.early_close_flag, runup_supported=w.runup_supported, through_supported=w.through_supported,
         unsupported_reasons=w.unsupported_reasons, data_quality_flags=";".join(flags),
@@ -85,6 +90,7 @@ def build_events(root: Path = DATA_ROOT) -> tuple[pd.DataFrame, pd.DataFrame]:
     qkeys = _quote_manifest(root)
     cohort = pd.read_csv(root / "cohort/cohort_events.csv")
     cohort_keys = {(t, date.fromisoformat(r)): c for t, r, c in zip(cohort["ticker"], cohort["release"], cohort["cls"])}
+    ids = release_ids(ok)
     rows = []
     prior: dict[str, list[str]] = {}
     for r in ok.itertuples(index=False):
@@ -106,17 +112,32 @@ def build_events(root: Path = DATA_ROOT) -> tuple[pd.DataFrame, pd.DataFrame]:
             if r.ticker == "NXPI":
                 notes = "; ".join(x for x in (notes, "NXPI files 8-K next morning; AMC on issuer/Yahoo date") if x)
             rows.append(_row(r.ticker, r.release_date, r.release_class, part, wpart, r.accession,
-                             r.edgar_acceptance_utc, r.timing_basis, list(hist), notes, qkeys, universe))
+                             r.edgar_acceptance_utc, r.timing_basis, list(hist), notes, qkeys, universe, ids))
         hist.append(r.release_class)
     for tk, rd, cls, basis in PROSPECTIVE:
         hist = list(ok[ok["ticker"] == tk].sort_values("release_date")["release_class"])
         rows.append(_row(tk, rd, cls, "prospective", "prospective", None, pd.NaT, basis, hist,
-                         "prospective sealed-forecast target (plan 8.6)", qkeys, "prospective"))
+                         "prospective sealed-forecast target (plan 8.6)", qkeys, "prospective", ids))
     ev = pd.DataFrame(rows).sort_values(["release_date", "ticker"]).reset_index(drop=True)
     missing = set(cohort_keys) - {(t, d) for t, d in zip(ev["ticker"], ev["release_date"])}
     if missing:
         raise RuntimeError(f"cohort events not resolved: {sorted(missing)}")
     return ev, rel
+
+
+def release_ids(ok_releases: pd.DataFrame) -> dict:
+    """event ids for every OK release plus the prospective targets (one assignment shared by all A1 outputs)."""
+    keys = list(zip(ok_releases["ticker"], ok_releases["release_date"]))
+    keys += [(tk, rd) for tk, rd, _, _ in PROSPECTIVE]
+    return assign_event_ids(keys)
+
+
+def write_id_map(ids: dict, out: Path) -> pd.DataFrame:
+    m = pd.DataFrame([dict(legacy_event_id=v["legacy_event_id"], event_id=v["event_id"], ticker=tk, release_date=rd,
+                           fiscal_period=v["fiscal_period"], fiscal_period_approx=v["approx"])
+                      for (tk, rd), v in ids.items()]).sort_values(["ticker", "release_date"]).reset_index(drop=True)
+    m.to_parquet(out / "event_id_map.parquet", index=False)
+    return m
 
 
 def write_calendar(root: Path = DATA_ROOT, out: Path | None = None) -> pd.DataFrame:
@@ -125,4 +146,77 @@ def write_calendar(root: Path = DATA_ROOT, out: Path | None = None) -> pd.DataFr
     ev, rel = build_events(root)
     ev.to_parquet(out / "events.parquet", index=False)
     rel.to_parquet(out / "releases.parquet", index=False)
+    write_id_map(release_ids(rel[rel["status"] == "OK"]), out)
     return ev
+
+
+# --------------------------------------------------------------------------- contracts factory (A1)
+# events.parquet partition -> contracts Partition. "dev" (plan 3.5 development cases) lie inside the Train window
+# and map to TRAIN; "cohort" (broader forecast cohort, never funded) maps to SHARED. "history" (pre-2024 feature
+# history) and "post_window" rows are not plannable and are never returned. See desk/lake/CONTRACT_REQUESTS.md.
+PARTITION_MAP = {"train": "train", "validation": "validation", "test": "test", "dev": "train",
+                 "cohort": "shared", "prospective": "prospective"}
+
+
+def _partition_of(name) -> "Partition":
+    from desk.contracts.enums import Partition
+
+    v = getattr(name, "value", name)
+    try:
+        return Partition(v)
+    except ValueError:
+        if v in PARTITION_MAP:
+            return Partition(PARTITION_MAP[v])
+        raise ValueError(f"unknown partition {name!r}") from None
+
+
+class LakeEventCalendar:
+    """EventCalendar over $LAKE_ROOT/calendar/events.parquet.
+
+    timing_class is the row's evidence class: INFERRED (4 prior releases resolved in the same class; history half
+    of the 3.4 rule) or UNCONFIRMED; never CONFIRMED because no dated advance notice was scraped. For the same
+    reason notice_id / notice_available_at are None: the EDGAR 8-K (item 2.02) accession is the release itself,
+    accepted after the release instant, so it is kept in events.parquet (edgar_accession) as evidence but is
+    not a notice available before t0.
+    """
+
+    def __init__(self, path: Path | None = None):
+        self.path = path or (calendar_dir() / "events.parquet")
+        if not self.path.exists():
+            raise FileNotFoundError(f"{self.path} missing: run `python -m desk.providers.events build`")
+        self.frame = pd.read_parquet(self.path)
+
+    def planned(self, row) -> "PlannedEvent":
+        from desk.contracts.enums import Flag, Policy, ReleaseClass, TimingClass
+        from desk.contracts.types import PlannedEvent
+
+        cls = ReleaseClass(row["planned_class"])
+        unsupported = tuple(p for p, ok in ((Policy.RUNUP, row["runup_supported"]),
+                                            (Policy.THROUGH, row["through_supported"])) if not bool(ok))
+        return PlannedEvent(
+            event_id=row["event_id"], issuer=row["ticker"], fiscal_period=row["fiscal_period"],
+            release_date=row["release_date"], planned_class=cls, planned_s=row["S"], planned_n=row["N"],
+            timing_class=TimingClass(row["timing_class"]), notice_id=None, notice_available_at=None,
+            partition=_partition_of(row["partition"]), runup_s_minus_3=row["S_minus_3"],
+            session_flags=(Flag.OFF_SESSION,) if cls == ReleaseClass.OFF_SESSION else (),
+            unsupported_policies=unsupported)
+
+    def events(self, partitions) -> list:
+        if isinstance(partitions, str) or hasattr(partitions, "value"):
+            partitions = [partitions]
+        wanted = {_partition_of(p) for p in partitions}
+        ev = self.frame[self.frame["partition"].isin(PARTITION_MAP)]
+        out = [self.planned(r) for _, r in ev.iterrows()]
+        out = [e for e in out if e.partition in wanted]
+        return sorted(out, key=lambda e: (e.release_date, e.issuer))
+
+    def event(self, event_id: str):
+        hit = self.frame[(self.frame["event_id"] == event_id) | (self.frame["legacy_event_id"] == event_id)]
+        if len(hit) != 1 or hit.iloc[0]["partition"] not in PARTITION_MAP:
+            raise KeyError(event_id)
+        return self.planned(hit.iloc[0])
+
+
+def load_calendar(cfg) -> LakeEventCalendar:
+    """Factory used by `desk replay --mode historical` (AGENTS.md). cfg is the loaded desk.contracts Config."""
+    return LakeEventCalendar()

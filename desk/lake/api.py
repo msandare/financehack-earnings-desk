@@ -2,9 +2,10 @@
 
 definitions(ticker, day)                               -> DataFrame of definitions for that day
 package_quote(ticker, call_id, put_id, frame_end_utc)  -> PackageQuote | None (plan 6.4 carry-forward)
-leg_quote(ticker, instrument_id, frame_end_utc)        -> LegQuote (with reason code when not admissible)
+leg_quote(ticker, instrument_id, frame_end_utc)        -> RawLegQuote (lake-internal, with reason code; the contracts
+                                                          LegQuote comes from desk.lake.sources.LakeQuoteSource)
 chain_at(ticker, frame_end_utc)                        -> DataFrame of standard contracts with admissible quotes
-spot_at(ticker, ts_utc)                                -> SpotQuote | None (put-call parity, source='parity_cbbo1m')
+spot_at(ticker, ts_utc)                                -> SpotQuote | None (put-call parity, feed='parity_cbbo1m')
 daily_close(ticker, date)                              -> Decimal | None (Yahoo split-adjusted close)
 instrument_for_symbol(ticker, raw_symbol, day)         -> instrument_id valid on that day (ids are per-day)
 
@@ -91,8 +92,12 @@ def instrument_for_symbol(ticker: str, raw_symbol: str, day) -> int | None:
     return int(hit["instrument_id"].iloc[0]) if len(hit) == 1 else None
 
 
+SPOT_FEED = "parity_cbbo1m"
+
+
 @dataclass(frozen=True)
-class LegQuote:
+class RawLegQuote:
+    """Lake-internal leg view with a reason code (the contracts LegQuote is built from it in sources.py)."""
     instrument_id: int
     frame_end: pd.Timestamp
     bid: Decimal | None
@@ -132,44 +137,44 @@ def _gap_between(t_from_ns: int, t_to_ns: int, gaps, strict_degraded: bool) -> b
 
 
 def leg_quote(ticker: str, instrument_id: int, frame_end_utc, gaps=None, strict_degraded: bool = False,
-              records: pd.DataFrame | None = None) -> LegQuote:
+              records: pd.DataFrame | None = None) -> RawLegQuote:
     k = _utc(frame_end_utc)
     kn = k.value
     day = session_day(k)
     none = dict(bid=None, ask=None, bid_sz=None, ask_sz=None, last_ts_recv=None)
     bounds = _session_bounds(day)
     if bounds is None or not (bounds[0] < kn <= bounds[1]):
-        return LegQuote(instrument_id, k, reason="OUTSIDE_SESSION", **none)
+        return RawLegQuote(instrument_id, k, reason="OUTSIDE_SESSION", **none)
     d = definitions(ticker, day, as_of_utc=k)
     if d.empty or instrument_id not in set(d["instrument_id"]):
-        return LegQuote(instrument_id, k, reason="NO_DEFINITION", **none)
+        return RawLegQuote(instrument_id, k, reason="NO_DEFINITION", **none)
     q = records if records is not None else _cbbo(ticker, str(day))
     if q.empty:
-        return LegQuote(instrument_id, k, reason="NO_QUOTE_DATA", **none)
+        return RawLegQuote(instrument_id, k, reason="NO_QUOTE_DATA", **none)
     lo = q["instrument_id"].searchsorted(instrument_id, side="left")
     hi = q["instrument_id"].searchsorted(instrument_id, side="right")
     sub = q.iloc[lo:hi]
     sub = sub[sub["ts_recv_ns"] <= kn]
     if sub.empty:
-        return LegQuote(instrument_id, k, reason="NO_RECORD", **none)
+        return RawLegQuote(instrument_id, k, reason="NO_RECORD", **none)
     r = sub.iloc[-1]
     rts = int(r["ts_recv_ns"])
     last = pd.Timestamp(rts, tz="UTC")
     vals = dict(bid=r["bid_px"], ask=r["ask_px"], bid_sz=int(r["bid_sz"]), ask_sz=int(r["ask_sz"]), last_ts_recv=last)
     if not (bounds[0] < rts <= bounds[1]):
-        return LegQuote(instrument_id, k, reason="CF_CROSS_SESSION", **vals)
+        return RawLegQuote(instrument_id, k, reason="CF_CROSS_SESSION", **vals)
     if not _admissible(r["bid_px_nanos"], r["ask_px_nanos"], int(r["bid_sz"]), int(r["ask_sz"])):
         no_bid = (pd.isna(r["bid_px_nanos"]) or r["bid_px_nanos"] == 0) and int(r["bid_sz"]) == 0
         ask_ok = pd.notna(r["ask_px_nanos"]) and r["ask_px_nanos"] > 0 and int(r["ask_sz"]) > 0
         # ZERO_BID_LEG: no bid (undefined/zero price, zero size) with a valid ask -> no modeled buyer (7.2, Q34)
-        return LegQuote(instrument_id, k, reason="ZERO_BID_LEG" if (no_bid and ask_ok) else "INADMISSIBLE_RECORD", **vals)
+        return RawLegQuote(instrument_id, k, reason="ZERO_BID_LEG" if (no_bid and ask_ok) else "INADMISSIBLE_RECORD", **vals)
     if _gap_between(rts, kn, KNOWN_GAPS + list(gaps or []), strict_degraded):
-        return LegQuote(instrument_id, k, reason="CF_GAP", **vals)
-    return LegQuote(instrument_id, k, reason=None, **vals)
+        return RawLegQuote(instrument_id, k, reason="CF_GAP", **vals)
+    return RawLegQuote(instrument_id, k, reason=None, **vals)
 
 
-def _zero_bid(lq: LegQuote) -> LegQuote:
-    return LegQuote(lq.instrument_id, lq.frame_end, Decimal(0), lq.ask, 0, lq.ask_sz, lq.last_ts_recv, None)
+def _zero_bid(lq: RawLegQuote) -> RawLegQuote:
+    return RawLegQuote(lq.instrument_id, lq.frame_end, Decimal(0), lq.ask, 0, lq.ask_sz, lq.last_ts_recv, None)
 
 
 def package_quote(ticker: str, call_id: int, put_id: int, frame_end_utc, gaps=None,
@@ -299,7 +304,7 @@ def spot_at(ticker: str, ts_utc, with_info: bool = False):
     if res is None:
         return (None, None) if with_info else None
     bid, ask, mid, info = res
-    sq = SpotQuote(ts=k.to_pydatetime(), bid=bid, ask=ask, mid=mid, source="parity_cbbo1m")
+    sq = SpotQuote(issuer=ticker, ts=k.to_pydatetime(), bid=bid, ask=ask, mid=mid, feed=SPOT_FEED)
     return (sq, info) if with_info else sq
 
 
