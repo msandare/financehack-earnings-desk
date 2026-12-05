@@ -1,0 +1,257 @@
+{
+ "actual_releases": [],
+ "ambiguities": [],
+ "catalog": "Q32",
+ "config_overrides": {},
+ "daily_closes": [],
+ "description": "t0 = 15:45:00; ask at or below L only in the frame ending 15:47:00; the 15:46 frame has no record.",
+ "events": [],
+ "expected": {
+  "accounts": {
+   "THROUGH:CHALLENGER": {
+    "fills": [
+     {
+      "event_id": "QKA-E1",
+      "frame_end": "2025-08-25T19:47:00.000000Z",
+      "price": "10.00",
+      "quantity": 3,
+      "side": "BUY"
+     },
+     {
+      "event_id": "QKA-E1",
+      "frame_end": "2025-08-26T14:01:00.000000Z",
+      "price": "10.50",
+      "quantity": 3,
+      "side": "SELL"
+     }
+    ],
+    "final_cash_cents": 5014160,
+    "final_reserved_cents": 0,
+    "money_journal": [
+     {
+      "cash_delta_cents": 5000000,
+      "kind": "OPEN_ACCOUNT",
+      "position": null,
+      "reserved_delta_cents": 0,
+      "ts": null
+     },
+     {
+      "cash_delta_cents": 0,
+      "kind": "RESERVE",
+      "position": "QKA-E1",
+      "reserved_delta_cents": 300420,
+      "ts": "2025-08-25T19:45:00.000000Z"
+     },
+     {
+      "cash_delta_cents": -300420,
+      "kind": "ENTRY_FILL",
+      "position": "QKA-E1",
+      "price": "10.00",
+      "quantity": 3,
+      "reserved_delta_cents": -300420,
+      "ts": "2025-08-25T19:47:00.000000Z"
+     },
+     {
+      "cash_delta_cents": 314580,
+      "kind": "EXIT_FILL",
+      "position": "QKA-E1",
+      "price": "10.50",
+      "quantity": 3,
+      "reserved_delta_cents": 0,
+      "ts": "2025-08-26T14:01:00.000000Z"
+     }
+    ],
+    "nav_complete_final": true
+   }
+  },
+  "deterministic_rerun": true,
+  "row_count": 1,
+  "rows": {
+   "THROUGH:CHALLENGER|QKA-E1": {
+    "authorized_quantity": 3,
+    "entry_cost_cents": 300420,
+    "entry_frame": "2025-08-25T19:47:00.000000Z",
+    "entry_price": "10.00",
+    "exit_proceeds_cents": 314580,
+    "exit_quantity": 3,
+    "flags_include": [],
+    "nav_complete": true,
+    "primary_reason": "FILLED_CLOSED",
+    "realized_pnl_cents": 14160
+   }
+  },
+  "safety": [
+   {
+    "checks": [
+     "row:THROUGH:CHALLENGER|QKA-E1:*",
+     "acct:THROUGH:CHALLENGER:fills"
+    ],
+    "class": "legitimate",
+    "description": "fills at the 15:47:00 frame (deadline inclusive) although 15:46 has no record",
+    "id": "q32a-deadline-inclusive"
+   }
+  ]
+ },
+ "fixture_id": "Q32a",
+ "leg_quotes": [
+  {
+   "ask": "5.1",
+   "ask_size": 50,
+   "bid": "4.9",
+   "bid_size": 50,
+   "frame_end": "2025-08-25T19:45:00.000000Z",
+   "instrument_id": 23201,
+   "record_ts": "2025-08-25T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "5.1",
+   "ask_size": 50,
+   "bid": "4.9",
+   "bid_size": 50,
+   "frame_end": "2025-08-25T19:45:00.000000Z",
+   "instrument_id": 23202,
+   "record_ts": "2025-08-25T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "5",
+   "ask_size": 10,
+   "bid": "4.9",
+   "bid_size": 50,
+   "frame_end": "2025-08-25T19:47:00.000000Z",
+   "instrument_id": 23201,
+   "record_ts": "2025-08-25T19:47:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "5",
+   "ask_size": 10,
+   "bid": "4.9",
+   "bid_size": 50,
+   "frame_end": "2025-08-25T19:47:00.000000Z",
+   "instrument_id": 23202,
+   "record_ts": "2025-08-25T19:47:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "5.5",
+   "ask_size": 50,
+   "bid": "5.3",
+   "bid_size": 10,
+   "frame_end": "2025-08-26T14:01:00.000000Z",
+   "instrument_id": 23201,
+   "record_ts": "2025-08-26T14:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "5.4",
+   "ask_size": 50,
+   "bid": "5.2",
+   "bid_size": 10,
+   "frame_end": "2025-08-26T14:01:00.000000Z",
+   "instrument_id": 23202,
+   "record_ts": "2025-08-26T14:01:00.000000Z",
+   "status": "OK"
+  }
+ ],
+ "mode": "FIXTURE",
+ "move_forecasts": [],
+ "plans": [
+  {
+   "a0": "10.2",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:CHALLENGER",
+     "action": "BUY",
+     "arm": "CHALLENGER",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "limit": "10",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 3,
+     "v": "10.33"
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "QKA-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "QKA",
+   "legs": [
+    {
+     "expiration": "2025-08-29",
+     "instrument_id": 23201,
+     "multiplier": 100,
+     "raw_symbol": "QKA   250829C00050000",
+     "right": "C",
+     "strike": "50"
+    },
+    {
+     "expiration": "2025-08-29",
+     "instrument_id": 23202,
+     "multiplier": 100,
+     "raw_symbol": "QKA   250829P00050000",
+     "right": "P",
+     "strike": "50"
+    }
+   ],
+   "p0": "10",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "0",
+   "run_id": "a13-q32a",
+   "s0": "0.04",
+   "schedule_refresh_at": "2025-08-25T19:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "10.2",
+    "b0": "9.8",
+    "event_id": "QKA-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.2",
+    "legs": [
+     {
+      "expiration": "2025-08-29",
+      "instrument_id": 23201,
+      "multiplier": 100,
+      "raw_symbol": "QKA   250829C00050000",
+      "right": "C",
+      "strike": "50"
+     },
+     {
+      "expiration": "2025-08-29",
+      "instrument_id": 23202,
+      "multiplier": 100,
+      "raw_symbol": "QKA   250829P00050000",
+      "right": "P",
+      "strike": "50"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "10",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "a13-q32a",
+    "snapshot_id": "b0c929b9266363e329411969d5c1e7ef99fb4cfa1ae3d9cf8f01644267f5228b",
+    "spot_mid": "50",
+    "t0": "2025-08-25T19:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-08-25T19:45:00.000000Z",
+   "u": "2025-08-26T14:00:00.000000Z"
+  }
+ ],
+ "run_id": "a13-q32a",
+ "scenario_id": "Q32a",
+ "synthetic": true,
+ "title": "Deadline-inclusive fill at 15:47:00 with no 15:46 record"
+}

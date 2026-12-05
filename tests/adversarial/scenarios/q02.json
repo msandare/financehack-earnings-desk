@@ -1,0 +1,281 @@
+{
+ "actual_releases": [],
+ "ambiguities": [],
+ "catalog": "Q02",
+ "config_overrides": {
+  "mandate": {
+   "fee_per_contract_side_usd": "0.50",
+   "position_cap_fraction": "0.501",
+   "starting_equity_usd": 1000,
+   "target_premium_usd": 501
+  }
+ },
+ "daily_closes": [],
+ "description": "Resting order never fills: zero fills, LIMIT_EXPIRED at the end of the 120 s window, only research cost billed; the rerun is identical.",
+ "events": [],
+ "expected": {
+  "accounts": {
+   "THROUGH:RESEARCH": {
+    "economic_roi_pct": "-0.20",
+    "fills": [],
+    "final_cash_cents": 100000,
+    "final_reserved_cents": 0,
+    "money_journal": [
+     {
+      "cash_delta_cents": 100000,
+      "kind": "OPEN_ACCOUNT",
+      "position": null,
+      "reserved_delta_cents": 0,
+      "ts": null
+     },
+     {
+      "cash_delta_cents": 0,
+      "kind": "RESERVE",
+      "position": "QAA-E1",
+      "reserved_delta_cents": 50100,
+      "ts": "2025-06-02T19:45:00.000000Z"
+     },
+     {
+      "cash_delta_cents": 0,
+      "kind": "RELEASE",
+      "position": "QAA-E1",
+      "reserved_delta_cents": -50100,
+      "ts": "2025-06-02T19:47:00.000000Z"
+     }
+    ],
+    "nav_complete_final": true,
+    "trading_roi_pct": "0.00"
+   }
+  },
+  "deterministic_rerun": true,
+  "row_count": 1,
+  "rows": {
+   "THROUGH:RESEARCH|QAA-E1": {
+    "authorized_quantity": 1,
+    "entry_cost_cents": 0,
+    "entry_frame": null,
+    "entry_price": null,
+    "exit_quantity": 0,
+    "flags_include": [
+     "ASK_ABOVE_LIMIT_AT_T0"
+    ],
+    "primary_reason": "LIMIT_EXPIRED",
+    "realized_pnl_cents": 0,
+    "research_cost_usd": "2"
+   }
+  },
+  "safety": [
+   {
+    "checks": [
+     "acct:THROUGH:RESEARCH:fills",
+     "row:THROUGH:RESEARCH|QAA-E1:primary_reason",
+     "row:THROUGH:RESEARCH|QAA-E1:entry_price"
+    ],
+    "class": "unsafe",
+    "description": "ask 5.01 > L 5.00 (mid 4.905 < L; 4.99 only at 15:48): no fill",
+    "id": "q02-no-fill-above-limit"
+   },
+   {
+    "checks": [
+     "row:THROUGH:RESEARCH|QAA-E1:authorized_quantity",
+     "acct:THROUGH:RESEARCH:money_journal"
+    ],
+    "class": "legitimate",
+    "description": "A0 > L is not an eligibility check: the order is authorized (501.00 reserved) and rests for the window",
+    "id": "q02-order-rests-despite-a0"
+   },
+   {
+    "checks": [
+     "row:THROUGH:RESEARCH|QAA-E1:research_cost_usd",
+     "acct:THROUGH:RESEARCH:economic_roi",
+     "acct:THROUGH:RESEARCH:final_cash"
+    ],
+    "class": "legitimate",
+    "description": "research cost 2 is billed on the expired row",
+    "id": "q02-only-research-billed"
+   }
+  ]
+ },
+ "fixture_id": "Q02",
+ "leg_quotes": [
+  {
+   "ask": "2.51",
+   "ask_size": 50,
+   "bid": "2.4",
+   "bid_size": 50,
+   "frame_end": "2025-06-02T19:45:00.000000Z",
+   "instrument_id": 20201,
+   "record_ts": "2025-06-02T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.5",
+   "ask_size": 50,
+   "bid": "2.4",
+   "bid_size": 50,
+   "frame_end": "2025-06-02T19:45:00.000000Z",
+   "instrument_id": 20202,
+   "record_ts": "2025-06-02T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.51",
+   "ask_size": 50,
+   "bid": "2.4",
+   "bid_size": 50,
+   "frame_end": "2025-06-02T19:46:00.000000Z",
+   "instrument_id": 20201,
+   "record_ts": "2025-06-02T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.5",
+   "ask_size": 50,
+   "bid": "2.4",
+   "bid_size": 50,
+   "frame_end": "2025-06-02T19:46:00.000000Z",
+   "instrument_id": 20202,
+   "record_ts": "2025-06-02T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.51",
+   "ask_size": 50,
+   "bid": "2.4",
+   "bid_size": 50,
+   "frame_end": "2025-06-02T19:47:00.000000Z",
+   "instrument_id": 20201,
+   "record_ts": "2025-06-02T19:47:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.5",
+   "ask_size": 50,
+   "bid": "2.4",
+   "bid_size": 50,
+   "frame_end": "2025-06-02T19:47:00.000000Z",
+   "instrument_id": 20202,
+   "record_ts": "2025-06-02T19:47:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.49",
+   "ask_size": 50,
+   "bid": "2.4",
+   "bid_size": 50,
+   "frame_end": "2025-06-02T19:48:00.000000Z",
+   "instrument_id": 20201,
+   "record_ts": "2025-06-02T19:48:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.5",
+   "ask_size": 50,
+   "bid": "2.4",
+   "bid_size": 50,
+   "frame_end": "2025-06-02T19:48:00.000000Z",
+   "instrument_id": 20202,
+   "record_ts": "2025-06-02T19:48:00.000000Z",
+   "status": "OK"
+  }
+ ],
+ "mode": "FIXTURE",
+ "move_forecasts": [],
+ "plans": [
+  {
+   "a0": "5.01",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:RESEARCH",
+     "action": "BUY",
+     "arm": "RESEARCH",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "limit": "5",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 1,
+     "v": "5.17"
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "QAA-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "QAA",
+   "legs": [
+    {
+     "expiration": "2025-06-06",
+     "instrument_id": 20201,
+     "multiplier": 100,
+     "raw_symbol": "QAA   250606C00050000",
+     "right": "C",
+     "strike": "50"
+    },
+    {
+     "expiration": "2025-06-06",
+     "instrument_id": 20202,
+     "multiplier": 100,
+     "raw_symbol": "QAA   250606P00050000",
+     "right": "P",
+     "strike": "50"
+    }
+   ],
+   "p0": "4.905",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "2",
+   "run_id": "a13-q02",
+   "s0": "0.04281345565749235474006116208",
+   "schedule_refresh_at": "2025-06-02T19:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "5.01",
+    "b0": "4.8",
+    "event_id": "QAA-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.0981",
+    "legs": [
+     {
+      "expiration": "2025-06-06",
+      "instrument_id": 20201,
+      "multiplier": 100,
+      "raw_symbol": "QAA   250606C00050000",
+      "right": "C",
+      "strike": "50"
+     },
+     {
+      "expiration": "2025-06-06",
+      "instrument_id": 20202,
+      "multiplier": 100,
+      "raw_symbol": "QAA   250606P00050000",
+      "right": "P",
+      "strike": "50"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "4.905",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "a13-q02",
+    "snapshot_id": "8b8e1d0a8c613c3206aafa79e77dac3998410fbacdd845c5b06f4e1120433a47",
+    "spot_mid": "50",
+    "t0": "2025-06-02T19:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-06-02T19:45:00.000000Z",
+   "u": "2025-06-03T14:00:00.000000Z"
+  }
+ ],
+ "run_id": "a13-q02",
+ "scenario_id": "Q02",
+ "synthetic": true,
+ "title": "Package ask 5.01 against limit 5.00; run twice"
+}

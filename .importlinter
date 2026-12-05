@@ -1,0 +1,82 @@
+; Import boundaries (TDD sections 4.5, 4.6, 14.5, 22.11 Q43). Owner: A12.
+; Run: uv run lint-imports        (CI job "import-boundaries")
+;
+; Forbidden modules that do not exist yet (desk.evaluation.outcome_store, cognee) are tolerated by import-linter
+; 2.x, so the contracts start biting the moment a module lands. tests/acceptance/test_import_boundaries.py plants
+; one violation per contract in a temporary copy and asserts it is BROKEN.
+
+[importlinter]
+root_package = desk
+include_external_packages = True
+exclude_type_checking_imports = False
+
+; (a) 4.5 / 14.5: only desk.evaluation opens the outcome store. desk.cli may import other desk.evaluation
+; modules (the evaluate command), so this contract is about the outcome-store adapter only and checks direct
+; imports; decision-side indirect access to desk.evaluation is caught by contract (c).
+[importlinter:contract:outcome-store-only-evaluation]
+name = (a) only desk.evaluation imports the outcome store
+type = forbidden
+source_modules =
+    desk.contracts
+    desk.providers
+    desk.lake
+    desk.research
+    desk.models
+    desk.policy
+    desk.forecast
+    desk.state
+    desk.execution
+    desk.cli
+forbidden_modules =
+    desk.evaluation.outcome_store
+    desk.evaluation.outcome_store.**
+allow_indirect_imports = True
+
+; (b) 14.5: research, policy and forecast never see execution (fills, exit quotes, broker events).
+[importlinter:contract:decision-side-no-execution]
+name = (b) policy/research/forecast must not import execution
+type = forbidden
+source_modules =
+    desk.policy
+    desk.research
+    desk.forecast
+forbidden_modules =
+    desk.execution
+
+; (c) 4.5: decision-side code never imports the evaluator (labels, outcome store, scorecards).
+[importlinter:contract:decision-side-no-evaluation]
+name = (c) decision side must not import desk.evaluation
+type = forbidden
+source_modules =
+    desk.policy
+    desk.research
+    desk.forecast
+    desk.models
+    desk.providers
+    desk.lake
+    desk.state
+    desk.execution
+forbidden_modules =
+    desk.evaluation
+
+; (d) 22.8 / Q43: Cognee is build-time memory for coding agents only; nothing under desk/ imports it.
+[importlinter:contract:no-cognee]
+name = (d) nothing under desk imports cognee (Q43)
+type = forbidden
+source_modules =
+    desk
+forbidden_modules =
+    cognee
+
+; (e) 22.1: sponsor and provider SDKs stay behind adapters (desk.state / desk.evaluation repositories for
+; pymongo; desk.providers.market / desk.lake for databento).
+[importlinter:contract:sdks-behind-adapters]
+name = (e) policy/models/execution must not import pymongo or databento
+type = forbidden
+source_modules =
+    desk.policy
+    desk.models
+    desk.execution
+forbidden_modules =
+    pymongo
+    databento

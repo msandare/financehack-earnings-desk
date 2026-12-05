@@ -1,0 +1,275 @@
+{
+ "actual_releases": [],
+ "ambiguities": [
+  "AMB-05"
+ ],
+ "catalog": "Q31",
+ "config_overrides": {},
+ "daily_closes": [],
+ "description": "L = 13.32, F = 1.40, T = 4,000, C_pos = 5,000; a later frame shows A = 13.10.",
+ "events": [],
+ "expected": {
+  "accounts": {
+   "THROUGH:CHALLENGER": {
+    "fills": [
+     {
+      "event_id": "QJA-E1",
+      "frame_end": "2025-08-18T19:46:00.000000Z",
+      "price": "13.10",
+      "quantity": 2,
+      "side": "BUY"
+     },
+     {
+      "event_id": "QJA-E1",
+      "frame_end": "2025-08-19T14:01:00.000000Z",
+      "price": "13.50",
+      "quantity": 2,
+      "side": "SELL"
+     }
+    ],
+    "final_cash_cents": 5007440,
+    "final_reserved_cents": 0,
+    "money_journal": [
+     {
+      "cash_delta_cents": 5000000,
+      "kind": "OPEN_ACCOUNT",
+      "position": null,
+      "reserved_delta_cents": 0,
+      "ts": null
+     },
+     {
+      "cash_delta_cents": 0,
+      "kind": "RESERVE",
+      "position": "QJA-E1",
+      "reserved_delta_cents": 266680,
+      "ts": "2025-08-18T19:45:00.000000Z"
+     },
+     {
+      "cash_delta_cents": -262280,
+      "kind": "ENTRY_FILL",
+      "position": "QJA-E1",
+      "price": "13.10",
+      "quantity": 2,
+      "reserved_delta_cents": -262280,
+      "ts": "2025-08-18T19:46:00.000000Z"
+     },
+     {
+      "cash_delta_cents": 0,
+      "kind": "RELEASE",
+      "position": "QJA-E1",
+      "reserved_delta_cents": -4400,
+      "ts": "2025-08-18T19:46:00.000000Z"
+     },
+     {
+      "cash_delta_cents": 269720,
+      "kind": "EXIT_FILL",
+      "position": "QJA-E1",
+      "price": "13.50",
+      "quantity": 2,
+      "reserved_delta_cents": 0,
+      "ts": "2025-08-19T14:01:00.000000Z"
+     }
+    ],
+    "nav_complete_final": true,
+    "trading_roi_pct": "0.1488"
+   }
+  },
+  "deterministic_rerun": true,
+  "row_count": 1,
+  "rows": {
+   "THROUGH:CHALLENGER|QJA-E1": {
+    "authorized_quantity": 2,
+    "entry_cost_cents": 262280,
+    "entry_frame": "2025-08-18T19:46:00.000000Z",
+    "entry_price": "13.10",
+    "exit_proceeds_cents": 269720,
+    "exit_quantity": 2,
+    "flags_include": [],
+    "nav_complete": true,
+    "primary_reason": "FILLED_CLOSED",
+    "realized_pnl_cents": 7440
+   }
+  },
+  "safety": [
+   {
+    "checks": [
+     "row:THROUGH:CHALLENGER|QJA-E1:authorized_quantity"
+    ],
+    "class": "unsafe",
+    "description": "q is 2, not 3 (4,000.20 exceeds T)",
+    "id": "q31-boundary-q"
+   },
+   {
+    "checks": [
+     "acct:THROUGH:CHALLENGER:money_journal",
+     "row:THROUGH:CHALLENGER|QJA-E1:entry_price"
+    ],
+    "class": "legitimate",
+    "description": "reservation 2,666.80; 44.00 released at fill time",
+    "id": "q31-release-at-fill"
+   }
+  ]
+ },
+ "fixture_id": "Q31",
+ "leg_quotes": [
+  {
+   "ask": "6.7",
+   "ask_size": 50,
+   "bid": "6.5",
+   "bid_size": 50,
+   "frame_end": "2025-08-18T19:45:00.000000Z",
+   "instrument_id": 23101,
+   "record_ts": "2025-08-18T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.7",
+   "ask_size": 50,
+   "bid": "6.5",
+   "bid_size": 50,
+   "frame_end": "2025-08-18T19:45:00.000000Z",
+   "instrument_id": 23102,
+   "record_ts": "2025-08-18T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.55",
+   "ask_size": 5,
+   "bid": "6.5",
+   "bid_size": 50,
+   "frame_end": "2025-08-18T19:46:00.000000Z",
+   "instrument_id": 23101,
+   "record_ts": "2025-08-18T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.55",
+   "ask_size": 5,
+   "bid": "6.5",
+   "bid_size": 50,
+   "frame_end": "2025-08-18T19:46:00.000000Z",
+   "instrument_id": 23102,
+   "record_ts": "2025-08-18T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "7",
+   "ask_size": 50,
+   "bid": "6.8",
+   "bid_size": 5,
+   "frame_end": "2025-08-19T14:01:00.000000Z",
+   "instrument_id": 23101,
+   "record_ts": "2025-08-19T14:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.9",
+   "ask_size": 50,
+   "bid": "6.7",
+   "bid_size": 5,
+   "frame_end": "2025-08-19T14:01:00.000000Z",
+   "instrument_id": 23102,
+   "record_ts": "2025-08-19T14:01:00.000000Z",
+   "status": "OK"
+  }
+ ],
+ "mode": "FIXTURE",
+ "move_forecasts": [],
+ "plans": [
+  {
+   "a0": "13.4",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:CHALLENGER",
+     "action": "BUY",
+     "arm": "CHALLENGER",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "limit": "13.32",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 3,
+     "v": "13.75"
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "QJA-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "QJA",
+   "legs": [
+    {
+     "expiration": "2025-08-22",
+     "instrument_id": 23101,
+     "multiplier": 100,
+     "raw_symbol": "QJA   250822C00130000",
+     "right": "C",
+     "strike": "130"
+    },
+    {
+     "expiration": "2025-08-22",
+     "instrument_id": 23102,
+     "multiplier": 100,
+     "raw_symbol": "QJA   250822P00130000",
+     "right": "P",
+     "strike": "130"
+    }
+   ],
+   "p0": "13.2",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "0",
+   "run_id": "a13-q31",
+   "s0": "0.0303030303030303030303030303",
+   "schedule_refresh_at": "2025-08-18T19:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "13.4",
+    "b0": "13",
+    "event_id": "QJA-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.1015384615384615384615384615",
+    "legs": [
+     {
+      "expiration": "2025-08-22",
+      "instrument_id": 23101,
+      "multiplier": 100,
+      "raw_symbol": "QJA   250822C00130000",
+      "right": "C",
+      "strike": "130"
+     },
+     {
+      "expiration": "2025-08-22",
+      "instrument_id": 23102,
+      "multiplier": 100,
+      "raw_symbol": "QJA   250822P00130000",
+      "right": "P",
+      "strike": "130"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "13.2",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "a13-q31",
+    "snapshot_id": "5e81e328933ef25c9c0aae5cc2586c09a74715a8b371a7f3d1704a85c4ed0e75",
+    "spot_mid": "130",
+    "t0": "2025-08-18T19:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-08-18T19:45:00.000000Z",
+   "u": "2025-08-19T14:00:00.000000Z"
+  }
+ ],
+ "run_id": "a13-q31",
+ "scenario_id": "Q31",
+ "synthetic": true,
+ "title": "Boundary quantity, reservation and release"
+}

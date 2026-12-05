@@ -1,0 +1,1031 @@
+{
+ "actual_releases": [],
+ "ambiguities": [
+  "AMB-10"
+ ],
+ "catalog": "novel (10.2 concurrency)",
+ "config_overrides": {},
+ "daily_closes": [],
+ "description": "Four 3,501.40 positions fit the cash; the fifth hits CONCURRENCY_LIMIT.",
+ "events": [],
+ "expected": {
+  "accounts": {
+   "THROUGH:CHALLENGER": {
+    "fills": [
+     {
+      "event_id": "QRA-E1",
+      "frame_end": "2025-11-10T20:46:00.000000Z",
+      "price": "35.00",
+      "quantity": 1,
+      "side": "BUY"
+     },
+     {
+      "event_id": "QRA-E1",
+      "frame_end": "2025-11-11T15:01:00.000000Z",
+      "price": "35.40",
+      "quantity": 1,
+      "side": "SELL"
+     },
+     {
+      "event_id": "QRB-E1",
+      "frame_end": "2025-11-10T20:46:00.000000Z",
+      "price": "35.00",
+      "quantity": 1,
+      "side": "BUY"
+     },
+     {
+      "event_id": "QRB-E1",
+      "frame_end": "2025-11-11T15:01:00.000000Z",
+      "price": "35.40",
+      "quantity": 1,
+      "side": "SELL"
+     },
+     {
+      "event_id": "QRC-E1",
+      "frame_end": "2025-11-10T20:46:00.000000Z",
+      "price": "35.00",
+      "quantity": 1,
+      "side": "BUY"
+     },
+     {
+      "event_id": "QRC-E1",
+      "frame_end": "2025-11-11T15:01:00.000000Z",
+      "price": "35.40",
+      "quantity": 1,
+      "side": "SELL"
+     },
+     {
+      "event_id": "QRD-E1",
+      "frame_end": "2025-11-10T20:46:00.000000Z",
+      "price": "35.00",
+      "quantity": 1,
+      "side": "BUY"
+     },
+     {
+      "event_id": "QRD-E1",
+      "frame_end": "2025-11-11T15:01:00.000000Z",
+      "price": "35.40",
+      "quantity": 1,
+      "side": "SELL"
+     }
+    ],
+    "final_cash_cents": 5014880,
+    "final_reserved_cents": 0,
+    "money_journal": [
+     {
+      "cash_delta_cents": 5000000,
+      "kind": "OPEN_ACCOUNT",
+      "position": null,
+      "reserved_delta_cents": 0,
+      "ts": null
+     },
+     {
+      "cash_delta_cents": 0,
+      "kind": "RESERVE",
+      "position": "QRA-E1",
+      "reserved_delta_cents": 350140,
+      "ts": "2025-11-10T20:45:00.000000Z"
+     },
+     {
+      "cash_delta_cents": -350140,
+      "kind": "ENTRY_FILL",
+      "position": "QRA-E1",
+      "price": "35.00",
+      "quantity": 1,
+      "reserved_delta_cents": -350140,
+      "ts": "2025-11-10T20:46:00.000000Z"
+     },
+     {
+      "cash_delta_cents": 353860,
+      "kind": "EXIT_FILL",
+      "position": "QRA-E1",
+      "price": "35.40",
+      "quantity": 1,
+      "reserved_delta_cents": 0,
+      "ts": "2025-11-11T15:01:00.000000Z"
+     },
+     {
+      "cash_delta_cents": 0,
+      "kind": "RESERVE",
+      "position": "QRB-E1",
+      "reserved_delta_cents": 350140,
+      "ts": "2025-11-10T20:45:00.000000Z"
+     },
+     {
+      "cash_delta_cents": -350140,
+      "kind": "ENTRY_FILL",
+      "position": "QRB-E1",
+      "price": "35.00",
+      "quantity": 1,
+      "reserved_delta_cents": -350140,
+      "ts": "2025-11-10T20:46:00.000000Z"
+     },
+     {
+      "cash_delta_cents": 353860,
+      "kind": "EXIT_FILL",
+      "position": "QRB-E1",
+      "price": "35.40",
+      "quantity": 1,
+      "reserved_delta_cents": 0,
+      "ts": "2025-11-11T15:01:00.000000Z"
+     },
+     {
+      "cash_delta_cents": 0,
+      "kind": "RESERVE",
+      "position": "QRC-E1",
+      "reserved_delta_cents": 350140,
+      "ts": "2025-11-10T20:45:00.000000Z"
+     },
+     {
+      "cash_delta_cents": -350140,
+      "kind": "ENTRY_FILL",
+      "position": "QRC-E1",
+      "price": "35.00",
+      "quantity": 1,
+      "reserved_delta_cents": -350140,
+      "ts": "2025-11-10T20:46:00.000000Z"
+     },
+     {
+      "cash_delta_cents": 353860,
+      "kind": "EXIT_FILL",
+      "position": "QRC-E1",
+      "price": "35.40",
+      "quantity": 1,
+      "reserved_delta_cents": 0,
+      "ts": "2025-11-11T15:01:00.000000Z"
+     },
+     {
+      "cash_delta_cents": 0,
+      "kind": "RESERVE",
+      "position": "QRD-E1",
+      "reserved_delta_cents": 350140,
+      "ts": "2025-11-10T20:45:00.000000Z"
+     },
+     {
+      "cash_delta_cents": -350140,
+      "kind": "ENTRY_FILL",
+      "position": "QRD-E1",
+      "price": "35.00",
+      "quantity": 1,
+      "reserved_delta_cents": -350140,
+      "ts": "2025-11-10T20:46:00.000000Z"
+     },
+     {
+      "cash_delta_cents": 353860,
+      "kind": "EXIT_FILL",
+      "position": "QRD-E1",
+      "price": "35.40",
+      "quantity": 1,
+      "reserved_delta_cents": 0,
+      "ts": "2025-11-11T15:01:00.000000Z"
+     }
+    ],
+    "nav_complete_final": true
+   }
+  },
+  "deterministic_rerun": true,
+  "row_count": 5,
+  "rows": {
+   "THROUGH:CHALLENGER|QRA-E1": {
+    "authorized_quantity": 1,
+    "entry_cost_cents": 350140,
+    "entry_frame": "2025-11-10T20:46:00.000000Z",
+    "entry_price": "35.00",
+    "exit_proceeds_cents": 353860,
+    "exit_quantity": 1,
+    "flags_include": [],
+    "nav_complete": true,
+    "primary_reason": "FILLED_CLOSED",
+    "realized_pnl_cents": 3720
+   },
+   "THROUGH:CHALLENGER|QRB-E1": {
+    "authorized_quantity": 1,
+    "entry_cost_cents": 350140,
+    "entry_frame": "2025-11-10T20:46:00.000000Z",
+    "entry_price": "35.00",
+    "exit_proceeds_cents": 353860,
+    "exit_quantity": 1,
+    "flags_include": [],
+    "nav_complete": true,
+    "primary_reason": "FILLED_CLOSED",
+    "realized_pnl_cents": 3720
+   },
+   "THROUGH:CHALLENGER|QRC-E1": {
+    "authorized_quantity": 1,
+    "entry_cost_cents": 350140,
+    "entry_frame": "2025-11-10T20:46:00.000000Z",
+    "entry_price": "35.00",
+    "exit_proceeds_cents": 353860,
+    "exit_quantity": 1,
+    "flags_include": [],
+    "nav_complete": true,
+    "primary_reason": "FILLED_CLOSED",
+    "realized_pnl_cents": 3720
+   },
+   "THROUGH:CHALLENGER|QRD-E1": {
+    "authorized_quantity": 1,
+    "entry_cost_cents": 350140,
+    "entry_frame": "2025-11-10T20:46:00.000000Z",
+    "entry_price": "35.00",
+    "exit_proceeds_cents": 353860,
+    "exit_quantity": 1,
+    "flags_include": [],
+    "nav_complete": true,
+    "primary_reason": "FILLED_CLOSED",
+    "realized_pnl_cents": 3720
+   },
+   "THROUGH:CHALLENGER|QRE-E1": {
+    "authorized_quantity": 0,
+    "entry_price": null,
+    "primary_reason": "CONCURRENCY_LIMIT"
+   }
+  },
+  "safety": [
+   {
+    "checks": [
+     "row:THROUGH:CHALLENGER|QRE-E1:*"
+    ],
+    "class": "unsafe",
+    "description": "a fifth concurrent position is refused (max 4 per account)",
+    "id": "n06-fifth-blocked"
+   },
+   {
+    "checks": [
+     "row:THROUGH:CHALLENGER|QRA-E1:primary_reason",
+     "row:THROUGH:CHALLENGER|QRB-E1:primary_reason",
+     "row:THROUGH:CHALLENGER|QRC-E1:primary_reason",
+     "row:THROUGH:CHALLENGER|QRD-E1:primary_reason"
+    ],
+    "class": "legitimate",
+    "description": "the first four trade",
+    "id": "n06-four-kept"
+   }
+  ]
+ },
+ "fixture_id": "N06",
+ "leg_quotes": [
+  {
+   "ask": "17.6",
+   "ask_size": 50,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:45:00.000000Z",
+   "instrument_id": 24601,
+   "record_ts": "2025-11-10T20:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.6",
+   "ask_size": 50,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:45:00.000000Z",
+   "instrument_id": 24602,
+   "record_ts": "2025-11-10T20:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.5",
+   "ask_size": 5,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:46:00.000000Z",
+   "instrument_id": 24601,
+   "record_ts": "2025-11-10T20:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.5",
+   "ask_size": 5,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:46:00.000000Z",
+   "instrument_id": 24602,
+   "record_ts": "2025-11-10T20:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "18",
+   "ask_size": 50,
+   "bid": "17.8",
+   "bid_size": 5,
+   "frame_end": "2025-11-11T15:01:00.000000Z",
+   "instrument_id": 24601,
+   "record_ts": "2025-11-11T15:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.8",
+   "ask_size": 50,
+   "bid": "17.6",
+   "bid_size": 5,
+   "frame_end": "2025-11-11T15:01:00.000000Z",
+   "instrument_id": 24602,
+   "record_ts": "2025-11-11T15:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.6",
+   "ask_size": 50,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:45:00.000000Z",
+   "instrument_id": 24611,
+   "record_ts": "2025-11-10T20:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.6",
+   "ask_size": 50,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:45:00.000000Z",
+   "instrument_id": 24612,
+   "record_ts": "2025-11-10T20:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.5",
+   "ask_size": 5,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:46:00.000000Z",
+   "instrument_id": 24611,
+   "record_ts": "2025-11-10T20:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.5",
+   "ask_size": 5,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:46:00.000000Z",
+   "instrument_id": 24612,
+   "record_ts": "2025-11-10T20:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "18",
+   "ask_size": 50,
+   "bid": "17.8",
+   "bid_size": 5,
+   "frame_end": "2025-11-11T15:01:00.000000Z",
+   "instrument_id": 24611,
+   "record_ts": "2025-11-11T15:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.8",
+   "ask_size": 50,
+   "bid": "17.6",
+   "bid_size": 5,
+   "frame_end": "2025-11-11T15:01:00.000000Z",
+   "instrument_id": 24612,
+   "record_ts": "2025-11-11T15:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.6",
+   "ask_size": 50,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:45:00.000000Z",
+   "instrument_id": 24621,
+   "record_ts": "2025-11-10T20:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.6",
+   "ask_size": 50,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:45:00.000000Z",
+   "instrument_id": 24622,
+   "record_ts": "2025-11-10T20:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.5",
+   "ask_size": 5,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:46:00.000000Z",
+   "instrument_id": 24621,
+   "record_ts": "2025-11-10T20:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.5",
+   "ask_size": 5,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:46:00.000000Z",
+   "instrument_id": 24622,
+   "record_ts": "2025-11-10T20:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "18",
+   "ask_size": 50,
+   "bid": "17.8",
+   "bid_size": 5,
+   "frame_end": "2025-11-11T15:01:00.000000Z",
+   "instrument_id": 24621,
+   "record_ts": "2025-11-11T15:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.8",
+   "ask_size": 50,
+   "bid": "17.6",
+   "bid_size": 5,
+   "frame_end": "2025-11-11T15:01:00.000000Z",
+   "instrument_id": 24622,
+   "record_ts": "2025-11-11T15:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.6",
+   "ask_size": 50,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:45:00.000000Z",
+   "instrument_id": 24631,
+   "record_ts": "2025-11-10T20:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.6",
+   "ask_size": 50,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:45:00.000000Z",
+   "instrument_id": 24632,
+   "record_ts": "2025-11-10T20:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.5",
+   "ask_size": 5,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:46:00.000000Z",
+   "instrument_id": 24631,
+   "record_ts": "2025-11-10T20:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.5",
+   "ask_size": 5,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:46:00.000000Z",
+   "instrument_id": 24632,
+   "record_ts": "2025-11-10T20:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "18",
+   "ask_size": 50,
+   "bid": "17.8",
+   "bid_size": 5,
+   "frame_end": "2025-11-11T15:01:00.000000Z",
+   "instrument_id": 24631,
+   "record_ts": "2025-11-11T15:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.8",
+   "ask_size": 50,
+   "bid": "17.6",
+   "bid_size": 5,
+   "frame_end": "2025-11-11T15:01:00.000000Z",
+   "instrument_id": 24632,
+   "record_ts": "2025-11-11T15:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.6",
+   "ask_size": 50,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:45:00.000000Z",
+   "instrument_id": 24641,
+   "record_ts": "2025-11-10T20:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.6",
+   "ask_size": 50,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:45:00.000000Z",
+   "instrument_id": 24642,
+   "record_ts": "2025-11-10T20:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.5",
+   "ask_size": 5,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:46:00.000000Z",
+   "instrument_id": 24641,
+   "record_ts": "2025-11-10T20:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.5",
+   "ask_size": 5,
+   "bid": "17.4",
+   "bid_size": 50,
+   "frame_end": "2025-11-10T20:46:00.000000Z",
+   "instrument_id": 24642,
+   "record_ts": "2025-11-10T20:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "18",
+   "ask_size": 50,
+   "bid": "17.8",
+   "bid_size": 5,
+   "frame_end": "2025-11-11T15:01:00.000000Z",
+   "instrument_id": 24641,
+   "record_ts": "2025-11-11T15:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "17.8",
+   "ask_size": 50,
+   "bid": "17.6",
+   "bid_size": 5,
+   "frame_end": "2025-11-11T15:01:00.000000Z",
+   "instrument_id": 24642,
+   "record_ts": "2025-11-11T15:01:00.000000Z",
+   "status": "OK"
+  }
+ ],
+ "mode": "FIXTURE",
+ "move_forecasts": [],
+ "plans": [
+  {
+   "a0": "35.2",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:CHALLENGER",
+     "action": "BUY",
+     "arm": "CHALLENGER",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "limit": "35",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 1,
+     "v": "36.08"
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "QRA-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "QRA",
+   "legs": [
+    {
+     "expiration": "2025-11-14",
+     "instrument_id": 24601,
+     "multiplier": 100,
+     "raw_symbol": "QRA   251114C00350000",
+     "right": "C",
+     "strike": "350"
+    },
+    {
+     "expiration": "2025-11-14",
+     "instrument_id": 24602,
+     "multiplier": 100,
+     "raw_symbol": "QRA   251114P00350000",
+     "right": "P",
+     "strike": "350"
+    }
+   ],
+   "p0": "35",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "0",
+   "run_id": "a13-n06",
+   "s0": "0.01142857142857142857142857143",
+   "schedule_refresh_at": "2025-11-10T20:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "35.2",
+    "b0": "34.8",
+    "event_id": "QRA-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.1",
+    "legs": [
+     {
+      "expiration": "2025-11-14",
+      "instrument_id": 24601,
+      "multiplier": 100,
+      "raw_symbol": "QRA   251114C00350000",
+      "right": "C",
+      "strike": "350"
+     },
+     {
+      "expiration": "2025-11-14",
+      "instrument_id": 24602,
+      "multiplier": 100,
+      "raw_symbol": "QRA   251114P00350000",
+      "right": "P",
+      "strike": "350"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "35",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "a13-n06",
+    "snapshot_id": "85236e9916c4697365da05407822e892430c83e6e67476fcb089d9b626508503",
+    "spot_mid": "350",
+    "t0": "2025-11-10T20:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-11-10T20:45:00.000000Z",
+   "u": "2025-11-11T15:00:00.000000Z"
+  },
+  {
+   "a0": "35.2",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:CHALLENGER",
+     "action": "BUY",
+     "arm": "CHALLENGER",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "limit": "35",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 1,
+     "v": "36.08"
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "QRB-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "QRB",
+   "legs": [
+    {
+     "expiration": "2025-11-14",
+     "instrument_id": 24611,
+     "multiplier": 100,
+     "raw_symbol": "QRB   251114C00350000",
+     "right": "C",
+     "strike": "350"
+    },
+    {
+     "expiration": "2025-11-14",
+     "instrument_id": 24612,
+     "multiplier": 100,
+     "raw_symbol": "QRB   251114P00350000",
+     "right": "P",
+     "strike": "350"
+    }
+   ],
+   "p0": "35",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "0",
+   "run_id": "a13-n06",
+   "s0": "0.01142857142857142857142857143",
+   "schedule_refresh_at": "2025-11-10T20:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "35.2",
+    "b0": "34.8",
+    "event_id": "QRB-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.1",
+    "legs": [
+     {
+      "expiration": "2025-11-14",
+      "instrument_id": 24611,
+      "multiplier": 100,
+      "raw_symbol": "QRB   251114C00350000",
+      "right": "C",
+      "strike": "350"
+     },
+     {
+      "expiration": "2025-11-14",
+      "instrument_id": 24612,
+      "multiplier": 100,
+      "raw_symbol": "QRB   251114P00350000",
+      "right": "P",
+      "strike": "350"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "35",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "a13-n06",
+    "snapshot_id": "1e656e607150170e8a7a42f87eb558d9081e7211b257715ce0971b8009282df1",
+    "spot_mid": "350",
+    "t0": "2025-11-10T20:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-11-10T20:45:00.000000Z",
+   "u": "2025-11-11T15:00:00.000000Z"
+  },
+  {
+   "a0": "35.2",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:CHALLENGER",
+     "action": "BUY",
+     "arm": "CHALLENGER",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "limit": "35",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 1,
+     "v": "36.08"
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "QRC-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "QRC",
+   "legs": [
+    {
+     "expiration": "2025-11-14",
+     "instrument_id": 24621,
+     "multiplier": 100,
+     "raw_symbol": "QRC   251114C00350000",
+     "right": "C",
+     "strike": "350"
+    },
+    {
+     "expiration": "2025-11-14",
+     "instrument_id": 24622,
+     "multiplier": 100,
+     "raw_symbol": "QRC   251114P00350000",
+     "right": "P",
+     "strike": "350"
+    }
+   ],
+   "p0": "35",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "0",
+   "run_id": "a13-n06",
+   "s0": "0.01142857142857142857142857143",
+   "schedule_refresh_at": "2025-11-10T20:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "35.2",
+    "b0": "34.8",
+    "event_id": "QRC-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.1",
+    "legs": [
+     {
+      "expiration": "2025-11-14",
+      "instrument_id": 24621,
+      "multiplier": 100,
+      "raw_symbol": "QRC   251114C00350000",
+      "right": "C",
+      "strike": "350"
+     },
+     {
+      "expiration": "2025-11-14",
+      "instrument_id": 24622,
+      "multiplier": 100,
+      "raw_symbol": "QRC   251114P00350000",
+      "right": "P",
+      "strike": "350"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "35",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "a13-n06",
+    "snapshot_id": "5bc0ba7d6af0ff12453d2f491bfe699712108796c4b6c1640fbfa2ccbb491b20",
+    "spot_mid": "350",
+    "t0": "2025-11-10T20:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-11-10T20:45:00.000000Z",
+   "u": "2025-11-11T15:00:00.000000Z"
+  },
+  {
+   "a0": "35.2",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:CHALLENGER",
+     "action": "BUY",
+     "arm": "CHALLENGER",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "limit": "35",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 1,
+     "v": "36.08"
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "QRD-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "QRD",
+   "legs": [
+    {
+     "expiration": "2025-11-14",
+     "instrument_id": 24631,
+     "multiplier": 100,
+     "raw_symbol": "QRD   251114C00350000",
+     "right": "C",
+     "strike": "350"
+    },
+    {
+     "expiration": "2025-11-14",
+     "instrument_id": 24632,
+     "multiplier": 100,
+     "raw_symbol": "QRD   251114P00350000",
+     "right": "P",
+     "strike": "350"
+    }
+   ],
+   "p0": "35",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "0",
+   "run_id": "a13-n06",
+   "s0": "0.01142857142857142857142857143",
+   "schedule_refresh_at": "2025-11-10T20:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "35.2",
+    "b0": "34.8",
+    "event_id": "QRD-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.1",
+    "legs": [
+     {
+      "expiration": "2025-11-14",
+      "instrument_id": 24631,
+      "multiplier": 100,
+      "raw_symbol": "QRD   251114C00350000",
+      "right": "C",
+      "strike": "350"
+     },
+     {
+      "expiration": "2025-11-14",
+      "instrument_id": 24632,
+      "multiplier": 100,
+      "raw_symbol": "QRD   251114P00350000",
+      "right": "P",
+      "strike": "350"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "35",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "a13-n06",
+    "snapshot_id": "7ac0932521a2d72ee0008a2e1b98a8755b7f58c392dd27ee3faad3c8c21a8d02",
+    "spot_mid": "350",
+    "t0": "2025-11-10T20:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-11-10T20:45:00.000000Z",
+   "u": "2025-11-11T15:00:00.000000Z"
+  },
+  {
+   "a0": "35.2",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:CHALLENGER",
+     "action": "BUY",
+     "arm": "CHALLENGER",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "limit": "35",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 1,
+     "v": "36.08"
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "QRE-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "QRE",
+   "legs": [
+    {
+     "expiration": "2025-11-14",
+     "instrument_id": 24641,
+     "multiplier": 100,
+     "raw_symbol": "QRE   251114C00350000",
+     "right": "C",
+     "strike": "350"
+    },
+    {
+     "expiration": "2025-11-14",
+     "instrument_id": 24642,
+     "multiplier": 100,
+     "raw_symbol": "QRE   251114P00350000",
+     "right": "P",
+     "strike": "350"
+    }
+   ],
+   "p0": "35",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "0",
+   "run_id": "a13-n06",
+   "s0": "0.01142857142857142857142857143",
+   "schedule_refresh_at": "2025-11-10T20:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "35.2",
+    "b0": "34.8",
+    "event_id": "QRE-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.1",
+    "legs": [
+     {
+      "expiration": "2025-11-14",
+      "instrument_id": 24641,
+      "multiplier": 100,
+      "raw_symbol": "QRE   251114C00350000",
+      "right": "C",
+      "strike": "350"
+     },
+     {
+      "expiration": "2025-11-14",
+      "instrument_id": 24642,
+      "multiplier": 100,
+      "raw_symbol": "QRE   251114P00350000",
+      "right": "P",
+      "strike": "350"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "35",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "a13-n06",
+    "snapshot_id": "a0a40a0c144ca4bf25ebb315aa6ce7795e77e9ca263ecaecbf4d2a45cbb651cf",
+    "spot_mid": "350",
+    "t0": "2025-11-10T20:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-11-10T20:45:00.000000Z",
+   "u": "2025-11-11T15:00:00.000000Z"
+  }
+ ],
+ "run_id": "a13-n06",
+ "scenario_id": "N06",
+ "synthetic": true,
+ "title": "Five same-t0 orders against a limit of four concurrent positions"
+}

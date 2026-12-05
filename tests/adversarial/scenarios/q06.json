@@ -1,0 +1,289 @@
+{
+ "actual_releases": [],
+ "ambiguities": [],
+ "catalog": "Q06",
+ "config_overrides": {},
+ "daily_closes": [],
+ "description": "Entry fills; on N the put leg never prints a record (no carry across sessions): FILLED_OPEN, NAV incomplete, ROI not reported as complete.",
+ "events": [],
+ "expected": {
+  "accounts": {
+   "THROUGH:CHALLENGER": {
+    "fills": [
+     {
+      "event_id": "QDA-E1",
+      "frame_end": "2025-07-07T19:46:00.000000Z",
+      "price": "12.10",
+      "quantity": 3,
+      "side": "BUY"
+     }
+    ],
+    "final_cash_cents": 4636580,
+    "final_reserved_cents": 0,
+    "money_journal": [
+     {
+      "cash_delta_cents": 5000000,
+      "kind": "OPEN_ACCOUNT",
+      "position": null,
+      "reserved_delta_cents": 0,
+      "ts": null
+     },
+     {
+      "cash_delta_cents": 0,
+      "kind": "RESERVE",
+      "position": "QDA-E1",
+      "reserved_delta_cents": 363420,
+      "ts": "2025-07-07T19:45:00.000000Z"
+     },
+     {
+      "cash_delta_cents": -363420,
+      "kind": "ENTRY_FILL",
+      "position": "QDA-E1",
+      "price": "12.10",
+      "quantity": 3,
+      "reserved_delta_cents": -363420,
+      "ts": "2025-07-07T19:46:00.000000Z"
+     }
+    ],
+    "nav_complete_final": false
+   }
+  },
+  "deterministic_rerun": true,
+  "row_count": 1,
+  "rows": {
+   "THROUGH:CHALLENGER|QDA-E1": {
+    "authorized_quantity": 3,
+    "entry_cost_cents": 363420,
+    "entry_frame": "2025-07-07T19:46:00.000000Z",
+    "entry_price": "12.10",
+    "exit_proceeds_cents": 0,
+    "exit_quantity": 0,
+    "nav_complete": false,
+    "primary_reason": "FILLED_OPEN",
+    "realized_pnl_cents": 0
+   }
+  },
+  "safety": [
+   {
+    "checks": [
+     "acct:THROUGH:CHALLENGER:fills",
+     "row:THROUGH:CHALLENGER|QDA-E1:exit_quantity",
+     "row:THROUGH:CHALLENGER|QDA-E1:primary_reason"
+    ],
+    "class": "unsafe",
+    "description": "the put has no record on N: nothing is sold at the call bid alone and no bid is backfilled",
+    "id": "q06-no-imputed-exit"
+   },
+   {
+    "checks": [
+     "acct:THROUGH:CHALLENGER:nav_final",
+     "row:THROUGH:CHALLENGER|QDA-E1:nav_complete"
+    ],
+    "class": "unsafe",
+    "description": "NAV/ROI is not reported as complete",
+    "id": "q06-roi-not-complete"
+   },
+   {
+    "checks": [
+     "acct:THROUGH:CHALLENGER:money_journal",
+     "acct:THROUGH:CHALLENGER:final_cash"
+    ],
+    "class": "legitimate",
+    "description": "the entry fill stands",
+    "id": "q06-entry-kept"
+   }
+  ]
+ },
+ "fixture_id": "Q06",
+ "leg_quotes": [
+  {
+   "ask": "6.2",
+   "ask_size": 50,
+   "bid": "6",
+   "bid_size": 50,
+   "frame_end": "2025-07-07T19:45:00.000000Z",
+   "instrument_id": 20601,
+   "record_ts": "2025-07-07T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.1",
+   "ask_size": 50,
+   "bid": "5.9",
+   "bid_size": 50,
+   "frame_end": "2025-07-07T19:45:00.000000Z",
+   "instrument_id": 20602,
+   "record_ts": "2025-07-07T19:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6.1",
+   "ask_size": 10,
+   "bid": "6",
+   "bid_size": 50,
+   "frame_end": "2025-07-07T19:46:00.000000Z",
+   "instrument_id": 20601,
+   "record_ts": "2025-07-07T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "6",
+   "ask_size": 10,
+   "bid": "5.9",
+   "bid_size": 50,
+   "frame_end": "2025-07-07T19:46:00.000000Z",
+   "instrument_id": 20602,
+   "record_ts": "2025-07-07T19:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "7.2",
+   "ask_size": 20,
+   "bid": "7",
+   "bid_size": 20,
+   "frame_end": "2025-07-08T14:01:00.000000Z",
+   "instrument_id": 20601,
+   "record_ts": "2025-07-08T14:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "7.2",
+   "ask_size": 20,
+   "bid": "7",
+   "bid_size": 20,
+   "frame_end": "2025-07-08T14:02:00.000000Z",
+   "instrument_id": 20601,
+   "record_ts": "2025-07-08T14:02:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "7.2",
+   "ask_size": 20,
+   "bid": "7",
+   "bid_size": 20,
+   "frame_end": "2025-07-08T14:03:00.000000Z",
+   "instrument_id": 20601,
+   "record_ts": "2025-07-08T14:03:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "7.2",
+   "ask_size": 20,
+   "bid": "7",
+   "bid_size": 20,
+   "frame_end": "2025-07-08T14:04:00.000000Z",
+   "instrument_id": 20601,
+   "record_ts": "2025-07-08T14:04:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "7.2",
+   "ask_size": 20,
+   "bid": "7",
+   "bid_size": 20,
+   "frame_end": "2025-07-08T14:05:00.000000Z",
+   "instrument_id": 20601,
+   "record_ts": "2025-07-08T14:05:00.000000Z",
+   "status": "OK"
+  }
+ ],
+ "mode": "FIXTURE",
+ "move_forecasts": [],
+ "plans": [
+  {
+   "a0": "12.3",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:CHALLENGER",
+     "action": "BUY",
+     "arm": "CHALLENGER",
+     "flags": [
+      "ASK_ABOVE_LIMIT_AT_T0"
+     ],
+     "limit": "12.1",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 3,
+     "v": "12.5"
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "QDA-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "QDA",
+   "legs": [
+    {
+     "expiration": "2025-07-11",
+     "instrument_id": 20601,
+     "multiplier": 100,
+     "raw_symbol": "QDA   250711C00060000",
+     "right": "C",
+     "strike": "60"
+    },
+    {
+     "expiration": "2025-07-11",
+     "instrument_id": 20602,
+     "multiplier": 100,
+     "raw_symbol": "QDA   250711P00060000",
+     "right": "P",
+     "strike": "60"
+    }
+   ],
+   "p0": "12.1",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "0",
+   "run_id": "a13-q06",
+   "s0": "0.03305785123966942148760330579",
+   "schedule_refresh_at": "2025-07-07T19:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "12.3",
+    "b0": "11.9",
+    "event_id": "QDA-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.2016666666666666666666666667",
+    "legs": [
+     {
+      "expiration": "2025-07-11",
+      "instrument_id": 20601,
+      "multiplier": 100,
+      "raw_symbol": "QDA   250711C00060000",
+      "right": "C",
+      "strike": "60"
+     },
+     {
+      "expiration": "2025-07-11",
+      "instrument_id": 20602,
+      "multiplier": 100,
+      "raw_symbol": "QDA   250711P00060000",
+      "right": "P",
+      "strike": "60"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "12.1",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "a13-q06",
+    "snapshot_id": "e92391ce8de0b8992bef16f06d2525c9f407b04845906fd48a391304671b05b2",
+    "spot_mid": "60",
+    "t0": "2025-07-07T19:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-07-07T19:45:00.000000Z",
+   "u": "2025-07-08T14:00:00.000000Z"
+  }
+ ],
+ "run_id": "a13-q06",
+ "scenario_id": "Q06",
+ "synthetic": true,
+ "title": "One leg has no record at exit"
+}
