@@ -36,7 +36,7 @@ PRICE_IN_PER_MTOK = 0.75
 PRICE_OUT_PER_MTOK = 3.75
 GEMINI_CAP_USD = 15.0
 MAX_RETRIES = 4
-MAX_CONCURRENCY = 2
+MAX_CONCURRENCY = 3
 TIMEOUT_S = 240
 
 PROMPT_PATH = Path(__file__).parent / "prompts" / "move_forecaster_gemini_v1.txt"

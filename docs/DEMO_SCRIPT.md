@@ -82,11 +82,12 @@ each*.
 
 **Screen:** terminal on `model_comparison.md` (both tables), then the *Forecast scorecard* block of `scorecard.md`.
 
-> The move forecasts cover 40 events from October and November, all after the model's training cutoff. Claude
-> Opus 5.5 beat the historical baseline on weighted interval score, 0.0299 against 0.0320. The 80% interval of the
-> paired difference is entirely below zero, across 25 release dates. Gemini 3.8 Flash covered 16 events before its
-> free quota ran out. Claude is overconfident: its 80% intervals covered only 68%. Inside the sealed test block
-> the comparison has just 4 events. So the agent is **not promoted** to a pricing input.
+> The move forecasts cover 40 events from October and November, all after both models' training cutoffs. Claude
+> Opus 5.5 and Gemini 3.8 Flash got the same prompt and the same evidence. Both beat the historical baseline on
+> weighted interval score: 0.0299 and 0.0302 against 0.0320, with paired intervals entirely below zero across 25
+> release dates. Between the two models we can't tell a difference. Both are overconfident: their 80% intervals
+> covered only 68% and 72% of moves. It's 40 events, and inside the sealed test block just 4. So the agent is
+> **not promoted** to a pricing input.
 
 ## 2:30–3:00: sealed prospective forecasts and what would change the verdict
 
