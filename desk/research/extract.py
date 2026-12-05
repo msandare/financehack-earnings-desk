@@ -148,6 +148,14 @@ def find_g1_candidates(text: str) -> list[Candidate]:
             continue
         q, y = parse_quarter(span)
         out.append(Candidate(m.start(), m.end(), "COMP_SALES_GUIDANCE", q, y, "PCT_RANGE"))
+    for m in re.finditer(r"(?:first|second|third|fourth) quarter[^.%]{0,60}?expects?\s+(?:a\s+|an\s+)?comparable sales\s+"
+                         r"(?:decline|decrease|increase|growth|change)?\s*(?:of|in the range of|in a range of)\s+"
+                         r"\d+(?:\.\d+)?\s*(?:%|percent)?\s*(?:to|-)\s*\d+(?:\.\d+)?\s*(?:%|percent)", text, re.I):
+        span = m.group(0)
+        if _FY_RX.search(span):
+            continue
+        q, y = parse_quarter(span)
+        out.append(Candidate(m.start(), m.end(), "COMP_SALES_GUIDANCE", q, y, "PCT_RANGE"))
     # (e) quarterly EPS ranges (supplemental metric; reported as G1_EPS, never mixed into G1)
     for m in re.finditer(r"(?:first|second|third|fourth) quarter[^.]{0,160}?EPS\s*(?:\d\s+)?(?:of|to be|is expected to be)?\s*"
                          r"(?:approximately\s+|~)?\$\s?\d+\.\d+\s*(?:to|-)\s*\$\s?\d+\.\d+", text, re.I):
@@ -201,11 +209,14 @@ def prior_regular_release(tools: ResearchTools, issuer: str) -> tuple[Document |
 def extract_g1(tools: ResearchTools, issuer: str, release_date: date | None = None) -> tuple[FeatureResult, list[Claim]]:
     if issuer not in G1_ISSUERS:
         return FeatureResult("G1", None, "UNKNOWN", "NO_QUARTERLY_GUIDANCE"), []
-    doc, _ = prior_regular_release(tools, issuer)
+    doc, refs = prior_regular_release(tools, issuer)
     if isinstance(doc, ToolError):
         return FeatureResult("G1", None, SOURCE_UNAVAILABLE, doc.reason), []
     if doc is None:
-        return FeatureResult("G1", None, NO_MATCH, "no prior regular release before cutoff"), []
+        if not refs:  # nothing archived for this issuer before the cutoff: the source is unavailable to us
+            return FeatureResult("G1", None, SOURCE_UNAVAILABLE, "NO_ARCHIVED_RELEASE (EDGAR archive starts 2022-01)"), []
+        return FeatureResult("G1", None, NO_MATCH, "no prior regular release before cutoff",
+                             [r.doc_id for r in refs]), []
     if release_date is not None:
         age = (pd.Timestamp(release_date).date() - pd.Timestamp(doc.available_at).date()).days
         if age > MAX_PRIOR_RELEASE_AGE_DAYS:

@@ -21,10 +21,17 @@ def test_completed_search_without_guidance_is_no_match():
     assert f.evidence_ids == ["src-tgt"]  # the scoped search is cited
 
 
-def test_no_prior_release_is_no_match_not_unavailable():
+def test_no_archived_release_is_source_unavailable():
     s = build_store([("src-txn", "TXN", "earnings_release", "2026-03-01T20:05:00Z", TXN_Q3)])
     f, _ = extract_g1(ResearchTools(s, CUT), "TXN")
-    assert f.status == NO_MATCH
+    assert f.status == SOURCE_UNAVAILABLE
+
+
+def test_only_off_cycle_release_is_no_match():
+    off = "SYNTHETIC FIXTURE. Target announces executive leadership changes. MINNEAPOLIS, Feb 10, 2026."
+    s = build_store([("src-off", "TGT", "earnings_release", "2025-12-01T20:05:00Z", off)])
+    f, _ = extract_g1(ResearchTools(s, CUT), "TGT")
+    assert f.status == NO_MATCH and f.evidence_ids == ["src-off"]
 
 
 def test_cost_g1_unknown_by_rule():

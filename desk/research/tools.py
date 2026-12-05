@@ -285,3 +285,27 @@ class ResearchTools:
 
     def log_records(self) -> list[dict]:
         return [asdict(c) for c in self.log]
+
+
+class ResearchAsOfView:
+    """Partial AsOfView (desk.contracts) for research consumers: documents and resolved_events only.
+    spot/chain belong to the market-data provider and are deliberately absent from research."""
+
+    def __init__(self, tools: ResearchTools):
+        self._tools = tools
+
+    @property
+    def cutoff(self) -> pd.Timestamp:
+        return self._tools.cutoff
+
+    def documents(self, issuer: str, kinds: Sequence[str]) -> list:
+        return self._tools.list_documents(issuer, kinds)
+
+    def resolved_events(self, issuer: str | None) -> list:
+        return self._tools.past_releases(issuer) if issuer else []
+
+    def spot(self, issuer: str):
+        raise NotImplementedError("research has no market-data access")
+
+    def chain(self, issuer: str) -> list:
+        raise NotImplementedError("research has no market-data access")

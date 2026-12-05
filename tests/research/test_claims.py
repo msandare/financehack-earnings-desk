@@ -110,6 +110,9 @@ def test_parse_quarter():
     ("NXPI", NXPI_Q3, 0.2 / 3.3, "REVENUE_GUIDANCE", "Q4 2025"),
     ("WMT", WMT_Q2, 0.01 / 1.0425, "REVENUE_GROWTH_GUIDANCE", "Q3 FY2026"),
     ("TGT", TGT_Q1, 0.02 / 1.01, "COMP_SALES_GUIDANCE", "Q2 2024"),
+    ("TGT", "SYNTHETIC FIXTURE. Target Corporation Reports Fourth Quarter and Full-Year 2023 Earnings. March 5, 2024 "
+            "Guidance For first quarter 2024, the Company expects a comparable sales decline of 3 to 5 percent.",
+     0.02 / 0.96, "COMP_SALES_GUIDANCE", "Q1 2024"),
 ])
 def test_g1_extraction_cited_and_validated(issuer, text, expected, metric, period):
     s = build_store([(f"src-{issuer}", issuer, "earnings_release", "2025-01-01T12:00:00Z", text)])
