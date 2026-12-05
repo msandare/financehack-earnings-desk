@@ -1,6 +1,6 @@
 # AGENTS.md — earnings-options desk (TDD v2.1 rev3)
 
-Read this before you write code. The design is `FinanceHack Earnings Desk TDD and Implementation Plan (rev3).md`
+Read this before you write code. The design is `docs/TDD-v2.1-rev3.md`
 (section numbers below refer to it). Submission deadline 16:30 ET; no integration changes after 16:20.
 
 ## Setup
