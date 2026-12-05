@@ -1,0 +1,3827 @@
+{
+ "base": {
+  "name": "base",
+  "status": "RUN",
+  "verdict_inputs": {
+   "accounts": {
+    "RUNUP:ALWAYS_BUY": {
+     "closed": 5,
+     "economic_roi_pct": null,
+     "nav_complete": false,
+     "trading_roi_pct": null
+    },
+    "RUNUP:CASH": {
+     "closed": 0,
+     "economic_roi_pct": "0",
+     "nav_complete": true,
+     "trading_roi_pct": "0"
+    },
+    "RUNUP:CHALLENGER": {
+     "closed": 0,
+     "economic_roi_pct": "0",
+     "nav_complete": true,
+     "trading_roi_pct": "0"
+    },
+    "RUNUP:PRICE_ONLY": {
+     "closed": 0,
+     "economic_roi_pct": "0",
+     "nav_complete": true,
+     "trading_roi_pct": "0"
+    },
+    "RUNUP:RESEARCH": {
+     "closed": 0,
+     "economic_roi_pct": "0",
+     "nav_complete": true,
+     "trading_roi_pct": "0"
+    },
+    "THROUGH:ALWAYS_BUY": {
+     "closed": 7,
+     "economic_roi_pct": null,
+     "nav_complete": false,
+     "trading_roi_pct": null
+    },
+    "THROUGH:CASH": {
+     "closed": 0,
+     "economic_roi_pct": "0",
+     "nav_complete": true,
+     "trading_roi_pct": "0"
+    },
+    "THROUGH:CHALLENGER": {
+     "closed": 0,
+     "economic_roi_pct": "0",
+     "nav_complete": true,
+     "trading_roi_pct": "0"
+    },
+    "THROUGH:PRICE_ONLY": {
+     "closed": 0,
+     "economic_roi_pct": "0",
+     "nav_complete": true,
+     "trading_roi_pct": "0"
+    },
+    "THROUGH:RESEARCH": {
+     "closed": 1,
+     "economic_roi_pct": "5.1504",
+     "nav_complete": true,
+     "trading_roi_pct": "5.1504"
+    }
+   },
+   "comparisons": {
+    "RUNUP:ALWAYS_BUY-CASH": {
+     "arm": "ALWAYS_BUY",
+     "arm_economic_roi_pct": null,
+     "closed_arm": 5,
+     "closed_comparator": 0,
+     "comparator": "CASH",
+     "comparator_economic_roi_pct": "0",
+     "complete": false,
+     "diagnostic": {
+      "basis": "event_rows.csv",
+      "clusters": 10,
+      "events": 11,
+      "hi": "-1.2536",
+      "interval": "0.8",
+      "lo": "-3.52252",
+      "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+      "resamples": 2000,
+      "seed": 20261205,
+      "sum_pp": "-2.3476"
+     },
+     "hypothesis": "H2",
+     "point_pp": null,
+     "policy": "RUNUP"
+    },
+    "RUNUP:CHALLENGER-PRICE_ONLY": {
+     "arm": "CHALLENGER",
+     "arm_economic_roi_pct": "0",
+     "closed_arm": 0,
+     "closed_comparator": 0,
+     "comparator": "PRICE_ONLY",
+     "comparator_economic_roi_pct": "0",
+     "complete": true,
+     "diagnostic": {
+      "basis": "event_rows.csv",
+      "clusters": 10,
+      "events": 11,
+      "hi": "0",
+      "interval": "0.8",
+      "lo": "0",
+      "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+      "resamples": 2000,
+      "seed": 20261205,
+      "sum_pp": "0"
+     },
+     "hypothesis": "H3 (run-up, secondary)",
+     "point_pp": "0",
+     "policy": "RUNUP"
+    },
+    "RUNUP:PRICE_ONLY-CASH": {
+     "arm": "PRICE_ONLY",
+     "arm_economic_roi_pct": "0",
+     "closed_arm": 0,
+     "closed_comparator": 0,
+     "comparator": "CASH",
+     "comparator_economic_roi_pct": "0",
+     "complete": true,
+     "diagnostic": {
+      "basis": "event_rows.csv",
+      "clusters": 10,
+      "events": 11,
+      "hi": "0",
+      "interval": "0.8",
+      "lo": "0",
+      "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+      "resamples": 2000,
+      "seed": 20261205,
+      "sum_pp": "0"
+     },
+     "hypothesis": "H2 secondary",
+     "point_pp": "0",
+     "policy": "RUNUP"
+    },
+    "RUNUP:RESEARCH-CHALLENGER": {
+     "arm": "RESEARCH",
+     "arm_economic_roi_pct": "0",
+     "closed_arm": 0,
+     "closed_comparator": 0,
+     "comparator": "CHALLENGER",
+     "comparator_economic_roi_pct": "0",
+     "complete": true,
+     "diagnostic": {
+      "basis": "event_rows.csv",
+      "clusters": 10,
+      "events": 11,
+      "hi": "0",
+      "interval": "0.8",
+      "lo": "0",
+      "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+      "resamples": 2000,
+      "seed": 20261205,
+      "sum_pp": "0"
+     },
+     "hypothesis": "Research diagnostic",
+     "point_pp": "0",
+     "policy": "RUNUP"
+    },
+    "THROUGH:ALWAYS_BUY-CASH": {
+     "arm": "ALWAYS_BUY",
+     "arm_economic_roi_pct": null,
+     "closed_arm": 7,
+     "closed_comparator": 0,
+     "comparator": "CASH",
+     "comparator_economic_roi_pct": "0",
+     "complete": false,
+     "diagnostic": {
+      "basis": "event_rows.csv",
+      "clusters": 10,
+      "events": 11,
+      "hi": "-0.0196",
+      "interval": "0.8",
+      "lo": "-21.37932",
+      "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+      "resamples": 2000,
+      "seed": 20261205,
+      "sum_pp": "-11.3152"
+     },
+     "hypothesis": "Always-buy (through-release)",
+     "point_pp": null,
+     "policy": "THROUGH"
+    },
+    "THROUGH:CHALLENGER-PRICE_ONLY": {
+     "arm": "CHALLENGER",
+     "arm_economic_roi_pct": "0",
+     "closed_arm": 0,
+     "closed_comparator": 0,
+     "comparator": "PRICE_ONLY",
+     "comparator_economic_roi_pct": "0",
+     "complete": true,
+     "diagnostic": {
+      "basis": "event_rows.csv",
+      "clusters": 10,
+      "events": 11,
+      "hi": "0",
+      "interval": "0.8",
+      "lo": "0",
+      "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+      "resamples": 2000,
+      "seed": 20261205,
+      "sum_pp": "0"
+     },
+     "hypothesis": "H3",
+     "point_pp": "0",
+     "policy": "THROUGH"
+    },
+    "THROUGH:PRICE_ONLY-CASH": {
+     "arm": "PRICE_ONLY",
+     "arm_economic_roi_pct": "0",
+     "closed_arm": 0,
+     "closed_comparator": 0,
+     "comparator": "CASH",
+     "comparator_economic_roi_pct": "0",
+     "complete": true,
+     "diagnostic": {
+      "basis": "event_rows.csv",
+      "clusters": 10,
+      "events": 11,
+      "hi": "0",
+      "interval": "0.8",
+      "lo": "0",
+      "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+      "resamples": 2000,
+      "seed": 20261205,
+      "sum_pp": "0"
+     },
+     "hypothesis": "Price-only (through-release)",
+     "point_pp": "0",
+     "policy": "THROUGH"
+    },
+    "THROUGH:RESEARCH-CHALLENGER": {
+     "arm": "RESEARCH",
+     "arm_economic_roi_pct": "5.1504",
+     "closed_arm": 1,
+     "closed_comparator": 0,
+     "comparator": "CHALLENGER",
+     "comparator_economic_roi_pct": "0",
+     "complete": true,
+     "diagnostic": {
+      "basis": "event_rows.csv",
+      "clusters": 10,
+      "events": 11,
+      "hi": "10.3008",
+      "interval": "0.8",
+      "lo": "0",
+      "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+      "resamples": 2000,
+      "seed": 20261205,
+      "sum_pp": "5.1504"
+     },
+     "hypothesis": "Research diagnostic",
+     "point_pp": "5.1504",
+     "policy": "THROUGH"
+    }
+   }
+  }
+ },
+ "run_id": "historical-test-20261205T175452Z",
+ "variants": [
+  {
+   "journal_hash": "3d33f1bba2babebfda1708bea64ec664ba3708388496aabd6e59f571a7b1b44d",
+   "name": "fill_delay_1",
+   "run_dir": "/local/home/oliaalex/desk_runs_official/historical-test-20261205T175452Z/stress/fill_delay_1",
+   "spec": {
+    "exclude_event_ids": [],
+    "exclude_issuers": [],
+    "fee_multiplier": "1",
+    "fill_delay_frames": 1,
+    "half_spread_widen": "0",
+    "research_cost_multiplier": "1"
+   },
+   "status": "RUN",
+   "verdict_inputs": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "closed": 5,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "RUNUP:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:ALWAYS_BUY": {
+      "closed": 7,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "THROUGH:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:RESEARCH": {
+      "closed": 1,
+      "economic_roi_pct": "5.1504",
+      "nav_complete": true,
+      "trading_roi_pct": "5.1504"
+     }
+    },
+    "comparisons": {
+     "RUNUP:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 5,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "-1.158",
+       "interval": "0.8",
+       "lo": "-3.4076",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-2.2496"
+      },
+      "hypothesis": "H2",
+      "point_pp": null,
+      "policy": "RUNUP"
+     },
+     "RUNUP:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3 (run-up, secondary)",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H2 secondary",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "THROUGH:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 7,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0.0604",
+       "interval": "0.8",
+       "lo": "-21.30892",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-11.2672"
+      },
+      "hypothesis": "Always-buy (through-release)",
+      "point_pp": null,
+      "policy": "THROUGH"
+     },
+     "THROUGH:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Price-only (through-release)",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "5.1504",
+      "closed_arm": 1,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "10.3008",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "5.1504"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "5.1504",
+      "policy": "THROUGH"
+     }
+    }
+   }
+  },
+  {
+   "journal_hash": "da8e00ce85ee43e74ce07754e02821e2a49a2a663ecf92acec3a5285a30b980b",
+   "name": "fill_delay_2",
+   "run_dir": "/local/home/oliaalex/desk_runs_official/historical-test-20261205T175452Z/stress/fill_delay_2",
+   "spec": {
+    "exclude_event_ids": [],
+    "exclude_issuers": [],
+    "fee_multiplier": "1",
+    "fill_delay_frames": 2,
+    "half_spread_widen": "0",
+    "research_cost_multiplier": "1"
+   },
+   "status": "RUN",
+   "verdict_inputs": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "closed": 5,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "RUNUP:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:ALWAYS_BUY": {
+      "closed": 7,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "THROUGH:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:RESEARCH": {
+      "closed": 1,
+      "economic_roi_pct": "5.1504",
+      "nav_complete": true,
+      "trading_roi_pct": "5.1504"
+     }
+    },
+    "comparisons": {
+     "RUNUP:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 5,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "-1.238",
+       "interval": "0.8",
+       "lo": "-3.52192",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-2.3436"
+      },
+      "hypothesis": "H2",
+      "point_pp": null,
+      "policy": "RUNUP"
+     },
+     "RUNUP:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3 (run-up, secondary)",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H2 secondary",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "THROUGH:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 7,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "-0.3616",
+       "interval": "0.8",
+       "lo": "-21.50208",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-11.4512"
+      },
+      "hypothesis": "Always-buy (through-release)",
+      "point_pp": null,
+      "policy": "THROUGH"
+     },
+     "THROUGH:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Price-only (through-release)",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "5.1504",
+      "closed_arm": 1,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "10.3008",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "5.1504"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "5.1504",
+      "policy": "THROUGH"
+     }
+    }
+   }
+  },
+  {
+   "journal_hash": "ee67cddc7e40d07c894ee7b9f4cc7ab96bf84b658fad928ac654555247ddf683",
+   "name": "spread_widen_25",
+   "run_dir": "/local/home/oliaalex/desk_runs_official/historical-test-20261205T175452Z/stress/spread_widen_25",
+   "spec": {
+    "exclude_event_ids": [],
+    "exclude_issuers": [],
+    "fee_multiplier": "1",
+    "fill_delay_frames": 0,
+    "half_spread_widen": "0.25",
+    "research_cost_multiplier": "1"
+   },
+   "status": "RUN",
+   "verdict_inputs": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "closed": 5,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "RUNUP:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:ALWAYS_BUY": {
+      "closed": 4,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "THROUGH:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     }
+    },
+    "comparisons": {
+     "RUNUP:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 5,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "-1.4932",
+       "interval": "0.8",
+       "lo": "-4.132",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-2.7776"
+      },
+      "hypothesis": "H2",
+      "point_pp": null,
+      "policy": "RUNUP"
+     },
+     "RUNUP:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3 (run-up, secondary)",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H2 secondary",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "THROUGH:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 4,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "-6.992",
+       "interval": "0.8",
+       "lo": "-21.638",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-14.206"
+      },
+      "hypothesis": "Always-buy (through-release)",
+      "point_pp": null,
+      "policy": "THROUGH"
+     },
+     "THROUGH:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Price-only (through-release)",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": null,
+      "policy": "THROUGH"
+     }
+    }
+   }
+  },
+  {
+   "journal_hash": "f2eff5b4ee80c24e53d675ea896b34fc8e651c330ecef763e87d2f80ee97bc4c",
+   "name": "spread_widen_50",
+   "run_dir": "/local/home/oliaalex/desk_runs_official/historical-test-20261205T175452Z/stress/spread_widen_50",
+   "spec": {
+    "exclude_event_ids": [],
+    "exclude_issuers": [],
+    "fee_multiplier": "1",
+    "fill_delay_frames": 0,
+    "half_spread_widen": "0.5",
+    "research_cost_multiplier": "1"
+   },
+   "status": "RUN",
+   "verdict_inputs": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "closed": 5,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "RUNUP:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:ALWAYS_BUY": {
+      "closed": 4,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "THROUGH:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     }
+    },
+    "comparisons": {
+     "RUNUP:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 5,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "-1.7492",
+       "interval": "0.8",
+       "lo": "-4.63752",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-3.1536"
+      },
+      "hypothesis": "H2",
+      "point_pp": null,
+      "policy": "RUNUP"
+     },
+     "RUNUP:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3 (run-up, secondary)",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H2 secondary",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "THROUGH:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 4,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "-7.196",
+       "interval": "0.8",
+       "lo": "-22.428",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-14.784"
+      },
+      "hypothesis": "Always-buy (through-release)",
+      "point_pp": null,
+      "policy": "THROUGH"
+     },
+     "THROUGH:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Price-only (through-release)",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": null,
+      "policy": "THROUGH"
+     }
+    }
+   }
+  },
+  {
+   "journal_hash": "4159eab7da7d1a55feb49bc13dc380b33bda704dd01c284b99a314dd546f3cb1",
+   "name": "fees_x2",
+   "run_dir": "/local/home/oliaalex/desk_runs_official/historical-test-20261205T175452Z/stress/fees_x2",
+   "spec": {
+    "exclude_event_ids": [],
+    "exclude_issuers": [],
+    "fee_multiplier": "2",
+    "fill_delay_frames": 0,
+    "half_spread_widen": "0",
+    "research_cost_multiplier": "1"
+   },
+   "status": "RUN",
+   "verdict_inputs": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "closed": 5,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "RUNUP:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:ALWAYS_BUY": {
+      "closed": 7,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "THROUGH:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:RESEARCH": {
+      "closed": 1,
+      "economic_roi_pct": "5.1168",
+      "nav_complete": true,
+      "trading_roi_pct": "5.1168"
+     }
+    },
+    "comparisons": {
+     "RUNUP:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 5,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "-1.2996",
+       "interval": "0.8",
+       "lo": "-3.6608",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-2.4372"
+      },
+      "hypothesis": "H2",
+      "point_pp": null,
+      "policy": "RUNUP"
+     },
+     "RUNUP:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3 (run-up, secondary)",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H2 secondary",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "THROUGH:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 7,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "-0.1372",
+       "interval": "0.8",
+       "lo": "-21.4644",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-11.4104"
+      },
+      "hypothesis": "Always-buy (through-release)",
+      "point_pp": null,
+      "policy": "THROUGH"
+     },
+     "THROUGH:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Price-only (through-release)",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "5.1168",
+      "closed_arm": 1,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "10.2336",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "5.1168"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "5.1168",
+      "policy": "THROUGH"
+     }
+    }
+   }
+  },
+  {
+   "journal_hash": "f4b7ca09fab0111d68c0f5d784ecaaa3ec4a34c0fad5b007cb5fd7e18b0d55da",
+   "name": "largest_winner_removed:WMT-2027Q2",
+   "run_dir": "/local/home/oliaalex/desk_runs_official/historical-test-20261205T175452Z/stress/largest_winner_removed_WMT-2027Q2",
+   "spec": {
+    "exclude_event_ids": [
+     "WMT-2027Q2"
+    ],
+    "exclude_issuers": [],
+    "fee_multiplier": "1",
+    "fill_delay_frames": 0,
+    "half_spread_widen": "0",
+    "research_cost_multiplier": "1"
+   },
+   "status": "RUN",
+   "verdict_inputs": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "closed": 4,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "RUNUP:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:ALWAYS_BUY": {
+      "closed": 6,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "THROUGH:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     }
+    },
+    "comparisons": {
+     "RUNUP:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 4,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "-0.878",
+       "interval": "0.8",
+       "lo": "-3.294",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-2.086"
+      },
+      "hypothesis": "H2",
+      "point_pp": null,
+      "policy": "RUNUP"
+     },
+     "RUNUP:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3 (run-up, secondary)",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H2 secondary",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "THROUGH:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 6,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "-10.0776",
+       "interval": "0.8",
+       "lo": "-23.0636",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-16.4656"
+      },
+      "hypothesis": "Always-buy (through-release)",
+      "point_pp": null,
+      "policy": "THROUGH"
+     },
+     "THROUGH:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Price-only (through-release)",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     }
+    }
+   }
+  },
+  {
+   "journal_hash": "11d9c832e2c70bd5f340d2c2bfb1a289c595142d7b23a7a5463065c0b6cfde96",
+   "name": "leave_out_issuer:ADI",
+   "run_dir": "/local/home/oliaalex/desk_runs_official/historical-test-20261205T175452Z/stress/leave_out_issuer_ADI",
+   "spec": {
+    "exclude_event_ids": [],
+    "exclude_issuers": [
+     "ADI"
+    ],
+    "fee_multiplier": "1",
+    "fill_delay_frames": 0,
+    "half_spread_widen": "0",
+    "research_cost_multiplier": "1"
+   },
+   "status": "RUN",
+   "verdict_inputs": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "closed": 5,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "RUNUP:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:ALWAYS_BUY": {
+      "closed": 6,
+      "economic_roi_pct": "-9.1096",
+      "nav_complete": true,
+      "trading_roi_pct": "-9.1096"
+     },
+     "THROUGH:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:RESEARCH": {
+      "closed": 1,
+      "economic_roi_pct": "5.1504",
+      "nav_complete": true,
+      "trading_roi_pct": "5.1504"
+     }
+    },
+    "comparisons": {
+     "RUNUP:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 5,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "-1.3544",
+       "interval": "0.8",
+       "lo": "-3.45296",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-2.3476"
+      },
+      "hypothesis": "H2",
+      "point_pp": null,
+      "policy": "RUNUP"
+     },
+     "RUNUP:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3 (run-up, secondary)",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H2 secondary",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "THROUGH:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": "-9.1096",
+      "closed_arm": 6,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "1.51",
+       "interval": "0.8",
+       "lo": "-18.7984",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-9.1096"
+      },
+      "hypothesis": "Always-buy (through-release)",
+      "point_pp": "-9.1096",
+      "policy": "THROUGH"
+     },
+     "THROUGH:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Price-only (through-release)",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "5.1504",
+      "closed_arm": 1,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "10.3008",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "5.1504"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "5.1504",
+      "policy": "THROUGH"
+     }
+    }
+   }
+  },
+  {
+   "journal_hash": "81ca217ad4587d25f9fd20399da78ec3f0bdb2c36703781056d1c049380b821d",
+   "name": "leave_out_issuer:COST",
+   "run_dir": "/local/home/oliaalex/desk_runs_official/historical-test-20261205T175452Z/stress/leave_out_issuer_COST",
+   "spec": {
+    "exclude_event_ids": [],
+    "exclude_issuers": [
+     "COST"
+    ],
+    "fee_multiplier": "1",
+    "fill_delay_frames": 0,
+    "half_spread_widen": "0",
+    "research_cost_multiplier": "1"
+   },
+   "status": "RUN",
+   "verdict_inputs": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "closed": 4,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "RUNUP:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:ALWAYS_BUY": {
+      "closed": 6,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "THROUGH:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:RESEARCH": {
+      "closed": 1,
+      "economic_roi_pct": "5.1504",
+      "nav_complete": true,
+      "trading_roi_pct": "5.1504"
+     }
+    },
+    "comparisons": {
+     "RUNUP:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 4,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "-0.84344",
+       "interval": "0.8",
+       "lo": "-3.00024",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-1.892"
+      },
+      "hypothesis": "H2",
+      "point_pp": null,
+      "policy": "RUNUP"
+     },
+     "RUNUP:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3 (run-up, secondary)",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H2 secondary",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "THROUGH:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 6,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "2.2748",
+       "interval": "0.8",
+       "lo": "-18.5252",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-8.6496"
+      },
+      "hypothesis": "Always-buy (through-release)",
+      "point_pp": null,
+      "policy": "THROUGH"
+     },
+     "THROUGH:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Price-only (through-release)",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "5.1504",
+      "closed_arm": 1,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 10,
+       "hi": "10.3008",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "5.1504"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "5.1504",
+      "policy": "THROUGH"
+     }
+    }
+   }
+  },
+  {
+   "journal_hash": "fc00415bdd83d0bd82f36adfcabf3716a38ea68a6d9d74376d1d57c958efdea4",
+   "name": "leave_out_issuer:NXPI",
+   "run_dir": "/local/home/oliaalex/desk_runs_official/historical-test-20261205T175452Z/stress/leave_out_issuer_NXPI",
+   "spec": {
+    "exclude_event_ids": [],
+    "exclude_issuers": [
+     "NXPI"
+    ],
+    "fee_multiplier": "1",
+    "fill_delay_frames": 0,
+    "half_spread_widen": "0",
+    "research_cost_multiplier": "1"
+   },
+   "status": "RUN",
+   "verdict_inputs": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "closed": 5,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "RUNUP:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:ALWAYS_BUY": {
+      "closed": 7,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "THROUGH:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:RESEARCH": {
+      "closed": 1,
+      "economic_roi_pct": "5.1504",
+      "nav_complete": true,
+      "trading_roi_pct": "5.1504"
+     }
+    },
+    "comparisons": {
+     "RUNUP:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 5,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "-1.3556",
+       "interval": "0.8",
+       "lo": "-3.33768",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-2.3476"
+      },
+      "hypothesis": "H2",
+      "point_pp": null,
+      "policy": "RUNUP"
+     },
+     "RUNUP:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3 (run-up, secondary)",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H2 secondary",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "THROUGH:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 7,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0.2232",
+       "interval": "0.8",
+       "lo": "-21.4148",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-11.3152"
+      },
+      "hypothesis": "Always-buy (through-release)",
+      "point_pp": null,
+      "policy": "THROUGH"
+     },
+     "THROUGH:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Price-only (through-release)",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "5.1504",
+      "closed_arm": 1,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "10.3008",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "5.1504"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "5.1504",
+      "policy": "THROUGH"
+     }
+    }
+   }
+  },
+  {
+   "journal_hash": "19369094d580d431366936d29f04d502ce83e57c8f1a27859053caf8910bf15a",
+   "name": "leave_out_issuer:TGT",
+   "run_dir": "/local/home/oliaalex/desk_runs_official/historical-test-20261205T175452Z/stress/leave_out_issuer_TGT",
+   "spec": {
+    "exclude_event_ids": [],
+    "exclude_issuers": [
+     "TGT"
+    ],
+    "fee_multiplier": "1",
+    "fill_delay_frames": 0,
+    "half_spread_widen": "0",
+    "research_cost_multiplier": "1"
+   },
+   "status": "RUN",
+   "verdict_inputs": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "closed": 3,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "RUNUP:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:ALWAYS_BUY": {
+      "closed": 6,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "THROUGH:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:RESEARCH": {
+      "closed": 1,
+      "economic_roi_pct": "5.1504",
+      "nav_complete": true,
+      "trading_roi_pct": "5.1504"
+     }
+    },
+    "comparisons": {
+     "RUNUP:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 3,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "-0.4556",
+       "interval": "0.8",
+       "lo": "-1.8568",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-1.1396"
+      },
+      "hypothesis": "H2",
+      "point_pp": null,
+      "policy": "RUNUP"
+     },
+     "RUNUP:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3 (run-up, secondary)",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H2 secondary",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "THROUGH:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 6,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "0.7124",
+       "interval": "0.8",
+       "lo": "-19.4866",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-9.7984"
+      },
+      "hypothesis": "Always-buy (through-release)",
+      "point_pp": null,
+      "policy": "THROUGH"
+     },
+     "THROUGH:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Price-only (through-release)",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "5.1504",
+      "closed_arm": 1,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 9,
+       "events": 9,
+       "hi": "10.3008",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "5.1504"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "5.1504",
+      "policy": "THROUGH"
+     }
+    }
+   }
+  },
+  {
+   "journal_hash": "19d2fae98dafd0fefcbf11b5a1dea306b5f9ed88cdc777f7fc9f68feaf956d70",
+   "name": "leave_out_issuer:TXN",
+   "run_dir": "/local/home/oliaalex/desk_runs_official/historical-test-20261205T175452Z/stress/leave_out_issuer_TXN",
+   "spec": {
+    "exclude_event_ids": [],
+    "exclude_issuers": [
+     "TXN"
+    ],
+    "fee_multiplier": "1",
+    "fill_delay_frames": 0,
+    "half_spread_widen": "0",
+    "research_cost_multiplier": "1"
+   },
+   "status": "RUN",
+   "verdict_inputs": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "closed": 5,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "RUNUP:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:ALWAYS_BUY": {
+      "closed": 5,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "THROUGH:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:RESEARCH": {
+      "closed": 1,
+      "economic_roi_pct": "5.1504",
+      "nav_complete": true,
+      "trading_roi_pct": "5.1504"
+     }
+    },
+    "comparisons": {
+     "RUNUP:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 5,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "-1.3556",
+       "interval": "0.8",
+       "lo": "-3.33768",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-2.3476"
+      },
+      "hypothesis": "H2",
+      "point_pp": null,
+      "policy": "RUNUP"
+     },
+     "RUNUP:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3 (run-up, secondary)",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H2 secondary",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "THROUGH:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 5,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "5.16944",
+       "interval": "0.8",
+       "lo": "-14.9728",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-5.34"
+      },
+      "hypothesis": "Always-buy (through-release)",
+      "point_pp": null,
+      "policy": "THROUGH"
+     },
+     "THROUGH:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Price-only (through-release)",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "5.1504",
+      "closed_arm": 1,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "10.3008",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "5.1504"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "5.1504",
+      "policy": "THROUGH"
+     }
+    }
+   }
+  },
+  {
+   "journal_hash": "ca977e67ce52988c67e81e06523fe600bac52a23fe76acafae3acf643431a9f6",
+   "name": "leave_out_issuer:WMT",
+   "run_dir": "/local/home/oliaalex/desk_runs_official/historical-test-20261205T175452Z/stress/leave_out_issuer_WMT",
+   "spec": {
+    "exclude_event_ids": [],
+    "exclude_issuers": [
+     "WMT"
+    ],
+    "fee_multiplier": "1",
+    "fill_delay_frames": 0,
+    "half_spread_widen": "0",
+    "research_cost_multiplier": "1"
+   },
+   "status": "RUN",
+   "verdict_inputs": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "closed": 3,
+      "economic_roi_pct": "-1.6636",
+      "nav_complete": true,
+      "trading_roi_pct": "-1.6636"
+     },
+     "RUNUP:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:ALWAYS_BUY": {
+      "closed": 5,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "THROUGH:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     }
+    },
+    "comparisons": {
+     "RUNUP:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": "-1.6636",
+      "closed_arm": 3,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "-0.7536",
+       "interval": "0.8",
+       "lo": "-2.8716",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-1.6636"
+      },
+      "hypothesis": "H2",
+      "point_pp": "-1.6636",
+      "policy": "RUNUP"
+     },
+     "RUNUP:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3 (run-up, secondary)",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H2 secondary",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "THROUGH:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 5,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "-6.388",
+       "interval": "0.8",
+       "lo": "-18.3384",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-12.3632"
+      },
+      "hypothesis": "Always-buy (through-release)",
+      "point_pp": null,
+      "policy": "THROUGH"
+     },
+     "THROUGH:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Price-only (through-release)",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 8,
+       "events": 9,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     }
+    }
+   }
+  },
+  {
+   "journal_hash": "79420058158333c04704bfe8cf21e58391c98124c333ceb4ac645d7028df5e2b",
+   "name": "research_cost_x2",
+   "run_dir": "/local/home/oliaalex/desk_runs_official/historical-test-20261205T175452Z/stress/research_cost_x2",
+   "spec": {
+    "exclude_event_ids": [],
+    "exclude_issuers": [],
+    "fee_multiplier": "1",
+    "fill_delay_frames": 0,
+    "half_spread_widen": "0",
+    "research_cost_multiplier": "2"
+   },
+   "status": "RUN",
+   "verdict_inputs": {
+    "accounts": {
+     "RUNUP:ALWAYS_BUY": {
+      "closed": 5,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "RUNUP:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "RUNUP:RESEARCH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:ALWAYS_BUY": {
+      "closed": 7,
+      "economic_roi_pct": null,
+      "nav_complete": false,
+      "trading_roi_pct": null
+     },
+     "THROUGH:CASH": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:CHALLENGER": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:PRICE_ONLY": {
+      "closed": 0,
+      "economic_roi_pct": "0",
+      "nav_complete": true,
+      "trading_roi_pct": "0"
+     },
+     "THROUGH:RESEARCH": {
+      "closed": 1,
+      "economic_roi_pct": "5.1504",
+      "nav_complete": true,
+      "trading_roi_pct": "5.1504"
+     }
+    },
+    "comparisons": {
+     "RUNUP:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 5,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "-1.2536",
+       "interval": "0.8",
+       "lo": "-3.52252",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-2.3476"
+      },
+      "hypothesis": "H2",
+      "point_pp": null,
+      "policy": "RUNUP"
+     },
+     "RUNUP:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3 (run-up, secondary)",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H2 secondary",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "RUNUP:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "0",
+      "policy": "RUNUP"
+     },
+     "THROUGH:ALWAYS_BUY-CASH": {
+      "arm": "ALWAYS_BUY",
+      "arm_economic_roi_pct": null,
+      "closed_arm": 7,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": false,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "-0.0196",
+       "interval": "0.8",
+       "lo": "-21.37932",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "-11.3152"
+      },
+      "hypothesis": "Always-buy (through-release)",
+      "point_pp": null,
+      "policy": "THROUGH"
+     },
+     "THROUGH:CHALLENGER-PRICE_ONLY": {
+      "arm": "CHALLENGER",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "PRICE_ONLY",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "H3",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:PRICE_ONLY-CASH": {
+      "arm": "PRICE_ONLY",
+      "arm_economic_roi_pct": "0",
+      "closed_arm": 0,
+      "closed_comparator": 0,
+      "comparator": "CASH",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "0",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "0"
+      },
+      "hypothesis": "Price-only (through-release)",
+      "point_pp": "0",
+      "policy": "THROUGH"
+     },
+     "THROUGH:RESEARCH-CHALLENGER": {
+      "arm": "RESEARCH",
+      "arm_economic_roi_pct": "5.1504",
+      "closed_arm": 1,
+      "closed_comparator": 0,
+      "comparator": "CHALLENGER",
+      "comparator_economic_roi_pct": "0",
+      "complete": true,
+      "diagnostic": {
+       "basis": "event_rows.csv",
+       "clusters": 10,
+       "events": 11,
+       "hi": "10.3008",
+       "interval": "0.8",
+       "lo": "0",
+       "note": "paired event-level diagnostic; not uncertainty of the chronological ROI",
+       "resamples": 2000,
+       "seed": 20261205,
+       "sum_pp": "5.1504"
+      },
+      "hypothesis": "Research diagnostic",
+      "point_pp": "5.1504",
+      "policy": "THROUGH"
+     }
+    }
+   }
+  },
+  {
+   "detail": "plans carry 18 INFERRED-timing opportunities; adding INFERRED rows needs A5 plans",
+   "name": "timing_add_inferred",
+   "status": "requires decision-provider rerun"
+  },
+  {
+   "detail": "4 plans have 0.08 < s0 <= 0.25; funded decisions for them need A5 plans",
+   "name": "spread_filter_0.25",
+   "status": "requires decision-provider rerun"
+  }
+ ]
+}

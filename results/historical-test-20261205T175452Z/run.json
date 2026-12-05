@@ -1,0 +1,70 @@
+{
+  "adapters": {
+    "decision_store": {
+      "durable": true,
+      "impl": "sqlite"
+    },
+    "quotes": {
+      "durable": true,
+      "impl": "desk.lake.sources"
+    }
+  },
+  "config_hash": "fe3c68f2be915df7e07249c441e0456d8fdfd4d41970dedf28f111bb855bdefa",
+  "created_at": "2026-12-05T17:55:03.605524Z",
+  "data_manifest_hash": "dd9ee0d8c138d07162fccb5d8c516347bf078cfb0e4bc92a755140ab6c362bd0",
+  "git_sha": "4ec829dad6d408c6602f659babf7cb29ba3f15e5",
+  "mode": "HISTORICAL",
+  "model_artifact_ids": {},
+  "notes": "",
+  "provider_costs_usd": {},
+  "run_id": "historical-test-20261205T175452Z",
+  "sealed_at": null,
+  "sealed_hashes": {},
+  "sponsors": {
+    "archil": {
+      "active": false,
+      "enabled": false,
+      "plan": null,
+      "usage": {},
+      "version": null
+    },
+    "coder": {
+      "active": false,
+      "enabled": false,
+      "plan": null,
+      "usage": {},
+      "version": null
+    },
+    "cognee": {
+      "active": false,
+      "build_time_only": true,
+      "enabled": false,
+      "plan": null,
+      "usage": {},
+      "version": null
+    },
+    "mongodb": {
+      "active": false,
+      "enabled": false,
+      "plan": "M10",
+      "usage": {},
+      "version": null
+    },
+    "monk": {
+      "active": false,
+      "enabled": false,
+      "plan": null,
+      "usage": {},
+      "version": null
+    },
+    "youcom": {
+      "active": false,
+      "enabled": false,
+      "enabled_historical": false,
+      "enabled_prospective": false,
+      "plan": null,
+      "usage": {},
+      "version": null
+    }
+  }
+}
