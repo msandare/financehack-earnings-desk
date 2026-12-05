@@ -1,0 +1,24 @@
+# Frozen model bundles for sealed run historical-test-20261205T175452Z
+# Copied verbatim from the G3 'train' stage log of the official sealed run (/local/home/oliaalex/desk_runs_official.log, 2026-12-05 ~12:54:50 ET).
+# The seal and run card do not carry model/prompt hashes; these lines are the disclosure.
+
+# 'desk train' (dry run) support lines, then 'desk models freeze' bundles:
+[RUNUP] labels_in=47 refused_not_before_cutoff=0 refused_partition=0 missing_features=0 excluded_spread>0.08=5 label_provenance=['A9']
+[THROUGH] labels_in=47 refused_not_before_cutoff=0 refused_partition=0 missing_features=0 excluded_spread>0.08=2 label_provenance=['A9']
+[RUNUP] labels_in=47 refused_not_before_cutoff=0 refused_partition=0 missing_features=0 excluded_spread>0.08=5 label_provenance=['A9']
+  FROZEN bundle_hash=d6a3840a2c6c4fd4cbc574c4f1013fc353f780ab16c4cb30ebec2536e16b4de1
+    PRICE_ONLY   PRICE_ONLY-RUNUP-204e2296ff772480  sha256=6d12c6c1241dc16a1d483a0c14480389ed5fafa6053843507a1bee5a350ce1a1
+    CHALLENGER   CHALLENGER-RUNUP-56a3e36639d546f4  sha256=ad80bd33eede11a1f6eea95e9c57a393b8fdb1640f4a213d4f23da2d5d4769d6
+    PREMIUM_ONLY PREMIUM_ONLY-RUNUP-7e32e0abd3405883  sha256=4fea6151daba724aede297285dcdb28b2a0c0e6b50e79454d3c0a862b4db1f30
+    RESEARCH     RESEARCH-RUNUP-19fd21cefe58fde2  sha256=f6dbaa894e85ab81162e957d56729d6e914882373b9be4c31e657d6a0e4878ba
+[THROUGH] labels_in=47 refused_not_before_cutoff=0 refused_partition=0 missing_features=0 excluded_spread>0.08=2 label_provenance=['A9']
+  FROZEN bundle_hash=9c1754e8cca7f0262962cbd1e4f94cd8256b28300b328bef7b6f430aa796b3ca
+    PRICE_ONLY   PRICE_ONLY-THROUGH-3645dd408e949c5c  sha256=cfe88a906f15afc980aa57cfd5a4ea6dc231a91c2dc7951115b44fb5d5191be6
+    CHALLENGER   CHALLENGER-THROUGH-2c9e5c4400f234b1  sha256=15dd0d6b19c3ea153131adf7e5ff360377df816fb233771ec59e4e60c06d4dfe
+    PREMIUM_ONLY PREMIUM_ONLY-THROUGH-e691797f9de50302  sha256=00e9b95ba229f3269aaa9bd47e0238c7302377c7b34c967472db2f1e15ed985f
+    RESEARCH     RESEARCH-THROUGH-44ce1807b3bebf41  sha256=6decf5301d5617b02b1d6a5c5610380a9dd648a07b682ee9abd9055a9d45f6a6
+
+# Move-forecast prompts (A6, frozen; Claude and Gemini share one prompt hash):
+AGENT          claude-opus-5-5    prompt_hash=sha256:13c9c30ce15256c0444b26ebd7e0a956eb72ae6545043745ef8e8c5ab67b61b5  rows=40
+AGENT          gemini-3.8-flash   prompt_hash=sha256:13c9c30ce15256c0444b26ebd7e0a956eb72ae6545043745ef8e8c5ab67b61b5  rows=40
+HIST_BASELINE  HIST_BASELINE-v1   prompt_hash=sha256:09bf8959a432d99fea3224c7944c82db6ef711a2316ce8c158c61c252073f7bd  rows=40

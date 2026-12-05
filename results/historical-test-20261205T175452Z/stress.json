@@ -6,9 +6,9 @@
    "accounts": {
     "RUNUP:ALWAYS_BUY": {
      "closed": 5,
-     "economic_roi_pct": null,
-     "nav_complete": false,
-     "trading_roi_pct": null
+     "economic_roi_pct": "-2.3476",
+     "nav_complete": true,
+     "trading_roi_pct": "-2.3476"
     },
     "RUNUP:CASH": {
      "closed": 0,
@@ -68,12 +68,12 @@
    "comparisons": {
     "RUNUP:ALWAYS_BUY-CASH": {
      "arm": "ALWAYS_BUY",
-     "arm_economic_roi_pct": null,
+     "arm_economic_roi_pct": "-2.3476",
      "closed_arm": 5,
      "closed_comparator": 0,
      "comparator": "CASH",
      "comparator_economic_roi_pct": "0",
-     "complete": false,
+     "complete": true,
      "diagnostic": {
       "basis": "event_rows.csv",
       "clusters": 10,
@@ -87,7 +87,7 @@
       "sum_pp": "-2.3476"
      },
      "hypothesis": "H2",
-     "point_pp": null,
+     "point_pp": "-2.3476",
      "policy": "RUNUP"
     },
     "RUNUP:CHALLENGER-PRICE_ONLY": {
@@ -280,9 +280,9 @@
     "accounts": {
      "RUNUP:ALWAYS_BUY": {
       "closed": 5,
-      "economic_roi_pct": null,
-      "nav_complete": false,
-      "trading_roi_pct": null
+      "economic_roi_pct": "-2.2496",
+      "nav_complete": true,
+      "trading_roi_pct": "-2.2496"
      },
      "RUNUP:CASH": {
       "closed": 0,
@@ -342,12 +342,12 @@
     "comparisons": {
      "RUNUP:ALWAYS_BUY-CASH": {
       "arm": "ALWAYS_BUY",
-      "arm_economic_roi_pct": null,
+      "arm_economic_roi_pct": "-2.2496",
       "closed_arm": 5,
       "closed_comparator": 0,
       "comparator": "CASH",
       "comparator_economic_roi_pct": "0",
-      "complete": false,
+      "complete": true,
       "diagnostic": {
        "basis": "event_rows.csv",
        "clusters": 10,
@@ -361,7 +361,7 @@
        "sum_pp": "-2.2496"
       },
       "hypothesis": "H2",
-      "point_pp": null,
+      "point_pp": "-2.2496",
       "policy": "RUNUP"
      },
      "RUNUP:CHALLENGER-PRICE_ONLY": {
@@ -552,9 +552,9 @@
     "accounts": {
      "RUNUP:ALWAYS_BUY": {
       "closed": 5,
-      "economic_roi_pct": null,
-      "nav_complete": false,
-      "trading_roi_pct": null
+      "economic_roi_pct": "-2.3436",
+      "nav_complete": true,
+      "trading_roi_pct": "-2.3436"
      },
      "RUNUP:CASH": {
       "closed": 0,
@@ -614,12 +614,12 @@
     "comparisons": {
      "RUNUP:ALWAYS_BUY-CASH": {
       "arm": "ALWAYS_BUY",
-      "arm_economic_roi_pct": null,
+      "arm_economic_roi_pct": "-2.3436",
       "closed_arm": 5,
       "closed_comparator": 0,
       "comparator": "CASH",
       "comparator_economic_roi_pct": "0",
-      "complete": false,
+      "complete": true,
       "diagnostic": {
        "basis": "event_rows.csv",
        "clusters": 10,
@@ -633,7 +633,7 @@
        "sum_pp": "-2.3436"
       },
       "hypothesis": "H2",
-      "point_pp": null,
+      "point_pp": "-2.3436",
       "policy": "RUNUP"
      },
      "RUNUP:CHALLENGER-PRICE_ONLY": {
@@ -824,9 +824,9 @@
     "accounts": {
      "RUNUP:ALWAYS_BUY": {
       "closed": 5,
-      "economic_roi_pct": null,
-      "nav_complete": false,
-      "trading_roi_pct": null
+      "economic_roi_pct": "-2.7776",
+      "nav_complete": true,
+      "trading_roi_pct": "-2.7776"
      },
      "RUNUP:CASH": {
       "closed": 0,
@@ -886,12 +886,12 @@
     "comparisons": {
      "RUNUP:ALWAYS_BUY-CASH": {
       "arm": "ALWAYS_BUY",
-      "arm_economic_roi_pct": null,
+      "arm_economic_roi_pct": "-2.7776",
       "closed_arm": 5,
       "closed_comparator": 0,
       "comparator": "CASH",
       "comparator_economic_roi_pct": "0",
-      "complete": false,
+      "complete": true,
       "diagnostic": {
        "basis": "event_rows.csv",
        "clusters": 10,
@@ -905,7 +905,7 @@
        "sum_pp": "-2.7776"
       },
       "hypothesis": "H2",
-      "point_pp": null,
+      "point_pp": "-2.7776",
       "policy": "RUNUP"
      },
      "RUNUP:CHALLENGER-PRICE_ONLY": {
@@ -1096,9 +1096,9 @@
     "accounts": {
      "RUNUP:ALWAYS_BUY": {
       "closed": 5,
-      "economic_roi_pct": null,
-      "nav_complete": false,
-      "trading_roi_pct": null
+      "economic_roi_pct": "-3.1536",
+      "nav_complete": true,
+      "trading_roi_pct": "-3.1536"
      },
      "RUNUP:CASH": {
       "closed": 0,
@@ -1158,12 +1158,12 @@
     "comparisons": {
      "RUNUP:ALWAYS_BUY-CASH": {
       "arm": "ALWAYS_BUY",
-      "arm_economic_roi_pct": null,
+      "arm_economic_roi_pct": "-3.1536",
       "closed_arm": 5,
       "closed_comparator": 0,
       "comparator": "CASH",
       "comparator_economic_roi_pct": "0",
-      "complete": false,
+      "complete": true,
       "diagnostic": {
        "basis": "event_rows.csv",
        "clusters": 10,
@@ -1177,7 +1177,7 @@
        "sum_pp": "-3.1536"
       },
       "hypothesis": "H2",
-      "point_pp": null,
+      "point_pp": "-3.1536",
       "policy": "RUNUP"
      },
      "RUNUP:CHALLENGER-PRICE_ONLY": {
@@ -1368,9 +1368,9 @@
     "accounts": {
      "RUNUP:ALWAYS_BUY": {
       "closed": 5,
-      "economic_roi_pct": null,
-      "nav_complete": false,
-      "trading_roi_pct": null
+      "economic_roi_pct": "-2.4372",
+      "nav_complete": true,
+      "trading_roi_pct": "-2.4372"
      },
      "RUNUP:CASH": {
       "closed": 0,
@@ -1430,12 +1430,12 @@
     "comparisons": {
      "RUNUP:ALWAYS_BUY-CASH": {
       "arm": "ALWAYS_BUY",
-      "arm_economic_roi_pct": null,
+      "arm_economic_roi_pct": "-2.4372",
       "closed_arm": 5,
       "closed_comparator": 0,
       "comparator": "CASH",
       "comparator_economic_roi_pct": "0",
-      "complete": false,
+      "complete": true,
       "diagnostic": {
        "basis": "event_rows.csv",
        "clusters": 10,
@@ -1449,7 +1449,7 @@
        "sum_pp": "-2.4372"
       },
       "hypothesis": "H2",
-      "point_pp": null,
+      "point_pp": "-2.4372",
       "policy": "RUNUP"
      },
      "RUNUP:CHALLENGER-PRICE_ONLY": {
@@ -1642,9 +1642,9 @@
     "accounts": {
      "RUNUP:ALWAYS_BUY": {
       "closed": 4,
-      "economic_roi_pct": null,
-      "nav_complete": false,
-      "trading_roi_pct": null
+      "economic_roi_pct": "-2.086",
+      "nav_complete": true,
+      "trading_roi_pct": "-2.086"
      },
      "RUNUP:CASH": {
       "closed": 0,
@@ -1704,12 +1704,12 @@
     "comparisons": {
      "RUNUP:ALWAYS_BUY-CASH": {
       "arm": "ALWAYS_BUY",
-      "arm_economic_roi_pct": null,
+      "arm_economic_roi_pct": "-2.086",
       "closed_arm": 4,
       "closed_comparator": 0,
       "comparator": "CASH",
       "comparator_economic_roi_pct": "0",
-      "complete": false,
+      "complete": true,
       "diagnostic": {
        "basis": "event_rows.csv",
        "clusters": 9,
@@ -1723,7 +1723,7 @@
        "sum_pp": "-2.086"
       },
       "hypothesis": "H2",
-      "point_pp": null,
+      "point_pp": "-2.086",
       "policy": "RUNUP"
      },
      "RUNUP:CHALLENGER-PRICE_ONLY": {
@@ -1916,9 +1916,9 @@
     "accounts": {
      "RUNUP:ALWAYS_BUY": {
       "closed": 5,
-      "economic_roi_pct": null,
-      "nav_complete": false,
-      "trading_roi_pct": null
+      "economic_roi_pct": "-2.3476",
+      "nav_complete": true,
+      "trading_roi_pct": "-2.3476"
      },
      "RUNUP:CASH": {
       "closed": 0,
@@ -1978,12 +1978,12 @@
     "comparisons": {
      "RUNUP:ALWAYS_BUY-CASH": {
       "arm": "ALWAYS_BUY",
-      "arm_economic_roi_pct": null,
+      "arm_economic_roi_pct": "-2.3476",
       "closed_arm": 5,
       "closed_comparator": 0,
       "comparator": "CASH",
       "comparator_economic_roi_pct": "0",
-      "complete": false,
+      "complete": true,
       "diagnostic": {
        "basis": "event_rows.csv",
        "clusters": 9,
@@ -1997,7 +1997,7 @@
        "sum_pp": "-2.3476"
       },
       "hypothesis": "H2",
-      "point_pp": null,
+      "point_pp": "-2.3476",
       "policy": "RUNUP"
      },
      "RUNUP:CHALLENGER-PRICE_ONLY": {
@@ -2190,9 +2190,9 @@
     "accounts": {
      "RUNUP:ALWAYS_BUY": {
       "closed": 4,
-      "economic_roi_pct": null,
-      "nav_complete": false,
-      "trading_roi_pct": null
+      "economic_roi_pct": "-1.892",
+      "nav_complete": true,
+      "trading_roi_pct": "-1.892"
      },
      "RUNUP:CASH": {
       "closed": 0,
@@ -2252,12 +2252,12 @@
     "comparisons": {
      "RUNUP:ALWAYS_BUY-CASH": {
       "arm": "ALWAYS_BUY",
-      "arm_economic_roi_pct": null,
+      "arm_economic_roi_pct": "-1.892",
       "closed_arm": 4,
       "closed_comparator": 0,
       "comparator": "CASH",
       "comparator_economic_roi_pct": "0",
-      "complete": false,
+      "complete": true,
       "diagnostic": {
        "basis": "event_rows.csv",
        "clusters": 9,
@@ -2271,7 +2271,7 @@
        "sum_pp": "-1.892"
       },
       "hypothesis": "H2",
-      "point_pp": null,
+      "point_pp": "-1.892",
       "policy": "RUNUP"
      },
      "RUNUP:CHALLENGER-PRICE_ONLY": {
@@ -2464,9 +2464,9 @@
     "accounts": {
      "RUNUP:ALWAYS_BUY": {
       "closed": 5,
-      "economic_roi_pct": null,
-      "nav_complete": false,
-      "trading_roi_pct": null
+      "economic_roi_pct": "-2.3476",
+      "nav_complete": true,
+      "trading_roi_pct": "-2.3476"
      },
      "RUNUP:CASH": {
       "closed": 0,
@@ -2526,12 +2526,12 @@
     "comparisons": {
      "RUNUP:ALWAYS_BUY-CASH": {
       "arm": "ALWAYS_BUY",
-      "arm_economic_roi_pct": null,
+      "arm_economic_roi_pct": "-2.3476",
       "closed_arm": 5,
       "closed_comparator": 0,
       "comparator": "CASH",
       "comparator_economic_roi_pct": "0",
-      "complete": false,
+      "complete": true,
       "diagnostic": {
        "basis": "event_rows.csv",
        "clusters": 8,
@@ -2545,7 +2545,7 @@
        "sum_pp": "-2.3476"
       },
       "hypothesis": "H2",
-      "point_pp": null,
+      "point_pp": "-2.3476",
       "policy": "RUNUP"
      },
      "RUNUP:CHALLENGER-PRICE_ONLY": {
@@ -2738,9 +2738,9 @@
     "accounts": {
      "RUNUP:ALWAYS_BUY": {
       "closed": 3,
-      "economic_roi_pct": null,
-      "nav_complete": false,
-      "trading_roi_pct": null
+      "economic_roi_pct": "-1.1396",
+      "nav_complete": true,
+      "trading_roi_pct": "-1.1396"
      },
      "RUNUP:CASH": {
       "closed": 0,
@@ -2800,12 +2800,12 @@
     "comparisons": {
      "RUNUP:ALWAYS_BUY-CASH": {
       "arm": "ALWAYS_BUY",
-      "arm_economic_roi_pct": null,
+      "arm_economic_roi_pct": "-1.1396",
       "closed_arm": 3,
       "closed_comparator": 0,
       "comparator": "CASH",
       "comparator_economic_roi_pct": "0",
-      "complete": false,
+      "complete": true,
       "diagnostic": {
        "basis": "event_rows.csv",
        "clusters": 9,
@@ -2819,7 +2819,7 @@
        "sum_pp": "-1.1396"
       },
       "hypothesis": "H2",
-      "point_pp": null,
+      "point_pp": "-1.1396",
       "policy": "RUNUP"
      },
      "RUNUP:CHALLENGER-PRICE_ONLY": {
@@ -3012,9 +3012,9 @@
     "accounts": {
      "RUNUP:ALWAYS_BUY": {
       "closed": 5,
-      "economic_roi_pct": null,
-      "nav_complete": false,
-      "trading_roi_pct": null
+      "economic_roi_pct": "-2.3476",
+      "nav_complete": true,
+      "trading_roi_pct": "-2.3476"
      },
      "RUNUP:CASH": {
       "closed": 0,
@@ -3074,12 +3074,12 @@
     "comparisons": {
      "RUNUP:ALWAYS_BUY-CASH": {
       "arm": "ALWAYS_BUY",
-      "arm_economic_roi_pct": null,
+      "arm_economic_roi_pct": "-2.3476",
       "closed_arm": 5,
       "closed_comparator": 0,
       "comparator": "CASH",
       "comparator_economic_roi_pct": "0",
-      "complete": false,
+      "complete": true,
       "diagnostic": {
        "basis": "event_rows.csv",
        "clusters": 8,
@@ -3093,7 +3093,7 @@
        "sum_pp": "-2.3476"
       },
       "hypothesis": "H2",
-      "point_pp": null,
+      "point_pp": "-2.3476",
       "policy": "RUNUP"
      },
      "RUNUP:CHALLENGER-PRICE_ONLY": {
@@ -3558,9 +3558,9 @@
     "accounts": {
      "RUNUP:ALWAYS_BUY": {
       "closed": 5,
-      "economic_roi_pct": null,
-      "nav_complete": false,
-      "trading_roi_pct": null
+      "economic_roi_pct": "-2.3476",
+      "nav_complete": true,
+      "trading_roi_pct": "-2.3476"
      },
      "RUNUP:CASH": {
       "closed": 0,
@@ -3620,12 +3620,12 @@
     "comparisons": {
      "RUNUP:ALWAYS_BUY-CASH": {
       "arm": "ALWAYS_BUY",
-      "arm_economic_roi_pct": null,
+      "arm_economic_roi_pct": "-2.3476",
       "closed_arm": 5,
       "closed_comparator": 0,
       "comparator": "CASH",
       "comparator_economic_roi_pct": "0",
-      "complete": false,
+      "complete": true,
       "diagnostic": {
        "basis": "event_rows.csv",
        "clusters": 10,
@@ -3639,7 +3639,7 @@
        "sum_pp": "-2.3476"
       },
       "hypothesis": "H2",
-      "point_pp": null,
+      "point_pp": "-2.3476",
       "policy": "RUNUP"
      },
      "RUNUP:CHALLENGER-PRICE_ONLY": {
