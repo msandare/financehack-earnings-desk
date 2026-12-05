@@ -1,7 +1,7 @@
 # Autonomous Earnings-Options Desk
 
 **Team:** N00bs4EquitiesOPtions · Mike Sandare, Alex Olive · FinanceHack, December 5, 2026
-**Repo:** https://github.com/msandare/financehack-earnings-desk · **Website:** https://msandare.github.io/financehack-earnings-desk/ · **Narrated overview video (2:59):** https://msandare.github.io/financehack-earnings-desk/assets/demo.mp4
+**Repo:** https://github.com/msandare/financehack-earnings-desk · **Website:** https://msandare.github.io/financehack-earnings-desk/ · **Narrated overview video (2:33):** https://msandare.github.io/financehack-earnings-desk/assets/demo.mp4
 **Official run:** `results/historical-test-20261205T175452Z/` · **Walkthrough video:** on the website (75 s) · **Screenshots:** `docs/screens/`
 
 An experiment: can a rudimentary desk of AI agents, built in one day without deep options expertise, find trading
