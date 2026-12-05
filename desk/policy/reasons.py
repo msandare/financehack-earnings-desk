@@ -1,0 +1,55 @@
+"""Reason codes used by A4/A5 (section 11.3 of the companion plan; 7.x of Workstream A).
+
+PROVISIONAL: A0 owns reason codes in desk/contracts. These constants mirror the spec strings exactly so they
+can be swapped for A0's enum without changing any value.
+"""
+
+# Eligibility (terminal)
+NO_ADVANCE_SCHEDULE = "NO_ADVANCE_SCHEDULE"
+SESSION_UNSUPPORTED = "SESSION_UNSUPPORTED"
+NO_DEFINITION = "NO_DEFINITION"
+NONSTANDARD_DELIVERABLE = "NONSTANDARD_DELIVERABLE"
+NO_EXPIRY = "NO_EXPIRY"
+NO_SPOT = "NO_SPOT"
+NO_MATCHED_FRAME = "NO_MATCHED_FRAME"
+EXCESS_SPREAD = "EXCESS_SPREAD"
+UNAFFORDABLE = "UNAFFORDABLE"
+
+# Model (terminal)
+INSUFFICIENT_SUPPORT = "INSUFFICIENT_SUPPORT"
+UNSUPPORTED = "UNSUPPORTED"
+
+# Decision (terminal)
+PRICE_ABOVE_LIMIT = "PRICE_ABOVE_LIMIT"
+VETO_SCHEDULE_REVISED = "VETO_SCHEDULE_REVISED"
+VETO_TIMING_UNRESOLVED = "VETO_TIMING_UNRESOLVED"
+CASH_ACCOUNT = "CASH_ACCOUNT"
+NON_POSITIVE_LIMIT = "NON_POSITIVE_LIMIT"      # L <= 0 (7.4 "pass with a reason")
+INVALID_FORECAST = "INVALID_FORECAST"          # NaN / negative / non-finite V (7.8)
+LABEL_NOT_AVAILABLE = "LABEL_NOT_AVAILABLE"    # frozen artifact's label cutoff is not before t0
+
+# Diagnostic flags (stackable)
+INFERRED_TIMING = "INFERRED_TIMING"
+RESEARCH_LATE = "RESEARCH_LATE"
+NO_FEATURE_SUPPORT = "NO_FEATURE_SUPPORT"
+SOURCE_UNAVAILABLE = "SOURCE_UNAVAILABLE"
+INJECTION_SUSPECT = "INJECTION_SUSPECT"
+ASK_ABOVE_LIMIT_AT_T0 = "ASK_ABOVE_LIMIT_AT_T0"
+OFF_SESSION = "OFF_SESSION"
+LABEL_ZERO_LEG = "LABEL_ZERO_LEG"
+LABEL_SPREAD_ONLY = "LABEL_SPREAD_ONLY"         # 0.08 < s0 <= 0.25: label recorded, not funded
+
+# Strike skip reasons (7.1 step 2, stored on the opportunity row)
+SKIP_MISSING_LEG = "MISSING_LEG"               # call or put absent at this strike/expiry
+SKIP_NO_QUOTE = "NO_QUOTE"                     # no admissible quote record at the t0 frame
+SKIP_BID_NOT_POSITIVE = "BID_NOT_POSITIVE"
+SKIP_ASK_BELOW_BID = "ASK_BELOW_BID"
+SKIP_SIZE_ZERO = "SIZE_ZERO"
+
+# Research vetoes (9.6)
+VETO_REASON_MAP = {
+    "SCHEDULE_REVISED": VETO_SCHEDULE_REVISED,
+    "VETO_SCHEDULE_REVISED": VETO_SCHEDULE_REVISED,
+    "TIMING_UNRESOLVED": VETO_TIMING_UNRESOLVED,
+    "VETO_TIMING_UNRESOLVED": VETO_TIMING_UNRESOLVED,
+}
