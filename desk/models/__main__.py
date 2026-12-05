@@ -3,7 +3,8 @@
   train --partition train --dry-run      print support counts and tau per policy (no files written)
         [--allow-provisional]            opt in to the PROVISIONAL_A4 labels when A9's $DESK_RELEASED_LABELS is absent
   train --partition train                write frozen artifacts to $LAKE_ROOT/models (G3)
-  provisional-labels                     PROVISIONAL A9 stand-in: TRAIN labels -> $LAKE_ROOT/labels/train_labels.parquet
+  provisional-labels                     PROVISIONAL A9 stand-in (needs DESK_ALLOW_PROVISIONAL_LABELS=1):
+                                         TRAIN labels -> $LAKE_ROOT/labels/train_labels.parquet
 """
 from __future__ import annotations
 
@@ -74,6 +75,13 @@ def main(argv=None) -> int:
             _print_report(rep)
         return 0
     if a.cmd == "provisional-labels":
+        import os
+        from desk.models.train import ALLOW_PROVISIONAL_ENV, PROVISIONAL_BANNER
+        if os.environ.get(ALLOW_PROVISIONAL_ENV, "").strip().lower() not in ("1", "true", "yes"):
+            print(f"provisional-labels is an explicit opt-in stand-in for A9: set {ALLOW_PROVISIONAL_ENV}=1",
+                  file=sys.stderr)
+            return 2
+        print(PROVISIONAL_BANNER, file=sys.stderr)
         import pandas as pd
         from desk.models.provisional_labels import build_train_labels
         from desk.models.train import opportunities_path
