@@ -74,3 +74,23 @@ Prices `Decimal` USD/share (never float); journal cash is signed int cents.
 Account ids: `account_id_for(policy, arm)` -> `"THROUGH:CHALLENGER"`.
 Secrets: env vars only, never logged/committed/written to run cards (local CLI, NOT FOR DEPLOYMENT).
 SQLite: use journal_mode=DELETE on macOS (WAL has caused SIGBUS crashes on macOS).
+
+## Factories Workstream A must expose (historical replay wiring, used by `desk replay --mode historical`)
+Each takes the loaded `Config` and returns an object implementing the contracts protocol:
+| Function | Returns | Owner |
+|---|---|---|
+| `desk.providers.events.calendar:load_calendar(cfg)` | `EventCalendar` (`.events(partitions) -> list[PlannedEvent]`) | A1 |
+| `desk.lake.sources:open_quote_source(cfg)` | `QuoteFrameSource` (execution/evaluator side only) | A2 |
+| `desk.lake.sources:open_bar_source(cfg)` | `DailyBarSource` | A2 |
+| `desk.policy.provider:build_provider(cfg, *, run_id, mode)` | `DecisionProvider` (`.plans(events) -> list[OpportunityPlan]`, all 5 arms x both policies) | A5 |
+| `desk.forecast.store:load_move_forecasts(cfg)` | `list[MoveForecast]` (AGENT + HIST_BASELINE) | A6 |
+
+CLI entry points for A-owned commands (signature `fn(args, cfg) -> int`) are listed in `docs/CLI_TARGETS.md`.
+Until a factory exists, the B-side runs on fixtures only; G2 needs A1, A2, A5 factories for NXPI-2025Q3.
+
+## What Workstream B provides to A
+- `desk.contracts` (this file), WF-0 + GF fixtures.
+- Labels for training: A9 writes `DESK_RELEASED_LABELS`; read with `desk.contracts.released.read_released_labels()`.
+  A9 builds labels from your Train/Validation `OpportunityPlan`s (legs, p0, s0, u) + `QuoteFrameSource` + `DailyBarSource`.
+- Replay engine `desk.execution.engine.run_replay(plans, quotes, cfg, run_id=..., mode=...)`: governor sizing,
+  fills, journal, decisions, NAV. You never size or fill orders yourself.
