@@ -151,7 +151,7 @@ class PolicyProvider:
         skipped = tuple(f"{to_jsonable(k.strike)}:{k.reason}" + (f":{k.detail}" if k.detail else "")
                         for k in (sel.skipped if sel else ()))
         plan = OpportunityPlan(
-            run_id=self.run_id, event_id=ev.event_id, issuer=ev.issuer, policy=policy, partition=ev.partition,
+            run_id=self.run_id, event_id=ev.event_id, issuer=ev.issuer, policy=policy, partition=opp.partition,
             t0=opp.window.t0, u=opp.window.u,
             schedule_refresh_at=opp.window.t0 - timedelta(seconds=self.cfg.schedule_refresh_before_t0_s),
             legs=sel.legs if priced else None, s0=sel.s0 if priced else None, p0=sel.p0 if priced else None,

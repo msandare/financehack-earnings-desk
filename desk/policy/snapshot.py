@@ -105,7 +105,8 @@ def build_opportunity(ev: PlannedEvent, policy, lake, moves: pd.DataFrame | None
     win = policy_window(policy.value, S, N, S3, cfg)
     t_reason, t_flags = timing_eligibility(ev.planned_class, ev.timing_class)
     flags = tuple(dict.fromkeys(tuple(Flag(f) for f in ev.session_flags) + tuple(t_flags)))
-    base = dict(event_id=ev.event_id, ticker=ev.issuer, policy=policy, partition=ev.partition, window=win,
+    base = dict(event_id=ev.event_id, ticker=ev.issuer, policy=policy, partition=Partition(ev.partition),
+                window=win,
                 timing_class=TimingClass(ev.timing_class), event=ev)
     if win.reason or policy in tuple(Policy(p) for p in ev.unsupported_policies) or t_reason == R.SESSION_UNSUPPORTED:
         return Opportunity(**base, reason=R.SESSION_UNSUPPORTED, flags=flags, selection=None)
