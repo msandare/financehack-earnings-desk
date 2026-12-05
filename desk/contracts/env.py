@@ -49,3 +49,33 @@ RUN_FILES = {
     "prospective_dir": "prospective",
     "event_rows": "event_rows.csv",        # per-event 'one sized position if admitted' rows (18.4)
 }
+
+RUN_FILES["opportunities"] = "opportunities.jsonl"   # canonical JSON OpportunityPlan per line (A8 writes)
+RUN_FILES["labels_dir_note"] = "labels never live in the run dir; they stay in the outcome store"
+
+# Column contracts for run-directory CSVs (writers: A8 replay; readers: A9, A10, A11, A13).
+# Decimal -> canonical string, datetime -> canonical UTC string, tuples -> '|'-joined, bool -> 'true'/'false'.
+RUN_COLUMNS = {
+    "decisions.csv": [
+        "run_id", "account_id", "arm", "policy", "event_id", "issuer", "partition", "snapshot_id", "v", "limit",
+        "proposed_quantity", "authorized_quantity", "action", "primary_reason", "flags", "entry_frame",
+        "entry_price", "exit_quantity", "exit_proceeds_cents", "entry_cost_cents", "realized_pnl_cents",
+        "research_cost_usd", "nav_complete",
+    ],
+    "journal.csv": [
+        "seq", "event_id", "run_id", "account_id", "ts", "kind", "cash_delta_cents", "reserved_delta_cents",
+        "position_key", "quantity", "price", "fee_cents", "ref", "issuer", "note", "cash_after_cents",
+        "reserved_after_cents",
+    ],
+    "fills.csv": [
+        "broker_event_id", "intent_id", "account_id", "kind", "side", "frame_end", "quantity", "price",
+        "sequence", "flags",
+    ],
+    "nav.csv": [  # observed valuation grid: decision and exit frames only (18.5)
+        "account_id", "ts", "cash_cents", "reserved_cents", "inventory_bid_cents", "nav_cents", "nav_complete",
+    ],
+    "event_rows.csv": [  # 'one sized position if admitted' per account x event, independent of cash path (18.4)
+        "account_id", "arm", "policy", "event_id", "issuer", "release_date", "admitted", "closed", "quantity",
+        "pnl_cents", "research_cost_cents", "r_pkg",
+    ],
+}
