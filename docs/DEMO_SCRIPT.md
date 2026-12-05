@@ -73,7 +73,8 @@ each*.
 > The sealed test block has 11 releases from July to November 2026, and 9 were eligible through-release. The
 > model-priced accounts wanted to buy all 9 and filled none, because the market asked more than our models thought
 > the straddles were worth. Had they paid the ask, those 9 would have averaged minus 16% per package. The always-buy
-> control lost $5,657 on 7 closed trades, with one exit unresolved, so its verdict is INCOMPLETE. Challenger
+> control lost $5,657 on 7 closed trades (one exit unresolved); run-up always-buy lost 2.35%, and H2 reads NO
+> ECONOMICALLY MEANINGFUL EDGE. Challenger
 > versus price-only had zero closed trades: INCONCLUSIVE. Research's single winning fill vanishes under stress:
 > INCONCLUSIVE. The mechanics show zero duplicate fills, zero clock leaks and zero cents unexplained, and an
 > independent recomputation matches.
