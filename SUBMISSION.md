@@ -39,7 +39,7 @@ no-effect reading each hypothesis must beat.
 
 | ID | Hypothesis (plain language) | Null (no effect) | How it is measured | Verdict |
 |---|---|---|---|---|
-| H1 | The machinery is trustworthy: the desk runs end to end, point-in-time, and reconciles every cent | At least one balance error, duplicate fill or look-ahead | Golden fixtures to the cent, ledger audit, invariants, independent recompute | **Holds** (0 / 0 / 0 / 0) |
+| H1 | The mechanics work: the desk runs end to end, point-in-time, and reconciles every cent | At least one balance error, duplicate fill or look-ahead | Golden fixtures to the cent, ledger audit, invariants, independent recompute | **Holds** (0 / 0 / 0 / 0) |
 | H2 | Run-up straddles make money: buy an at-the-money straddle 3 sessions before earnings, sell just before the release, after the full spread and fees | Economic ROI ≤ 0 (no edge above δ) | Always-buy run-up account vs cash | **NO ECONOMICALLY MEANINGFUL EDGE** |
 | H3 | The history-vs-implied signal picks better trades: straddles held through the release are worth more at exit when past moves are large relative to the implied move | Challenger's incremental ROI over price-only ≤ 0 | Challenger minus price-only, through-release | **INCONCLUSIVE** (neither traded) |
 | H4 | AI agents forecast the stock move better than a historical baseline | Agent WIS no better than baseline WIS | Paired weighted interval score, events after the models' cutoffs | **EVIDENCE** |
