@@ -1,0 +1,10 @@
+# Reproducibility check of the sealed test block (2026-12-05, data machine)
+official run:   historical-test-20261205T175452Z  journal 3082a1c7d446  (official sealed run log, ~12:54:52 ET)
+
+1) `DESK_RUNS_DIR=$(mktemp -d) python -m desk replay --mode historical --partition test` (13:53 ET, new run id):
+   run historical-test-20261205T185347Z: 22 opportunities, 110 decision rows, 28 fills, invariant failures 0, journal 99a8c5472bd8
+   -> journal.csv, fills.csv and decisions.csv are identical to the official run in every column except run_id and the
+      ids derived from it by design (journal event_id/ref, intent_id, broker_event_id, snapshot_id).
+2) Same frozen inputs, replayed into a scratch folder with the official run id
+   (desk.execution.historical.run_historical(..., run_id="historical-test-20261205T175452Z")):
+   reproduced journal 3082a1c7d446ebe2db6a693a1fb1b92249e6d63e8118c4e90b9ac8ef0217e4b0 -> MATCH
