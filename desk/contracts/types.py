@@ -177,6 +177,7 @@ class OpportunityPlan:
     flags: tuple[Flag, ...] = ()
     research_cost_usd: Decimal = Decimal("0")       # billed to the RESEARCH account of this policy
     schedule_revised: bool = False                  # result of the t0 - 60 s refresh (VETO_SCHEDULE_REVISED)
+    release_date: date | None = None                # planned release date (bootstrap cluster key, 18.8)
 
 
 def account_id_for(policy: Policy, arm: Arm) -> str:
@@ -308,6 +309,7 @@ class DecisionRecord:
     realized_pnl_cents: int
     research_cost_usd: Decimal
     nav_complete: bool
+    detail: str = ""                    # free-text detail for the primary reason (e.g. which limit denied)
 
 
 # --------------------------------------------------------------------------- outcome side (evaluator only)
