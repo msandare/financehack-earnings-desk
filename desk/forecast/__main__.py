@@ -51,6 +51,9 @@ def main(argv=None) -> int:
     sc.add_argument("--forecasts", default=None)
     sc.add_argument("--outcomes", default=None, help="parquet with event_id, move_abs, release_date")
     sub.add_parser("manifest", help="build and write the shared manifest only")
+    ca = sub.add_parser("canary", help="evaluator-side LLM knowledge-leak canary (TDD 9 item 4)")
+    ca.add_argument("--providers", default="claude,gemini")
+    ca.add_argument("--out", default="results/forecast_cohort")
     a = p.parse_args(argv)
     cfg = _cfg(a)
     if a.cmd in ("run", "seal-prospective") and not getattr(a, "dry_run", False) and a.agent != "off":
@@ -73,6 +76,16 @@ def main(argv=None) -> int:
         from .config import PROSPECTIVE_ALIASES as alias  # legacy / 16.2 ids -> current event ids
         seal_prospective(cfg, [alias.get(e.strip(), e.strip()) for e in a.events.split(",") if e.strip()], agent=a.agent,
                          dry_run=a.dry_run, force=a.force, provider=a.provider)
+        return 0
+    if a.cmd == "canary":
+        from pathlib import Path
+
+        from .canary import run_canary
+        from .gemini import load_key_files   # NOT FOR DEPLOYMENT: local key files -> process env
+        load_key_files()
+        summ = run_canary(cfg.lake_root, Path(a.out), tuple(x.strip() for x in a.providers.split(",") if x.strip()))
+        print(json.dumps({k: v["verdict"] for k, v in summ["models"].items()} | {"spend": summ["spend_usd"]},
+                         indent=1))
         return 0
     if a.cmd == "manifest":
         from .manifest import build_shared_manifest, write_shared_manifest

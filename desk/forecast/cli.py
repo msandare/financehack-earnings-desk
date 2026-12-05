@@ -14,3 +14,8 @@ def seal_prospective(args, cfg) -> int:
     ids = [e.replace("-FY", "-") for e in (split_csv(getattr(args, "events", None) or "") or [])]
     argv = ["seal-prospective"] + (["--events", ",".join(ids)] if ids else [])
     return main(argv) or 0
+
+
+def canary(args, cfg) -> int:
+    from desk.forecast.__main__ import main
+    return main(["canary"]) or 0
