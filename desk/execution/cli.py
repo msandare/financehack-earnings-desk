@@ -241,3 +241,9 @@ def audit_run(run_dir: str | Path, checks: list[str], cfg: Config | None = None)
         for f in check_invariants(by_acct, decisions, starting):
             problems.append(f"invariants: {f['invariant']} {f['account_id']} seq {f['seq']}: {f['detail']}")
     return problems
+
+
+def replay(args: Any, cfg: Config) -> int:
+    """Historical / forward-shadow replay entry for the CLI (fixture mode is handled by replay_fixtures)."""
+    from desk.execution.historical import replay as _replay
+    return _replay(args, cfg)
