@@ -69,6 +69,10 @@ def _cbbo(ticker: str, day: str) -> pd.DataFrame:
     return df.sort_values(["instrument_id", "ts_recv_ns"], kind="mergesort").reset_index(drop=True)
 
 
+def partition_exists(ticker: str, day) -> bool:
+    return partition_path("cbbo-1m", ticker, str(pd.Timestamp(day).date())).exists()
+
+
 def definitions(ticker: str, day: date | str, as_of_utc=None) -> pd.DataFrame:
     """Latest definition per instrument_id for the session day; optionally only those received <= as_of_utc."""
     d = _defs(ticker, str(pd.Timestamp(day).date()))
@@ -164,11 +168,22 @@ def leg_quote(ticker: str, instrument_id: int, frame_end_utc, gaps=None, strict_
     return LegQuote(instrument_id, k, reason=None, **vals)
 
 
+def _zero_bid(lq: LegQuote) -> LegQuote:
+    return LegQuote(lq.instrument_id, lq.frame_end, Decimal(0), lq.ask, 0, lq.ask_sz, lq.last_ts_recv, None)
+
+
 def package_quote(ticker: str, call_id: int, put_id: int, frame_end_utc, gaps=None,
-                  strict_degraded: bool = False) -> PackageQuote | None:
-    """Straddle package at boundary k, or None if either leg lacks an admissible carried-forward quote."""
+                  strict_degraded: bool = False, allow_zero_bid: bool = False) -> PackageQuote | None:
+    """Straddle package at boundary k, or None if either leg lacks an admissible carried-forward quote.
+
+    allow_zero_bid=True (exit labels only, plan 7.2 LABEL_ZERO_LEG): a leg whose reason is ZERO_BID_LEG is
+    taken at bid 0 / bid size 0 (so the package bid_size is 0); never use for entries.
+    """
     c = leg_quote(ticker, int(call_id), frame_end_utc, gaps, strict_degraded)
     p = leg_quote(ticker, int(put_id), frame_end_utc, gaps, strict_degraded)
+    if allow_zero_bid:
+        c = _zero_bid(c) if c.reason == "ZERO_BID_LEG" else c
+        p = _zero_bid(p) if p.reason == "ZERO_BID_LEG" else p
     if not (c.ok and p.ok):
         return None
     k = _utc(frame_end_utc)
@@ -187,6 +202,17 @@ def package_quote_reason(ticker: str, call_id: int, put_id: int, frame_end_utc, 
     if not p.ok:
         return None, f"P:{p.reason}"
     return package_quote(ticker, call_id, put_id, frame_end_utc, **kw), None
+
+
+def package_quote_reason_exit(ticker: str, call_id: int, put_id: int, frame_end_utc, **kw):
+    """Exit-side variant: ZERO_BID_LEG legs are taken at bid 0 (returns (quote, 'LABEL_ZERO_LEG') then)."""
+    c = leg_quote(ticker, int(call_id), frame_end_utc, **kw)
+    p = leg_quote(ticker, int(put_id), frame_end_utc, **kw)
+    for side, lq in (("C", c), ("P", p)):
+        if not lq.ok and lq.reason != "ZERO_BID_LEG":
+            return None, f"{side}:{lq.reason}"
+    q = package_quote(ticker, call_id, put_id, frame_end_utc, allow_zero_bid=True, **kw)
+    return q, ("LABEL_ZERO_LEG" if "ZERO_BID_LEG" in (c.reason, p.reason) else None)
 
 
 def chain_at(ticker: str, frame_end_utc, standard_only: bool = True, gaps=None, strict_degraded: bool = False) -> pd.DataFrame:
@@ -289,13 +315,23 @@ def _daily() -> pd.DataFrame:
     return df.drop_duplicates(["ticker", "date"]).set_index(["ticker", "date"]).sort_index()
 
 
-def daily_close(ticker: str, d) -> Decimal | None:
-    """Yahoo daily close (split-adjusted, not dividend-adjusted) as Decimal, or None if absent."""
+def daily_close(ticker: str, d, adjusted: bool = True) -> Decimal | None:
+    """Yahoo daily close as Decimal, or None if absent.
+
+    adjusted=True (default): split-adjusted to today's share basis (Yahoo `Close`; not dividend-adjusted) --
+    use for move ratios. adjusted=False: as-traded price = adjusted close x product of split ratios recorded
+    after d (e.g. WMT 3:1 on 2024-02-26) -- use for comparisons with option strikes.
+    """
     d = pd.Timestamp(d).date()
     try:
         v = _daily().at[(ticker, d), "Close"]
     except KeyError:
         return None
+    if not adjusted:
+        bars = _daily().loc[ticker]
+        splits = bars[(bars.index > d) & (bars["Stock Splits"].fillna(0) > 0)]["Stock Splits"]
+        for ratio in splits:
+            v = v * float(ratio)
     # Yahoo stores float32-derived values; quantize to 1e-6 (representation only, no imputation)
     return Decimal(repr(float(v))).quantize(Decimal("0.000001"))
 

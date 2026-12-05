@@ -55,6 +55,8 @@ def main(argv=None) -> int:
     c = sub.add_parser("carryforward-check")
     c.add_argument("--case", default="NXPI-2025Q3")
     c.set_defaults(fn=_cf)
+    cv = sub.add_parser("coverage", help="parity spot + join dry-run for all events with quotes")
+    cv.set_defaults(fn=lambda a: __import__("desk.lake.coverage", fromlist=["main"]).main())
     g = sub.add_parser("gate-nxpi")
     g.set_defaults(fn=_gate)
     args = p.parse_args(argv)

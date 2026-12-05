@@ -48,8 +48,10 @@ def select_straddle(ticker: str, t0, N, spot_mid: Decimal):
     return None, skipped, "NO_ADMISSIBLE_STRIKE"
 
 
-def first_exit_frame(ticker, call_sym, put_sym, N, u, last_minutes=30):
-    """First frame strictly after u where both legs (re-mapped by raw_symbol on N) are admissible."""
+def first_exit_frame(ticker, call_sym, put_sym, N, u, last_minutes=30, zero_bid_label=False):
+    """First frame strictly after u where both legs (re-mapped by raw_symbol on N) are admissible.
+
+    zero_bid_label=True: a ZERO_BID_LEG leg counts at bid 0 (label flag LABEL_ZERO_LEG appended to tried)."""
     cid = api.instrument_for_symbol(ticker, call_sym, N)
     pid = api.instrument_for_symbol(ticker, put_sym, N)
     if cid is None or pid is None:
@@ -57,9 +59,14 @@ def first_exit_frame(ticker, call_sym, put_sym, N, u, last_minutes=30):
     tried = []
     for m in range(1, last_minutes + 1):
         k = pd.Timestamp(u) + pd.Timedelta(minutes=m)
-        pq, why = api.package_quote_reason(ticker, cid, pid, k)
-        if pq is not None:
-            return pq, cid, pid, tried
+        if zero_bid_label:
+            pq, why = api.package_quote_reason_exit(ticker, cid, pid, k)
+            if pq is not None:
+                return pq, cid, pid, tried + ([why] if why else [])
+        else:
+            pq, why = api.package_quote_reason(ticker, cid, pid, k)
+            if pq is not None:
+                return pq, cid, pid, tried
         tried.append(f"{k.tz_convert(api.ET_TZ):%H:%M} {why}")
     return None, cid, pid, tried
 

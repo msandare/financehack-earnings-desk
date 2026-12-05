@@ -104,3 +104,11 @@ def test_chain_at_filters(lake):
 def test_naive_timestamp_rejected(lake):
     with pytest.raises(ValueError):
         api.leg_quote("XYZ", 1, pd.Timestamp("2026-03-10 19:45"))
+
+
+def test_q34_zero_bid_leg_label(lake):
+    assert api.package_quote("XYZ", 1, 4, ts(DAY, "15:45")) is None
+    q, flag = api.package_quote_reason_exit("XYZ", 1, 4, ts(DAY, "15:45"))
+    assert flag == "LABEL_ZERO_LEG" and q.bid == Decimal("2.40") and q.bid_size == 0
+    q, flag = api.package_quote_reason_exit("XYZ", 1, 3, ts(DAY, "15:45"))
+    assert q is None and flag == "P:INADMISSIBLE_RECORD"
