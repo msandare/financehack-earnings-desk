@@ -1,0 +1,58 @@
+/* Video frame layouts (1920x1080). Used only by build_site.py to render caption frames for walkthrough.mp4. */
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+body { font-size: 22px; }
+.fr { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.fr::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 12% 8%, rgba(143, 163, 255, 0.13), transparent 70%),
+    radial-gradient(760px 480px at 92% 96%, rgba(25, 158, 112, 0.08), transparent 70%);
+}
+.fr-top { position: absolute; left: 96px; right: 96px; top: 56px; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+.fr-top .crumb { font-size: 20px; color: var(--text-2); letter-spacing: 0.02em; display: flex; align-items: center; gap: 14px; }
+.fr-top .crumb .brand-mark { width: 30px; height: 30px; }
+.fr .badge { height: 38px; font-size: 16px; padding: 0 18px; }
+.fr-left { position: absolute; left: 96px; top: 170px; width: 640px; z-index: 2; }
+.fr-clock { font-family: var(--mono); font-size: 96px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.fr-date { font-size: 24px; color: var(--muted); margin-top: 14px; }
+.fr-tag { display: inline-block; margin-top: 30px; font-size: 16px; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent-line); border-radius: 999px; padding: 4px 14px; }
+.fr-title { font-size: 52px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-top: 22px; }
+.fr-cap { font-size: 28px; line-height: 1.45; color: var(--text-2); margin-top: 24px; }
+.fr-count { position: absolute; left: 96px; top: 906px; font-size: 18px; color: var(--muted); font-variant-numeric: tabular-nums; z-index: 2; }
+.fr-right { position: absolute; left: 812px; top: 150px; width: 1012px; height: 730px; z-index: 2; display: flex; align-items: center; justify-content: center; }
+.fr-right .card { width: 100%; height: 100%; padding: 30px 36px; display: flex; flex-direction: column; justify-content: center; }
+.fr-viz { width: 600px; zoom: 1.55; }
+.fr-rail { position: absolute; left: 96px; right: 96px; top: 960px; z-index: 2; }
+.fr-rail .rail { padding: 0; gap: 10px; }
+.fr-rail .rail-node { font-size: 17px; height: 50px; }
+.fr-rail .rail-node::before { height: 6px; margin-bottom: 12px; }
+
+/* title & closing cards */
+.fr-center { position: absolute; left: 160px; right: 160px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; z-index: 2; }
+.fr-center .eyebrow { font-size: 20px; }
+.fr-center h1 { font-size: 112px; letter-spacing: -0.04em; line-height: 1.0; }
+.fr-center h1 .grad { background: linear-gradient(92deg, #ffffff 0%, #c9d3ff 45%, #8fa3ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fr-center .pitch { font-size: 36px; line-height: 1.4; color: var(--text-2); max-width: 1400px; margin-top: 36px; }
+.fr-center .meta { display: flex; gap: 16px; margin-top: 46px; flex-wrap: wrap; }
+.fr-center .meta .badge { height: 44px; font-size: 18px; padding: 0 20px; }
+.fr-grid-bg { position: absolute; inset: 0; opacity: 0.45;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 30% 40%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 70% at 30% 40%, #000 30%, transparent 75%); }
+
+/* section frames: heading on top, content below */
+.fr-sec { position: absolute; left: 96px; right: 96px; top: 140px; bottom: 80px; z-index: 2; }
+.fr-sec h2 { font-size: 60px; max-width: none; }
+.fr-sec .lede { font-size: 28px; max-width: 1500px; margin-top: 18px; }
+.fr-sec .body { margin-top: 44px; }
+.fr-zoom { zoom: 1.45; }
+.fr-zoom-s { zoom: 1.25; }
+
+/* caption band for Ken-Burns clips (rendered as its own 1920x200 image) */
+.band { width: 1920px; height: 200px; background: #0b0f16; border-top: 1px solid var(--line-2); display: flex; align-items: center; gap: 36px; padding: 0 96px; box-sizing: border-box; }
+.band .bt { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; }
+.band .bc { font-size: 26px; color: var(--text-2); margin-top: 6px; line-height: 1.35; }
+.band .badge { height: 38px; font-size: 16px; padding: 0 18px; margin-left: auto; flex: none; }
+.panw { background: var(--bg); position: relative; overflow: hidden; }
+.panw img { display: block; }

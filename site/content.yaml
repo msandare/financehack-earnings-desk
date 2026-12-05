@@ -1,0 +1,63 @@
+# Editable copy for the showcase site (site/build_site.py reads this file).
+# Plain YAML. No email addresses: the build refuses to render anything that looks like one.
+
+project: Autonomous Earnings-Options Desk
+team: N00bs4EquitiesOPtions
+event: FinanceHack · December 5, 2026
+pitch: >-
+  An autonomous agent desk that trades earnings straddles on a point-in-time replay
+  and tells you honestly whether it has an edge.
+repo: https://github.com/msandare/financehack-earnings-desk
+
+# Team members (names only). Add the rest of the team here.
+members:
+  - Mike Sandare
+  - Alex Olive
+
+# Shown as pills under "Built with". Edit freely.
+tools:
+  - {name: Python 3.12, note: uv, lockfile}
+  - {name: Claude, note: research + forecasting agents, coding agents}
+  - {name: pandas + PyArrow, note: Parquet lake}
+  - {name: SQLite, note: journal + stores (P0 default)}
+  - {name: exchange-calendars, note: S / N sessions}
+  - {name: Databento OPRA, note: minute quotes, never published}
+  - {name: Alpaca, note: daily bars}
+  - {name: import-linter, note: information boundary in CI}
+  - {name: pytest + ruff, note: golden fixtures to the cent}
+  - {name: GitHub Actions, note: CI}
+  - {name: headless Chrome + ffmpeg, note: this page and its video}
+
+# Sponsor services. status: designed | used. "designed" renders as "integration point, behind a flag".
+# When the site is built with --run, services the run card marks active show "active in this run".
+sponsors:
+  - name: MongoDB Atlas
+    key: mongodb
+    status: designed
+    role: >-
+      Decision and outcome stores behind the existing repository interface. Separate database users
+      (desk_decision_rw vs desk_eval) turn the information boundary into a credential boundary.
+  - name: Atlas Vector Search
+    key: mongodb
+    status: designed
+    role: >-
+      Point-in-time evidence index: the $vectorSearch pre-filter on available_at runs inside the database,
+      so retrieval cannot reach a passage published after the cutoff.
+  - name: Archil
+    key: archil
+    status: designed
+    role: >-
+      Shared lake disk read by every agent (read-only mounts, checksum-verified at run start) and a separate
+      disk for the hidden QA oracle.
+  - name: Coder
+    key: coder
+    status: designed
+    role: >-
+      Isolated workspaces for coding agents; the evaluator gets its own workspace, the only one holding
+      outcome credentials.
+  - name: You.com
+    key: youcom
+    status: designed
+    role: >-
+      News search for sealed prospective forecasts only, behind the AsOf tool. Never used for historical
+      decisions, where a search index would leak the future.
