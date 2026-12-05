@@ -161,17 +161,18 @@ def account_metrics(rd: RunData, cfg, *, labels: Iterable[Label] = (), forecasts
         n_open_positions = sum(1 for p in pos.values() if p["qty"] > p["exit"])
         drows = [r for r in rd.decisions if r.get("account_id") == acct]
         nrows = sorted([r for r in rd.nav if r.get("account_id") == acct], key=lambda r: r.get("ts") or "")
+        # 18.5: trading ROI uses the ENDING bid-marked NAV. A mark missing only at an intermediate grid point
+        # (no lake quotes on another event's decision day) affects drawdown, not the ending NAV.
         incomplete_reasons = []
-        if any(not to_bool(r.get("nav_complete"), True) for r in nrows):
-            incomplete_reasons.append("nav.csv has an incomplete mark")
+        intermediate_missing = sum(1 for r in nrows[:-1] if not to_bool(r.get("nav_complete"), True))
         if any(not to_bool(r.get("nav_complete"), True) for r in drows):
-            incomplete_reasons.append("a decision row has nav_complete=false")
+            incomplete_reasons.append("a decision row has nav_complete=false (position open without a bid)")
         if n_open_positions:
-            if nrows:
+            if nrows and to_bool(nrows[-1].get("nav_complete"), True):
                 nav_end = to_int(nrows[-1].get("nav_cents"))
             else:
                 nav_end = cash
-                incomplete_reasons.append("open position without a bid mark")
+                incomplete_reasons.append("open position without a bid mark at the end of the window")
         else:
             nav_end = cash
         complete = not incomplete_reasons
@@ -246,6 +247,7 @@ def account_metrics(rd: RunData, cfg, *, labels: Iterable[Label] = (), forecasts
         out[acct] = {
             "account_id": acct, "policy": pol, "arm": arm, "c0_cents": c0, "ending_nav_cents": nav_end,
             "cash_cents": cash, "nav_complete": complete, "incomplete_reasons": incomplete_reasons,
+            "intermediate_marks_missing": intermediate_missing,
             "open_positions": n_open_positions, "open_cost_basis_cents": open_cost,
             "trading_pnl_cents": trading_pnl, "trading_roi_pct": troi,
             "trading_roi_pct_if_incomplete": None if complete else troi_val,
@@ -402,8 +404,9 @@ def population_funnel(rd: RunData, events: Iterable[PlannedEvent] = (), cfg=None
             out[pol.value] = {"note": f"no {pol.value} opportunities planned in this run", "primary": None,
                               "sensitivity": None}
             continue
+        run_parts = {str(p.partition) for p in plans}
         expected = sorted({p.event_id for p in plans} | {r.get("event_id") for r in drows}
-                          | ({e.event_id for e in ev.values()} if plans else set()))
+                          | {e.event_id for e in ev.values() if str(e.partition) in run_parts})
         pmap = {p.event_id: p for p in plans}
         res = {}
         for name, allowed in (("primary", primary_set), ("confirmed_only", {TimingClass.CONFIRMED}),
@@ -428,8 +431,9 @@ def population_funnel(rd: RunData, events: Iterable[PlannedEvent] = (), cfg=None
                     elif reason and FUNNEL_REASON_STAGE.get(reason) == st:
                         drop.add(eid)
                 alive -= drop
-                label = st if st != "timing" else ("timing_confirmed" if name == "primary"
-                                                   else "timing_confirmed_or_inferred")
+                label = st if st != "timing" else {
+                    "primary": "timing_" + "_or_".join(sorted(c.value.lower() for c in primary_set)),
+                    "confirmed_only": "timing_confirmed"}.get(name, "timing_confirmed_or_inferred")
                 stages.append({"stage": label, "count": len(alive), "denominator": prev})
                 prev = len(alive)
             per_acct = {}
@@ -625,6 +629,8 @@ def missingness_rows(rd: RunData, labels: list[Label], forecasts: list[MoveForec
 
 def conclusion(rd: RunData, accts: dict, comps: dict, fc: dict, labels: list[Label], cfg,
                events: list[PlannedEvent]) -> str:
+    run_parts = {str(p.partition) for p in rd.plans}
+    events = [e for e in events if not run_parts or str(e.partition) in run_parts]
     ev_ids = {e.event_id for e in events} | {p.event_id for p in rd.plans}
     n_runup = sum(1 for p in rd.plans if Policy(p.policy) == Policy.RUNUP)
     n_through = sum(1 for p in rd.plans if Policy(p.policy) == Policy.THROUGH)
@@ -637,6 +643,9 @@ def conclusion(rd: RunData, accts: dict, comps: dict, fc: dict, labels: list[Lab
         for e in events:
             tc[e.event_id] = TimingClass(e.timing_class)
         confirmed = sum(1 for v in tc.values() if v == TimingClass.CONFIRMED)
+        inferred = sum(1 for v in tc.values() if v == TimingClass.INFERRED)
+    else:
+        inferred = None
     priced = len({lab.event_id for lab in labels if lab.y is not None}) if labels else None
 
     def a(acct, field, why=None):
@@ -656,8 +665,9 @@ def conclusion(rd: RunData, accts: dict, comps: dict, fc: dict, labels: list[Lab
     return (
         f"Across {_fill(len(ev_ids) if ev_ids else None, 'no events or plans in this run')} expected releases "
         f"({n_runup} run-up and {n_through} through-release opportunities), "
-        f"{_fill(confirmed, 'no timing evidence available')} had confirmed timing (inferred rows reported "
-        f"separately) and {_fill(priced, 'no labels supplied to the evaluator')} had priced exits. "
+        f"{_fill(confirmed, 'no timing evidence available')} had confirmed and "
+        f"{_fill(inferred, 'no timing evidence available')} had inferred timing (primary timing classes: "
+        f"{'+'.join(sorted(c.value for c in primary_timing_classes(cfg)))}) and {_fill(priced, 'no labels supplied to the evaluator')} had priced exits. "
         f"The price-only account traded {a('RUNUP:PRICE_ONLY', 'packages_traded')} packages (run-up) and "
         f"{a('THROUGH:PRICE_ONLY', 'packages_traded')} (through-release); the challenger traded "
         f"{a('RUNUP:CHALLENGER', 'packages_traded')} and {a('THROUGH:CHALLENGER', 'packages_traded')}. "
