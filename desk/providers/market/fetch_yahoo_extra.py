@@ -10,12 +10,12 @@ import time
 from pathlib import Path
 
 import pandas as pd
-import yfinance as yf
 
 DATA_ROOT = Path(os.environ.get("DESK_DATA_ROOT", "/local/home/oliaalex/options_universe/data_raw"))
 
 
 def main() -> None:
+    import yfinance as yf  # data-acquisition only; not a CI dependency
     tickers = sorted(set(pd.read_csv(DATA_ROOT / "cohort/cohort_events.csv")["ticker"]) | {"AVGO"})
     if len(sys.argv) > 1:
         tickers = sys.argv[1:]
