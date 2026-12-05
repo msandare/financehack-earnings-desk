@@ -43,7 +43,10 @@ Never show `python -m desk.lake gate-nxpi` or any raw quote output on the record
 > the build if code crosses that line. Golden fixtures pass to the cent, an independent QA agent attacks the
 > engine with hidden scenarios, and seeded bugs like midpoint fills must be caught.
 
-**1:35–2:20 — the sealed result** *(site results section: funnel, then verdicts)*
+**1:35–2:20 — the sealed result** *(site results section: the "What we are testing" table, funnel, then verdicts)*
+> We test five hypotheses, each against a no-effect null: the machinery is exact; run-up straddles make money;
+> a history-versus-implied signal picks better trades; AI agents forecast moves better; and those forecasts are
+> good enough to trade on.
 > On the sealed test block, eleven real releases from July to November 2026, the models wanted to buy on every
 > eligible event, but the ask stayed above their limits, so price-only and challenger never traded. Had they
 > bought, they would have lost about sixteen percent per package through the release. The always-buy control lost

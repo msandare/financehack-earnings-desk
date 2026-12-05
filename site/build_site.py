@@ -1127,10 +1127,80 @@ def accounts_table(rows: list[dict]) -> str:
             f'<th class="r">NAV complete</th></tr></thead><tbody>{"".join(body)}</tbody></table></div>')
 
 
+# Plain-language hypotheses (TDD 1.2). title, question tested, null (no-effect) reading, how it is measured.
+HYP_INFO = {
+    "H1": ("The machinery is trustworthy",
+           "Does the desk run end to end, point-in-time, and reconcile every cent?",
+           "At least one balance error, duplicate fill or look-ahead (clock leak).",
+           "Golden fixtures to the cent, ledger audit, invariants, independent recompute"),
+    "H2": ("Run-up straddles make money",
+           "Does buying an at-the-money straddle 3 sessions before earnings and selling just before the release earn "
+           "positive ROI after crossing the full spread and paying fees?",
+           "Economic ROI is zero or negative (no edge above δ = 0.5 pp).",
+           "Always-buy run-up account vs cash"),
+    "H3": ("The history-vs-implied signal picks better trades",
+           "When a stock's past earnings moves are large relative to what options imply, is a straddle held through "
+           "the release worth more at exit, so the challenger beats the price-only model?",
+           "No difference: the challenger's incremental ROI over price-only is zero or negative.",
+           "Challenger account minus price-only account, through-release"),
+    "H4": ("AI agents forecast the stock move better",
+           "Do the LLM move-forecast agents predict the size of the post-earnings stock move better than a historical "
+           "baseline?",
+           "The agent's weighted interval score (WIS) is no better than the baseline's.",
+           "Paired WIS, agent minus baseline, on events after the models' knowledge cutoffs"),
+    "H5": ("AI forecasts are good enough to trade on",
+           "Do the agents' forecasts add information to the pricing model, enough to be promoted from shadow to a "
+           "funded trading input?",
+           "The agent adds nothing: no lower exit-value error and no better trade selection.",
+           "Four promotion criteria (TDD 8.5), including 10+ prospective events"),
+    "H6": ("A defined-risk short butterfly makes money (deferred)",
+           "Does selling premium through the release with capped risk earn positive ROI?",
+           "Economic ROI is zero or negative.",
+           "Shadow account; not built for the event (P1)"),
+    "Research": ("Research changes decisions for the better",
+                 "Do research-driven adjustments and vetoes improve ROI over the challenger, after their cost?",
+                 "Research adds nothing (incremental ROI zero or negative).",
+                 "Research account minus challenger account"),
+}
+
+
+def _hyp_key(h: str) -> str:
+    h = str(h)
+    return "Research" if h.lower().startswith("research") else h.split()[0]
+
+
 def hyp_html(items: list[tuple[str, str, str | None, str]]) -> str:
-    return '<div class="hyps">' + "".join(
-        f'<div class="hyp"><span class="h">{esc(h)}</span>{verdict_chip(v)}<span class="d">{esc(c)}{" · " if d else ""}{esc(d)}</span></div>'
-        for h, c, v, d in items) + "</div>"
+    out = []
+    for h, c, v, d in items:
+        info = HYP_INFO.get(_hyp_key(h))
+        title = f"{h} · {info[0]}" if info else h
+        q = f'<span class="q">{esc(info[1])}</span>' if info else ""
+        out.append(f'<div class="hyp"><span class="h">{esc(title)}</span>{verdict_chip(v)}{q}'
+                   f'<span class="d">{esc(c)}{" · " if d else ""}{esc(d)}</span></div>')
+    return '<div class="hyps">' + "".join(out) + "</div>"
+
+
+def hypotheses_table(items: list[tuple[str, str, str | None, str]], tiles: list) -> str:
+    verdict = {}
+    for h, _c, v, _d in items:
+        verdict.setdefault(_hyp_key(h), []).append((h, v))
+    mech_ok = tiles and all(str(val) == "0" for _k, val in tiles)
+    rows = []
+    for key in ("H1", "H2", "H3", "H4", "H5", "Research", "H6"):
+        title, q, null, how = HYP_INFO[key]
+        if key == "H1":
+            res = "HOLDS (0 errors on every check)" if mech_ok else "see Mechanics checks"
+        elif key == "H6":
+            res = "not tested (deferred)"
+        else:
+            vs = verdict.get(key, [])
+            res = "; ".join((f"{h.split('(')[-1].rstrip(')')}: " if len(vs) > 1 else "") + str(v or "n/a")
+                            for h, v in vs) or "not in this run"
+        rows.append(f'<tr><td><b>{esc(key)}</b><br><span class="m">{esc(title)}</span></td><td>{esc(q)}</td>'
+                    f'<td>{esc(null)}</td><td>{esc(how)}</td><td class="m">{esc(res)}</td></tr>')
+    return ('<div class="tw"><table class="tbl hyptbl"><thead><tr><th>Hypothesis</th><th>Question tested</th>'
+            '<th>Null (no effect)</th><th>How it is measured</th><th>Verdict</th></tr></thead><tbody>'
+            + "".join(rows) + "</tbody></table></div>")
 
 
 def results_fixture(m: WF0) -> dict:
@@ -1270,6 +1340,9 @@ def results_html(res: dict) -> str:
                    f'denominator</p>{funnel_html(stages)}</div>')
     if not res["funnel"]:
         out.append('<div class="card"><h3>Population funnel</h3><p class="sub">not available in this run</p></div>')
+    out.append(f'<div class="card span2" data-reveal><h3>What we are testing</h3><p class="sub">each hypothesis, the null '
+               f'(no-effect) reading it must beat, and the verdict from the ordered rubric</p>'
+               f'{hypotheses_table(res["hyps"], res["tiles"])}</div>')
     out.append(f'<div class="card" data-reveal><h3>Verdicts</h3><p class="sub">ordered rubric (18.8); the first rule that '
                f'matches decides</p>{hyp_html(res["hyps"])}</div>')
     out.append(f'<div class="card span2" data-reveal><h3>Accounts</h3><p class="sub">economic ROI on $50,000 starting equity '
