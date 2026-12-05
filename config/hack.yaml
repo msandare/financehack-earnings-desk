@@ -1,0 +1,63 @@
+version: "2.1"
+universe: [COST, WMT, TGT, TXN, NXPI, ADI]
+calendar:
+  releases_from: 2024-01-01
+  releases_to: 2026-11-30
+  partitions:
+    train: [2024-01-01, 2025-12-31]
+    validation: [2026-01-01, 2026-06-30]
+    test: [2026-07-01, 2026-11-30]
+  development_cases: [COST-FY2025Q4, TXN-2025Q3, NXPI-2025Q3]
+  inferred_timing: {min_prior_same_class: 4, amc_call_at_or_after: "16:30", bmo_call_at_or_before: "10:00"}
+timing:
+  runup: {entry: "15:45", entry_offset_sessions: -3, exit: "15:45"}
+  through: {entry: "15:45", exit_next_session: "10:00", forecast_issue: "15:30"}
+  research_start: "09:30"
+  research_deadline_before_t0_min: 5
+  order_validity_s: 120          # frames ending in (t0, t0 + 120 s], deadline inclusive
+  schedule_refresh_before_t0_s: 60
+  last_entry: "15:50"
+  exit_retry_minutes: 5
+selection:
+  max_days_to_expiry: 21
+  strike_fallbacks: 2
+  funded_max_spread: 0.08
+  label_max_spread: 0.25
+  spot_max_age_s: 60
+models:
+  trim_fraction: 0.10
+  min_events: 8
+  min_per_bin: 3
+  shrink_k: 8
+  hist_moves_k: 8
+  hist_moves_min: 4
+  tau_rule: train_median_features_only
+mandate:
+  starting_equity_usd: 50000
+  position_cap_fraction: 0.10
+  target_premium_usd: 4000
+  max_concurrent: 4
+  fee_per_contract_side_usd: 0.70
+  surplus_min_usd: 5
+  surplus_fraction_of_premium: 0.03
+  always_buy_limit_multiplier: 1.02
+shared_manifest:
+  window: [2026-10-01, 2026-11-30]
+  broader_cohort_size: 35
+  selection_salt: "v2.1"
+
+providers:
+  databento: {dataset: OPRA.PILLAR, quotes_schema: cbbo-1m, defs_schema: definition, stype_in: parent}
+  alpaca: {feed: sip}
+  sec: {max_rps: 5}
+evaluation:
+  bootstrap: {resamples: 2000, seed: 20261205, cluster: release_date, interval: 0.80}
+  delta_pp: 0.50
+
+sponsors:
+  mongodb:  {enabled: false, decision_db: desk_decision, outcome_db: desk_outcome, public_db: desk_public, max_pool_size: 5, bulk_batch: 50, tier: M10, region: aws-us-east-1, evidence_collection: evidence_chunks, vector_index: evidence_vs, change_streams: false}
+  youcom:   {enabled_prospective: false, enabled_historical: false, max_calls_per_research_job: 3, max_calls_per_forecast: 2, extraction_mode: full_page}
+  archil:   {enabled: false, lake_disk: financehack-lake, oracle_disk: financehack-oracle, region: aws-us-east-1, lake_mount: /mnt/lake}
+  monk:     {enabled: false, deploy_window: ["15:15", "15:45"]}
+  cognee:   {build_time_only: true}
+  coder:    {enabled: false}

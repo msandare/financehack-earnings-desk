@@ -1,0 +1,325 @@
+{
+ "actual_releases": [],
+ "config_overrides": {
+  "mandate": {
+   "fee_per_contract_side_usd": "0.50",
+   "position_cap_fraction": "0.501",
+   "starting_equity_usd": 1000,
+   "target_premium_usd": 501
+  }
+ },
+ "daily_closes": [],
+ "events": [],
+ "expected": {
+  "accounts": {
+   "THROUGH:RESEARCH": {
+    "cash_path_cents": [
+     100000,
+     49900,
+     97800
+    ],
+    "economic_pnl_cents": -2400,
+    "economic_roi_pct": "-2.40",
+    "final_cash_cents": 97800,
+    "final_reserved_cents": 0,
+    "nav_complete": true,
+    "realized_pnl_cents": -2200,
+    "return_on_committed_pct": "-4.39",
+    "rows": {
+     "GFA-E1": "FILLED_CLOSED",
+     "GFB-E1": "UNAFFORDABLE"
+    },
+    "trading_pnl_cents": -2200,
+    "trading_roi_pct": "-2.20"
+   }
+  },
+  "duplicate_fill_replay_changes_nothing": true
+ },
+ "fixture_id": "GF-1",
+ "leg_quotes": [
+  {
+   "ask": "2.4",
+   "ask_size": 50,
+   "bid": "2.3",
+   "bid_size": 50,
+   "frame_end": "2025-03-03T20:45:00.000000Z",
+   "instrument_id": 103,
+   "record_ts": "2025-03-03T20:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.6",
+   "ask_size": 50,
+   "bid": "2.5",
+   "bid_size": 50,
+   "frame_end": "2025-03-03T20:45:00.000000Z",
+   "instrument_id": 203,
+   "record_ts": "2025-03-03T20:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.4",
+   "ask_size": 50,
+   "bid": "2.3",
+   "bid_size": 50,
+   "frame_end": "2025-03-03T20:46:00.000000Z",
+   "instrument_id": 103,
+   "record_ts": "2025-03-03T20:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.6",
+   "ask_size": 50,
+   "bid": "2.5",
+   "bid_size": 50,
+   "frame_end": "2025-03-03T20:46:00.000000Z",
+   "instrument_id": 203,
+   "record_ts": "2025-03-03T20:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.5",
+   "ask_size": 50,
+   "bid": "2.3",
+   "bid_size": 50,
+   "frame_end": "2025-03-04T15:01:00.000000Z",
+   "instrument_id": 103,
+   "record_ts": "2025-03-04T15:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.7",
+   "ask_size": 50,
+   "bid": "2.5",
+   "bid_size": 50,
+   "frame_end": "2025-03-04T15:01:00.000000Z",
+   "instrument_id": 203,
+   "record_ts": "2025-03-04T15:01:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.8",
+   "ask_size": 50,
+   "bid": "2.7",
+   "bid_size": 50,
+   "frame_end": "2025-03-03T20:45:00.000000Z",
+   "instrument_id": 301,
+   "record_ts": "2025-03-03T20:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.8",
+   "ask_size": 50,
+   "bid": "2.7",
+   "bid_size": 50,
+   "frame_end": "2025-03-03T20:45:00.000000Z",
+   "instrument_id": 302,
+   "record_ts": "2025-03-03T20:45:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.8",
+   "ask_size": 50,
+   "bid": "2.7",
+   "bid_size": 50,
+   "frame_end": "2025-03-03T20:46:00.000000Z",
+   "instrument_id": 301,
+   "record_ts": "2025-03-03T20:46:00.000000Z",
+   "status": "OK"
+  },
+  {
+   "ask": "2.8",
+   "ask_size": 50,
+   "bid": "2.7",
+   "bid_size": 50,
+   "frame_end": "2025-03-03T20:46:00.000000Z",
+   "instrument_id": 302,
+   "record_ts": "2025-03-03T20:46:00.000000Z",
+   "status": "OK"
+  }
+ ],
+ "mode": "FIXTURE",
+ "move_forecasts": [],
+ "plans": [
+  {
+   "a0": "5",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:RESEARCH",
+     "action": "BUY",
+     "arm": "RESEARCH",
+     "flags": [],
+     "limit": "5",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 1,
+     "v": null
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "GFA-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "GFA",
+   "legs": [
+    {
+     "expiration": "2025-03-07",
+     "instrument_id": 103,
+     "multiplier": 100,
+     "raw_symbol": "GFA   250307C00050000",
+     "right": "C",
+     "strike": "50"
+    },
+    {
+     "expiration": "2025-03-07",
+     "instrument_id": 203,
+     "multiplier": 100,
+     "raw_symbol": "GFA   250307P00050000",
+     "right": "P",
+     "strike": "50"
+    }
+   ],
+   "p0": "4.9",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "2",
+   "run_id": "fixture-gf1",
+   "s0": "0.04081632653061224489795918367",
+   "schedule_refresh_at": "2025-03-03T20:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "5",
+    "b0": "4.8",
+    "event_id": "GFA-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.098",
+    "legs": [
+     {
+      "expiration": "2025-03-07",
+      "instrument_id": 103,
+      "multiplier": 100,
+      "raw_symbol": "GFA   250307C00050000",
+      "right": "C",
+      "strike": "50"
+     },
+     {
+      "expiration": "2025-03-07",
+      "instrument_id": 203,
+      "multiplier": 100,
+      "raw_symbol": "GFA   250307P00050000",
+      "right": "P",
+      "strike": "50"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "4.9",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "fixture-gf1",
+    "snapshot_id": "4e5b0cb34a95773612febc46e31ee17e36b5c692425f21c193f2e89fef0dbbaf",
+    "spot_mid": "50",
+    "t0": "2025-03-03T20:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-03-03T20:45:00.000000Z",
+   "u": "2025-03-04T15:00:00.000000Z"
+  },
+  {
+   "a0": "5.6",
+   "arm_decisions": [
+    {
+     "account_id": "THROUGH:RESEARCH",
+     "action": "BUY",
+     "arm": "RESEARCH",
+     "flags": [],
+     "limit": "5.6",
+     "model_id": null,
+     "primary_reason": null,
+     "proposed_quantity": 1,
+     "v": null
+    }
+   ],
+   "eligibility_reason": null,
+   "event_id": "GFB-E1",
+   "flags": [
+    "SYNTHETIC"
+   ],
+   "issuer": "GFB",
+   "legs": [
+    {
+     "expiration": "2025-03-07",
+     "instrument_id": 301,
+     "multiplier": 100,
+     "raw_symbol": "GFB   250307C00060000",
+     "right": "C",
+     "strike": "60"
+    },
+    {
+     "expiration": "2025-03-07",
+     "instrument_id": 302,
+     "multiplier": 100,
+     "raw_symbol": "GFB   250307P00060000",
+     "right": "P",
+     "strike": "60"
+    }
+   ],
+   "p0": "5.5",
+   "partition": "fixture",
+   "policy": "THROUGH",
+   "research_cost_usd": "0",
+   "run_id": "fixture-gf1",
+   "s0": "0.03636363636363636363636363636",
+   "schedule_refresh_at": "2025-03-03T20:44:00.000000Z",
+   "schedule_revised": false,
+   "skipped_strikes": [],
+   "snapshot": {
+    "a0": "5.6",
+    "b0": "5.4",
+    "event_id": "GFB-E1",
+    "evidence_ids": [],
+    "forecasts": {},
+    "hist_move": null,
+    "im0": "0.09166666666666666666666666667",
+    "legs": [
+     {
+      "expiration": "2025-03-07",
+      "instrument_id": 301,
+      "multiplier": 100,
+      "raw_symbol": "GFB   250307C00060000",
+      "right": "C",
+      "strike": "60"
+     },
+     {
+      "expiration": "2025-03-07",
+      "instrument_id": 302,
+      "multiplier": 100,
+      "raw_symbol": "GFB   250307P00060000",
+      "right": "P",
+      "strike": "60"
+     }
+    ],
+    "mode": "FIXTURE",
+    "model_ids": {},
+    "p0": "5.5",
+    "policy": "THROUGH",
+    "ratio": null,
+    "research_status": "COMPLETE",
+    "run_id": "fixture-gf1",
+    "snapshot_id": "40b7e562d1f0aabade13c8d36fe52b90526225b9fb8e14d4972f8d512d0c7e68",
+    "spot_mid": "60",
+    "t0": "2025-03-03T20:45:00.000000Z",
+    "timing_class": "CONFIRMED"
+   },
+   "t0": "2025-03-03T20:45:00.000000Z",
+   "u": "2025-03-04T15:00:00.000000Z"
+  }
+ ],
+ "run_id": "fixture-gf1",
+ "synthetic": true
+}
