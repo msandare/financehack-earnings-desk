@@ -17,14 +17,14 @@ write `run.json` with `desk.cli.runcard.write_run_card(...)`. Never put env-var 
 | Command | Target | Owner | Options |
 | --- | --- | --- | --- |
 | `python -m desk doctor --mode fixture` | `desk.cli.doctor:doctor` | A10 | `--mode`, `--config` |
-| `python -m desk replay --fixtures all --mode fixture` | `desk.execution.cli:replay` + `desk.execution.cli:replay_fixtures` (via A10 handler `desk.cli.commands:replay`) | A8 | `--fixtures`, `--mode`, `--partition`, `--config` |
+| `python -m desk replay --fixtures all --mode fixture` | `desk.execution.cli:replay` + `desk.execution.cli:replay_fixtures` (via A10 handler `desk.cli.commands:replay`) | A8 | `--fixtures`, `--mode`, `--partition`, `--events`, `--config` |
 | `python -m desk audit --run last --check balances,clock,dedup,invariants` | `desk.execution.cli:audit_run` (via A10 handler `desk.cli.commands:audit`) | A8 | `--run`, `--check`, `--config` |
 | `python -m desk lake verify --manifest data/MANIFEST.sha256` | `desk.lake.cli:lake_verify` | A2 | `--manifest`, `--config` |
 | `python -m desk lake carryforward-check --case NXPI-2025Q3` | `desk.lake.cli:carryforward_check` | A2 | `--case`, `--config` |
 | `python -m desk calendar build --config config/hack.yaml` | `desk.providers.events.cli:calendar_build` | A1 | `--config` |
 | `python -m desk calendar check` | `desk.providers.events.cli:calendar_check` | A1 | `--config` |
 | `python -m desk research run --partition train,validation --config config/hack.yaml` | `desk.research.cli:research_run` | A3 | `--partition`, `--config` |
-| `python -m desk labels build --partition train,validation` | `desk.evaluation.cli:labels_build` | A9 | `--partition`, `--config` |
+| `python -m desk labels build --partition train,validation` | `desk.evaluation.cli:labels_build` | A9 | `--partition`, `--run`, `--fixture`, `--config` |
 | `python -m desk train --partition train --config config/hack.yaml` | `desk.models.cli:train` | A4 | `--partition`, `--config` |
 | `python -m desk models freeze` | `desk.models.cli:models_freeze` | A4 | `--config` |
 | `python -m desk forecast run --cohort shared --config config/hack.yaml` | `desk.forecast.cli:forecast_run` | A6 | `--cohort`, `--config` |

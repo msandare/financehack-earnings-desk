@@ -53,6 +53,10 @@ providers:
 evaluation:
   bootstrap: {resamples: 2000, seed: 20261205, cluster: release_date, interval: 0.80}
   delta_pp: 0.50
+  # Decision 2026-12-05 (Human A): no dated advance notices were collected, so every event is INFERRED
+  # (4 prior same-class releases + EDGAR/Yahoo agreement). INFERRED is primary, disclosed on every scorecard;
+  # a CONFIRMED-only funnel is still printed.
+  primary_timing_classes: [CONFIRMED, INFERRED]
 
 sponsors:
   mongodb:  {enabled: false, decision_db: desk_decision, outcome_db: desk_outcome, public_db: desk_public, max_pool_size: 5, bulk_batch: 50, tier: M10, region: aws-us-east-1, evidence_collection: evidence_chunks, vector_index: evidence_vs, change_streams: false}
