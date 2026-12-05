@@ -56,7 +56,9 @@ replay, and reports honestly whether it has an edge, no edge, or not enough evid
     −0.0062 to −0.0028). The sealed agent series mixes models, so the 40-event per-model table below is the
     cleaner comparison.
   - H5: **NOT PROMOTED** (by construction on the event day).
-- **Move forecasts on the 40-event shared manifest** (Oct–Nov 2026, all after the models' stated cutoff;
+- **Move forecasts on the 40-event shared manifest** (Oct–Nov 2026, all after the models' stated cutoff; per-event
+  forecasts and realized moves in `results/forecast_cohort/`, recomputed independently with the evaluator's own
+  WIS and bootstrap code;
   event-cluster bootstrap, 80% interval):
 
   | Model | n | Mean WIS | Paired diff vs baseline | Reading |
@@ -96,7 +98,8 @@ With 11 events per policy, INCONCLUSIVE and INCOMPLETE are the honest outcomes. 
   Mutation tests must kill seeded bugs: midpoint fills, a future exit funding an earlier entry, a stale schedule,
   a zero-bid leg treated as sold, and money rounding.
 - **Sealed before scoring:** test events sha256 `ab5b9540…4143845`, seal sha256 `0acfb58c…f97e1a`, code `4ec829d`,
-  journal hash `3082a1c7d446` (from the run log; it is not in the committed results). Evaluator reporting fixes made
+  journal hash `3082a1c7d446…`. A second replay of the sealed test block from the same frozen inputs
+  reproduced the identical journal hash (`results/historical-test-20261205T175452Z/reproducibility.txt`). Evaluator reporting fixes made
   after the seal changed no decision or journal entry; one of them changed the H2 verdict (see Results).
 
 ## Tools we built
