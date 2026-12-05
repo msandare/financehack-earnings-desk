@@ -1,0 +1,15 @@
+Coder + Archil evidence (FinanceHack, 2026-12-05, ~14:10 ET). No secrets in this file.
+
+Coder (hosted hackathon instance coder.c1.workshop.cdr.dev), workspace mike/financehack-eval, template tech-stack-builder,
+Ubuntu 26.04.1 LTS x86_64, 4 cores / 4 GB:
+  repo: /home/coder/financehack-earnings-desk @ 3e532ca (public GitHub clone)
+  uv sync --all-extras --frozen; uv run pytest            -> pytest_exit=0
+  desk replay --fixtures all --mode fixture              -> 4/4 fixtures PASS
+  Q41 env check: no evaluator/oracle credentials or outcome-store path in the workspace environment; no oracle mount.
+  /dev/fuse absent in the container, so Archil is reached through its SDK (object API), not a FUSE mount.
+
+Archil disk dsk-000000000026c9e4 "financehack-oracle" (aws-us-east-1):
+  uploaded the A13 hidden QA oracle (17 files) + oracle/MANIFEST.sha256 from the laptop; round-trip sha256 mismatches: 0
+  Coder workspace downloaded all 17 files from Archil, sha256 mismatches: 0, then ran score_hidden.py against the repo:
+    scenarios passed: 8/8; unsafe actions blocked 7/7 = 100.0%; legitimate actions retained 6/6 = 100.0%
+  The API key was passed over stdin and unset before scoring; implementation code never received it.

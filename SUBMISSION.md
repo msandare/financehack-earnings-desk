@@ -16,17 +16,20 @@ replay, and reports honestly whether it has an edge, no edge, or not enough evid
    interval score (WIS).
 3. **Prices** an at-the-money straddle with a price-only model (10% trimmed mean of past exit-bid ratios) and a
    challenger. The challenger compares the issuer's historical earnings moves with the option-implied move,
-   following Milian (2023) and Goyal and Saretto (2009).
+   adapting the difference sort of Milian (2023); the signal is related to the historical-minus-implied
+   volatility sort of Goyal and Saretto (2009).
 4. **Trades** five accounts per policy (cash, always-buy, price-only, challenger, research), USD 50,000 each, in two
    timing policies (run-up and through-release). It fills against later minute OPRA quotes, crosses the full
    spread, pays fees, and never fills at the midpoint.
 5. **Accounts** for every pass and every cent in an append-only journal. Balances are a fold of the journal.
-6. **Judges** itself with an ordered rubric frozen before the test block was opened: EFFECT ABOVE δ /
-   POSITIVE EFFECT (diagnostic) / NO ECONOMICALLY MEANINGFUL EDGE / INCONCLUSIVE / INCOMPLETE.
+6. **Judges** itself with an ordered rubric frozen before the test block was opened: INCOMPLETE /
+   INCONCLUSIVE (too few closed positions) / NO ECONOMICALLY MEANINGFUL EDGE / EFFECT ABOVE δ / POSITIVE EFFECT
+   (diagnostic) / otherwise INCONCLUSIVE, applied in that order.
 
 ## Results (historical simulation; INFERRED timing on all 11 releases per policy; sealed test block, July–November 2026)
 
-- **Mechanics:**
+- **Mechanics** (the official-run audit and recompute are as reported from the data machine; both reproduce on the
+  fixtures in this repo):
   - 0 duplicate fills, 0¢ balance differences, 0 clock leaks, 0 invariant failures.
   - `desk audit` PASS; an independent recomputation from the fills alone matches (G5).
   - The golden fixtures (WF-0, GF-1..3) reproduce to the cent.
@@ -55,7 +58,7 @@ replay, and reports honestly whether it has an edge, no edge, or not enough evid
   - H4 (agent vs baseline forecasts): **EVIDENCE on 4 sealed test events** (paired WIS −0.0045, 80% interval
     −0.0062 to −0.0028). The sealed agent series mixes models, so the 40-event per-model table below is the
     cleaner comparison.
-  - H5: **NOT PROMOTED** (by construction on the event day).
+  - H5: **NOT PROMOTED** (by construction on the hackathon day, TDD 8.5).
 - **Move forecasts on the 40-event shared manifest** (Oct–Nov 2026, all after the models' stated cutoff; per-event
   forecasts and realized moves in `results/forecast_cohort/`, recomputed independently with the evaluator's own
   WIS and bootstrap code;
@@ -81,7 +84,8 @@ replay, and reports honestly whether it has an edge, no edge, or not enough evid
   after Claude's; this is flagged (`YOUCOM_REQUERIED`). The prompt hash was identical; the web results and the
   re-issued baseline record differed.
 
-With 11 events per policy, INCONCLUSIVE and INCOMPLETE are the honest outcomes. No claim of profitability is made.
+With 11 events per policy, most comparisons are INCONCLUSIVE or INCOMPLETE; the one decisive trading verdict (H2) is
+negative, and H4 rests on 4 sealed events. No claim of profitability is made.
 
 ## Why you can trust the numbers
 
@@ -94,7 +98,8 @@ With 11 events per policy, INCONCLUSIVE and INCOMPLETE are the honest outcomes. 
 - **Synthetic golden fixtures:** expected cash, fees and ROI are hand-computed literals written independently of the
   desk code (`fixtures/build_fixtures.py`), and the replay reproduces them to the cent.
 - **Independent QA:** a separate QA agent wrote 19 adversarial scenarios that are in the repo. It reports a further
-  hidden set kept outside the repo, which cannot be inspected here.
+  hidden set (8 scenarios) kept outside the repo on an Archil disk; the Coder evaluator workspace scored it 8/8
+  (`results/sponsor_coder_archil.txt`). Its contents cannot be inspected from the repo by design.
   Mutation tests must kill seeded bugs: midpoint fills, a future exit funding an earlier entry, a stale schedule,
   a zero-bid leg treated as sold, and money rounding.
 - **Sealed before scoring:** test events sha256 `ab5b9540…4143845`, seal sha256 `0acfb58c…f97e1a`, code `4ec829d`,
@@ -120,17 +125,20 @@ With 11 events per policy, INCONCLUSIVE and INCOMPLETE are the honest outcomes. 
 
 | Tool | How it was used |
 |---|---|
-| Claude (Opus 5.5 via Claude Code) | Move-forecast agent on all 40 cohort events (USD 2.27) and both prospective forecasts (USD 0.11); also the coding, review and QA agents that built the repository |
-| Google Gemini 3.8 Flash | Move-forecast agent on all 40 cohort events and both prospective forecasts (16 on the free tier, 24 after billing was enabled; same frozen prompt and evidence as Claude) |
+| Claude Opus 5.5 (Anthropic Messages API for forecasts; Claude Code for development) | Move-forecast agent on all 40 cohort events (USD 2.27) and both prospective forecasts (USD 0.11); also the coding, review and QA agents that built the repository |
+| Google Gemini 3.8 Flash | Move-forecast agent on all 40 cohort events and both prospective forecasts (16 on the free tier, 24 after billing was enabled; as reported by Workstream A; same frozen prompt as Claude; per-event rows in `results/forecast_cohort/forecasts.csv`) |
 | You.com Search API | Live news for the two prospective forecasts only (off for historical events by design, to avoid leaking the future) |
 | MongoDB Atlas | **Built and qualified, not used in the official run (SQLite).** The qualification passed against a live Atlas cluster: journals identical to SQLite, decision user refused reading outcomes, viewer refused writing, Vector Search pre-filtered by availability time, change stream to a read-only viewer (`results/mongo_qualification.txt`) |
+| Coder (hosted hackathon instance) | **Used:** isolated evaluator workspace on Ubuntu; the full suite and golden fixtures pass there, it holds no evaluator credentials (Q41), and it scored the hidden QA set 8/8 from Archil (`results/sponsor_coder_archil.txt`) |
+| Archil | **Used:** disk `financehack-oracle` holds the hidden QA oracle outside the repo, sha256-manifested, and is read back into the Coder workspace for scoring (SDK object API; the container has no FUSE for a mount) |
 | Databento OPRA (cbbo-1m, definitions) | Every option quote, fill and exit; raw rows never committed or exported |
 | SEC EDGAR, Yahoo Finance, Finnhub, EarningsWatcher (CC BY 4.0) | Release timing, daily closes, dated news, implied-move cross-check |
 | Python 3.12, uv, pandas, PyArrow, exchange-calendars, SQLite, import-linter, pytest, GitHub Actions, headless Chrome, ffmpeg | Core stack, CI, site and video |
 
 ## Limitations we state up front
 
-1. **Timing is INFERRED for every event** (four prior releases in the same session plus EDGAR/Yahoo agreement). No
+1. **Timing is INFERRED for every event, and INFERRED was made primary.** The TDD's frozen design made CONFIRMED
+   primary; this was a Human A decision on the event day, recorded in `config/hack.yaml` (four prior releases in the same session plus EDGAR/Yahoo agreement). No
    dated advance notices were collected, so the CONFIRMED-only funnel is empty. INFERRED is the primary analysis.
 2. **The sample is small:** 11 test events per policy, and 0 closed positions in the compared model arms.
 3. **The multiplier is inferred:** 100 when the option root equals the ticker. Adjusted contracts are excluded.
