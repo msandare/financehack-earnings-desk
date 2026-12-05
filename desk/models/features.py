@@ -66,7 +66,7 @@ def hist_move(moves: pd.DataFrame | None, ticker: str, t0: datetime, k: int = 8,
 def ratio(hist: Decimal | None, im0: Decimal | None) -> Decimal | None:
     if hist is None or im0 is None or im0 <= 0:
         return None
-    return q12(hist / im0)
+    return hist / im0          # exact Decimal division, as in the A0 snapshot (no quantization)
 
 
 def load_g1(path, event_id: str, cutoff: datetime | None = None, policy: str | None = None) -> Decimal | None:

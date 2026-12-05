@@ -46,10 +46,10 @@ class PredictResult:
     flags: tuple[str, ...] = ()     # NO_FEATURE_SUPPORT etc.
     detail: dict = field(default_factory=dict)
 
-    def to_contract(self):
+    def to_contract(self) -> Forecast | Unsupported:
         if self.value is None:
-            return Unsupported(self.reason or R.INSUFFICIENT_SUPPORT)
-        return Forecast(self.value, self.model_id)
+            return Unsupported(model_id=self.model_id, reason=R.to_primary(self.reason or R.INSUFFICIENT_SUPPORT))
+        return Forecast(model_id=self.model_id, value=self.value)
 
 
 @lru_cache(maxsize=1)

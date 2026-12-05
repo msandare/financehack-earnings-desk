@@ -39,10 +39,27 @@ class _ModuleAdapter:
         return self._m.chain_at(ticker, frame_end_utc)
 
     def spot_at(self, ticker, ts_utc):
-        return self._m.spot_at(ticker, ts_utc)
+        try:
+            sq = self._m.spot_at(ticker, ts_utc)
+        except TypeError:
+            # desk.lake built a pre-A0 SpotQuote (source=..., no issuer): rebuild the parity spot here.
+            return _parity_spot_shim(self._m, ticker, ts_utc)
+        if sq is not None and not getattr(sq, "issuer", None):
+            sq = SpotQuote(issuer=ticker, ts=sq.ts, bid=sq.bid, ask=sq.ask, mid=sq.mid)
+        return sq
 
     def instrument_for_symbol(self, ticker, raw_symbol, day):
         return self._m.instrument_for_symbol(ticker, raw_symbol, day)
+
+
+def _parity_spot_shim(mod, ticker, ts_utc):
+    from desk.lake import api
+    k = pd.Timestamp(ts_utc).tz_convert("UTC").floor("min")
+    res = api.parity_spot(api.chain_at(ticker, k), api.session_day(k))
+    if res is None:
+        return None
+    bid, ask, mid, _ = res
+    return SpotQuote(issuer=ticker, ts=k.to_pydatetime(), bid=bid, ask=ask, mid=mid, feed="parity_cbbo1m")
 
 
 def _bridge_extra_src() -> None:
