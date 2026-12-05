@@ -55,8 +55,12 @@ class PredictResult:
 @lru_cache(maxsize=1)
 def code_version() -> str:
     try:
-        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=Path(__file__).parent,
-                                       stderr=subprocess.DEVNULL, text=True).strip()
+        here = Path(__file__).parent
+        sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=here, stderr=subprocess.DEVNULL,
+                                      text=True).strip()
+        dirty = subprocess.check_output(["git", "status", "--porcelain", "--", "desk/models", "desk/policy"],
+                                        cwd=here.parents[1], stderr=subprocess.DEVNULL, text=True).strip()
+        return sha + ("-dirty" if dirty else "")
     except Exception:
         return "unknown"
 
